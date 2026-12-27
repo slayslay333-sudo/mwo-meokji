@@ -22,3 +22,4 @@ for (const c of CATS) {
 console.log(`요청 ${calls}번, 질문 ${Q.length}개, 답 ${total}편, 답에 나온 메뉴 ${Object.keys(said).length}개`);
 if (Q.length < 20) { console.log('너무 적어 바꾸지 않는다'); process.exit(0); }
 await writeFile(FILE, JSON.stringify({ week, answers: total, questions: Q, said }));
+
