@@ -25,7 +25,7 @@
 | --- | --- |
 | `GET /api/v2/categories/{key}/rankings?language=ko&limit=100` | 한식당·중식당·일식당·양식당, 외식 프랜차이즈, 카페, 라면, 과자 분야에서 AI가 이름을 댄 곳 |
 | `GET /api/v2/categories/{key}/questions?language=ko&limit=20` | 먹는 것을 물은 질문 찾기 |
-| `GET /api/v2/questions/results?language=ko&slugs=...` | 그 질문의 AI 답에 메뉴 이름이 몇 편 나왔는지 세기. 답 원문은 저장하지 않고, 자료를 받은 주부터 화면에 보입니다 |
+| `GET /api/v2/questions/results?language=ko&slugs=...` | 그 질문의 AI 답에 메뉴 이름이 몇 편 나왔는지 세기. 순댓국과 순대국처럼 다르게 적은 이름은 하나로 맞춰 셈. 답 원문은 저장하지 않고, 자료를 받은 주부터 화면에 보입니다 |
 
 이름만 가나다순으로 담습니다. 순위와 점수는 담지 않고, 맛이나 판매 순위로 말하지 않습니다. 이름마다 GenRank.com의 그 화면으로 이어집니다. 매주 월요일에 새 측정 주의 자료를 받습니다. 열쇠는 저장소 비밀 값에만 있습니다.
 

@@ -1,4 +1,5 @@
 // 메뉴 6천여 개와 GenRank.com 이름을 이어 화면을 만든다
+import { same } from './same.mjs';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const MENUS = createRequire(import.meta.url)('../menu/menus.js'), food = JSON.parse(readFileSync('data/food.json')), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -54,7 +55,7 @@ const EG = ['순대국밥', '짜장면', '삼겹살', '초밥', '돈카츠', '�
 const menus = readFileSync('menu/menus.js', 'utf8').replace(/\nif \(typeof module[\s\S]*$/, '');
 rmSync('site', { recursive: true, force: true }); mkdirSync('site/k', { recursive: true });
 // AI 답에 메뉴 이름이 나온 편수. 질문을 20개 넘게 받은 주에만 싣는다
-const SD = JSON.parse(readFileSync('data/said.json')), nk = t => t.replace(/\(.*?\)/g, '').replace(/돈까스/g, '돈가스').replace(/라떼/g, '라테').replace(/쭈꾸미/g, '주꾸미').replace(/\s+/g, '');
+const SD = JSON.parse(readFileSync('data/said.json')), nk = same;
 if (SD.answers) { const by = new Map(Object.entries(SD.said).map(([n, v]) => [nk(n), v])); GR.said = { week: SD.week, answers: SD.answers, q: SD.questions.map(x => x.slice(0, 2)), m: Object.fromEntries(MENUS.map(m => [m[0], by.get(nk(m[0]))]).filter(x => x[1]).map(([n, v]) => [n, [v.n, v.q.slice(0, 3)]])) }; }
 writeFileSync('site/menus.js', menus.replace('const MENUS', 'var MENUS') + '\nvar GR = ' + JSON.stringify(GR) + ';\n');
 const live = kinds.filter(k => k.shops.length);
