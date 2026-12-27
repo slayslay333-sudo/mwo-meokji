@@ -346,6 +346,7 @@
   .more { margin-top: 2rem; }
   #aiCount { color: #fff; } #aiCount a { color: inherit; }
   .shops.eg li { display: block; padding: 0.5rem 0; } .eg b { font-family: var(--font-pen); font-weight: 400; font-size: 1.5rem; color: var(--pen); margin-right: 0.375rem; }
+  .bad b { color: var(--stamp); }
   .warn { margin: 0 0 1rem; padding: 0.75rem 1rem; background: var(--paper); color: var(--ink); border-left: 6px solid var(--stamp); }
   .lead { margin: -0.5rem 0 1rem; color: var(--on-bg); word-break: keep-all; }
   .said { margin-top: 1.5rem; padding: 1rem; background: var(--paper); border-radius: 0.25rem; }
@@ -484,6 +485,11 @@
     <p class="note">메뉴 옆은 AI 서비스가 답에서 이름을 댄 곳이에요. 누르면 그 자료로 가요.</p>
     <ul class="shops eg"><!--보기--></ul>
     <p class="note">출처: <!--출처--> %주% 측정 주</p>
+  </section>
+  <section class="paper" aria-labelledby="stTitle">
+    <h2 class="sub" id="stTitle">자료 상태</h2>
+    <p class="note">받지 못한 자료가 있으면 여기에 적어요. 그래도 메뉴는 뽑을 수 있어요.</p>
+    <ul class="shops eg" id="states"><!--상태--><li id="wxState" role="status"><b>날씨</b> <span id="wxStateText">받는 중이에요. 늦으면 평년 기온으로 먼저 뽑아요.</span> <button class="link" id="wxRetry" type="button" hidden>날씨 다시 받기</button></li></ul>
   </section>
   <footer class="foot">
     <p>갈래별로 보기<br><!--분야--></p>
@@ -860,10 +866,13 @@ function wxOdds(list) {
   return tw ? { hot: hw / tw, cold: cw / tw, hot0: hb / tb, cold0: cb / tb } : null;
 }
 // 실시간 기온은 따로 내려받은 파일이나 자체 주소에서만 받는다. Claude 페이지 안에서는 외부 접속이 막혀 있다.
+function wxState(t, retry) { $("wxStateText").textContent = t; $("wxRetry").hidden = !retry; }
 function loadLiveWeather() {
   if (window.claude || typeof fetch !== "function") return;
   const cached = readJson("wte:live", null);
-  if (cached && typeof cached.temp === "number" && Date.now() - cached.at < 30 * 60000) { wx.live = cached; return; }
+  if (cached && typeof cached.temp === "number" && Date.now() - cached.at < 30 * 60000) { wx.live = cached; wxState("서울 지금 기온을 받았어요. 30분마다 새로 받아요."); return; }
+  wx.failed = false; wxState("받는 중이에요. 늦으면 평년 기온으로 먼저 뽑아요.");
+  const slow = setTimeout(() => wxState("응답이 늦어요. 평년 기온으로 먼저 뽑았어요."), 2500);
   const ctl = typeof AbortController === "function" ? new AbortController() : null;
   const timer = setTimeout(() => { if (ctl) ctl.abort(); }, 6000);
   fetch("https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&current=temperature_2m,apparent_temperature,precipitation&timezone=Asia%2FSeoul", ctl ? { signal: ctl.signal } : undefined)
@@ -871,13 +880,13 @@ function loadLiveWeather() {
     .then((j) => {
       const c = j && j.current;
       const t = c && (typeof c.apparent_temperature === "number" ? c.apparent_temperature : c.temperature_2m);
-      if (typeof t !== "number") return;
+      if (typeof t !== "number") return Promise.reject(new Error("empty"));
       wx.live = { temp: t, rain: Number(c.precipitation) > 0, at: Date.now() };
-      writeJson("wte:live", wx.live);
+      writeJson("wte:live", wx.live); wxState("서울 지금 기온을 받았어요. 30분마다 새로 받아요.");
       render(false);
     })
-    .catch(() => { wx.failed = true; render(false); })
-    .then(() => clearTimeout(timer));
+    .catch((e) => { wx.failed = true; wxState(e.name === "AbortError" ? "6초 동안 답이 없어요. 평년 기온으로 뽑고 있어요." : e.message === "empty" ? "기온이 비어 있어요. 평년 기온으로 뽑고 있어요." : "받지 못했어요. 평년 기온으로 뽑고 있어요.", true); render(false); })
+    .then(() => { clearTimeout(timer); clearTimeout(slow); });
 }
 function pct(x) { return x > 0 && x < 0.01 ? "1% 미만" : Math.round(x * 100) + "%"; }
 function times(x) { return (Math.round(x * 10) / 10).toFixed(1) + "배"; }
@@ -1386,6 +1395,7 @@ $("addDate").value = todayStr();
 $("addDate").max = todayStr();
 setPlace(localWorks() ? "local" : "none");
 loadLiveWeather();
+$("wxRetry").addEventListener("click", loadLiveWeather);
 (function () { const d = Math.round((Date.now() - new Date(GR.week + "T00:00:00+09:00")) / 864e5); if (d > 14) warn("가게 자료가 " + d + "일 전 것이에요. 새 자료를 받지 못해 마지막 자료로 보여 드려요."); })();
 refreshWx();
 state.answers = QUESTIONS.map(() => ANY);
@@ -1394,9 +1404,10 @@ state.step = "result";
 render(false);
 (function () {
   const k = GR.kinds.findIndex((x) => x.id === new URLSearchParams(location.search).get("k")), one = new URLSearchParams(location.search).get("m");
-  if (k < 0 && !one) return;
+  if (k < 0 && !one && !new URLSearchParams(location.search).get("k")) return;
+  if (k < 0 && !one) { warn("찾으시는 갈래가 없어요. 대신 다른 메뉴를 뽑았어요."); return; }
   let list = one ? MENUS.filter((m) => m[0] === one) : MENUS.filter((m, i) => GR.map[i] === k && !m[7] && !excluded(m));
-  if (!list.length) return;
+  if (!list.length) { warn("찾으시는 메뉴가 없어요. 대신 다른 메뉴를 뽑았어요."); return; }
   state.answers = QUESTIONS.map(() => ANY); state.fallback = false; state.list = weightedOrder(list); state.idx = 0; state.step = "result";
   render(true);
 })();
