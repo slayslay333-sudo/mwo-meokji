@@ -2,31 +2,51 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const MENUS = createRequire(import.meta.url)('../menu/menus.js'), food = JSON.parse(readFileSync('data/food.json')), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const FR = 'services-restaurant-brands', CF = 'places-cafes', URL = process.env.SITE || 'https://slayslay333-sudo.github.io/mwo-meokji/';
+const FR = 'services-restaurant-brands', CF = 'places-cafes', KR = 'places-dining-korean', CN = 'places-dining-chinese', JP = 'places-dining-japanese', WS = 'places-dining-western', URL = process.env.SITE || 'https://slayslay333-sudo.github.io/mwo-meokji/';
 // [주소, 이름, 메뉴를 알아보는 말, 가게를 알아보는 말, 볼 분야]
 export const KINDS = [
   ['pizza', '피자', /피자/, /피자|도미노|파파존스/, FR],
-  ['chicken', '치킨', /치킨|통닭|닭강정|bhc|BBQ|교촌|굽네|푸라닭|60계|네네|처갓집|노랑통닭|지코바|보드람|페리카나|멕시카나|자담/, /치킨|통닭|bhc|BBQ|푸라닭|페리카나/, FR],
-  ['tteokbokki', '떡볶이', /떡볶이/, /떡볶이|떡참|두끼|배떡|청년다방|오떡|분식/, FR],
+  ['chicken', '치킨', /치킨|통닭|닭강정|파닭|bhc|BBQ|교촌|굽네|푸라닭|60계|네네|처갓집|노랑통닭|지코바|보드람|페리카나|멕시카나|자담/, /치킨|통닭|bhc|BBQ|푸라닭|페리카나/, FR],
+  ['tteokbokki', '떡볶이', /떡볶이|라볶이|쫄볶이|^쫄면|^순대$|튀김세트|분식 튀김/, /떡볶이|떡참|두끼|배떡|청년다방|오떡|분식/, FR],
   ['jokbal', '족발·보쌈', /족발|보쌈/, /족발|보쌈|구구족/, FR],
   ['mala', '마라', /마라/, /마라|쿵푸/, FR],
   ['burger', '햄버거', /버거|와퍼|맥도날드|맘스터치|롯데리아|빅맥/, /버거|맥도날드|롯데리아|맘스터치|셰이크쉑|웬디스|파이브가이즈|In-N-Out/, FR],
   ['salad', '샐러드·포케', /샐러드|포케/, /샐러|포케|프레퍼스|칙피스|슬로우캘리|프로티너/, FR],
   ['sandwich', '샌드위치·토스트', /샌드위치|토스트|써브웨이/, /써브웨이|서브웨이|이삭토스트/, FR],
   ['rice', '도시락·죽', /도시락|죽$|죽 /, /본죽|한솥|덮덮밥|싸움의고수/, FR],
-  ['noodle', '국수·우동', /국수|우동|칼국수/, /국수|우동/, FR],
-  ['ramen', '라면', /라면/, /라면|열라면|불닭|너구리|짜파게티|진짬뽕|누들|비빔면/, 'products-food-instant'],
+  ['noodle', '국수·우동', m => /[KB]/.test(m[1]) && /국수|우동/.test(m[0]), /국수|우동/, FR],
+  ['ramen', '라면', m => m[1] == 'B' && /라면|비빔면|볶음면$/.test(m[0]) && !/사리/.test(m[0]), /라면|열라면|불닭|너구리|짜파게티|진짬뽕|누들|비빔면/, 'products-food-instant'],
   ['cafe', '커피·디저트', m => m[1] == 'D' && /[cbk]/.test(m[3]), /./, CF],
   ['ice', '아이스크림·빙수', m => m[1] == 'D' && /i/.test(m[3]), /./, 'products-food-frozen'],
   ['snack', '과자', m => m[1] == 'D' && /g/.test(m[3]), /./, 'products-food-snacks'],
-  ['korean', '한식', m => m[1] == 'K', /./, 'places-dining-korean'],
-  ['chinese', '중식', m => m[1] == 'C', /./, 'places-dining-chinese'],
-  ['japanese', '일식', m => m[1] == 'J', /./, 'places-dining-japanese'],
-  ['western', '양식', m => m[1] == 'W', /./, 'places-dining-western'],
+  // 식당 분야. 메뉴와 가게를 더 잘게 맞춘다
+  ['gukbap', '국밥·탕', m => m[1] == 'K' && /국밥|해장국|곰탕|설렁탕|순대국|육개장|도가니탕|우거지탕/.test(m[0]), /국밥|해장국|설렁탕|순대|옥동식|육수당|보승회관|현대옥|육개장|청진옥|애성회관|더진국/, KR],
+  ['samgye', '삼계탕', m => m[1] == 'K' && /삼계탕/.test(m[0]), /삼계탕/, KR],
+  ['kalguksu', '칼국수', m => m[1] == 'K' && /칼국수|콩국수/.test(m[0]), /명동 ?교자/, KR],
+  ['sundubu', '순두부', m => m[1] == 'K' && /순두부/.test(m[0]), /순두부/, KR],
+  ['naengmyeon', '냉면·막국수', m => m[1] == 'K' && /냉면|막국수/.test(m[0]), /서령|면서울/, KR],
+  ['kimchi', '김치찌개', m => m[1] == 'K' && /김치찌개/.test(m[0]), /백채/, KR],
+  ['jjimdak', '찜닭', m => m[1] == 'K' && /찜닭/.test(m[0]), /찜닭|두찜/, KR],
+  ['agu', '아귀찜', m => m[1] == 'K' && /아귀찜|해물찜/.test(m[0]), /아구찜/, KR],
+  ['shabu', '샤브샤브', m => /[KJ]/.test(m[1]) && /샤브|밀푀유/.test(m[0]), /샤브/, KR],
+  ['bbq', '고기구이', m => m[1] == 'K' && /m/.test(m[3]) && /삼겹|목살|항정|갈매기살|돼지갈비|소갈비|LA갈비|갈비살|구이/.test(m[0]) && !/닭|오리|찜|탕|덮밥|볶음밥|찌개|양갈비|정식|염소|꿩|멧돼지|메추리/.test(m[0]), /고반식당|금돼지|남영돈|맛찬들|목구멍|몽탄|숙성도|하남돼지|따띠삼겹|계근상|명륜진사갈비|경복궁/, KR],
+  ['hansik', '한정식·백반', m => m[1] == 'K' && /정식|백반|쌈밥|비빔밥/.test(m[0]), /명동채움|한국의집|품서울|두레유|꽃밥에피다|정갈한상|석파랑|해남천일관|숭례도담|조양관|담솥/, KR],
+  ['dimsum', '딤섬·만두', m => m[1] == 'C' && /딤섬|만두|소룡포|샤오롱|하가우|쇼마이|완탕|바오|창펀/.test(m[0]), /딤섬|딘타이펑|팀호완|딩딤|점도덕|호우섬|쮸즈|티엔미미|삼창교자/, CN],
+  ['chinese', '중국집', m => m[1] == 'C' && !/\(|양꼬치|양고기|우육면|훠궈|미센/.test(m[0]), /반점|공화춘|대관원|동해루|동흥관|만다복|맛이차이나|무탄|신성각|안래홍|영화루|영화장|오형제 짜장|금문도|송죽장|용문각|중화요리|지린성|짬뽕관|천안문|홍명|크리스탈 제이드/, CN],
+  ['ramen_jp', '라멘', m => m[1] == 'J' && /라멘|마제소바|마제멘|츠케멘|아부라소바|탄탄멘|차슈멘/.test(m[0]), /라멘|멘야준|멘츠루|멘텐|토다제면소|담택|사루카메|잇텐고|라무라|멘야산다이메/, JP],
+  ['sushi', '초밥·회', m => m[1] == 'J' && /초밥|스시|사시미|회$|롤$|카이센|마키$|사케동|연어덮밥/.test(m[0]), /스시|회전초밥|쿠우쿠우/, JP],
+  ['katsu', '돈카츠', m => /[JW]/.test(m[1]) && /돈카츠|카츠|가츠동|돈가스/.test(m[0]) && !/김밥/.test(m[0]), /카츠|가츠|오제제|정돈|돈까스|톤쇼우|키무칸/, JP],
+  ['pasta', '파스타', m => m[1] == 'W' && /파스타|리조또|뇨끼|라자냐|스파게티|까르보나라|알리오 올리오|뽀모도로|봉골레/.test(m[0]), /파스타|오스테리아|이태리재|매드포갈릭|라그릴리아|볼피노|태리식당|리알토|에그앤플라워|도우룸|뽐모도로|세디치|쌤쌤쌤|파르코/, WS],
+  ['steak', '스테이크', m => m[1] == 'W' && /스테이크|폭립|바비큐|립$|등심|안심/.test(m[0]) && !/샌드|샐러드|피자|파스타/.test(m[0]), /스테이크|아웃백|빕스|텍사스로드|부처스컷|붓처스컷|서가앤쿡|애슐리/, WS],
 ];
+// 나라 밖 지점과 가게가 아닌 이름은 뺀다
+const NOT = /아키하바라|히가시긴자|미나미아오야마|정대광장|하세가와|아오키|마루시치|하지메|타로|나기카츠|야바톤|바이린|스시노미도리|쵸시마루|하마스시|쿠라스시|갓파스시|아후리|분지로|갤러거스|갈비탕집|칙 스테이크|이리에|후타가와|시미즈|신겐|코킨타|히이라기/;
+const base = n => n.replace(/\(.*?\)/g, '').replace(/\s+(본점|\S+점|성수|스테이크하우스|민락본점)$/, '').replace(/백채김치찌개/, '백채').replace(/\s/g, '').toLowerCase();
 const hit = (k, m) => (k[0] != 'chicken' || m[1] == 'F' && !/버거|피자|랩|샐러드|샌드/.test(m[0]) || /[^ ]치킨$|통닭$/.test(m[0])) && (typeof k[2] == 'function' ? k[2](m) : m[1] != 'D' && k[2].test(m[0].replace(/\(.*?\)/g, '')));
-const kinds = KINDS.map(k => ({ id: k[0], name: k[1], cat: k[4], shops: food.names.filter(n => n.cats.includes(k[4]) && k[3].test(n.name)).filter((n, i, a) => a.findIndex(x => x.name.replace(/\s/g, '').toLowerCase() == n.name.replace(/\s/g, '').toLowerCase()) == i).map(n => [n.name, n.slug]), k }));
-const kindOf = m => kinds.findIndex(k => k.shops.length && hit(k.k, m));
+const kinds = KINDS.map(k => ({ id: k[0], name: k[1], cat: k[4], shops: food.names.filter(n => n.cats.includes(k[4]) && k[3].test(n.name) && !NOT.test(n.name) && (!/^places-dining/.test(k[4]) || /[가-힣]/.test(n.name))).filter((n, i, a) => a.findIndex(x => base(x.name) == base(n.name)) == i).map(n => [n.name, n.slug]), k }));
+const FIRST = new Set(['gukbap', 'samgye', 'kalguksu', 'sundubu', 'kimchi', 'jjimdak', 'agu', 'shabu', 'dimsum', 'ramen_jp', 'katsu', 'pasta', 'steak']);
+const find = (m, f) => kinds.findIndex(k => f(k) && k.shops.length && hit(k.k, m));
+const kindOf = m => { const a = find(m, k => FIRST.has(k.id)); return a >= 0 && !/^(본죽|한솥|신전|엽기|도미노|버거킹|파파존스|피자)/.test(m[0]) ? a : find(m, () => true); };
 const map = MENUS.map(kindOf), known = map.filter(x => x >= 0).length;
 const GR = { week: food.week, kinds: kinds.map(k => ({ id: k.id, name: k.name, cat: k.cat, shops: k.shops })), map };
 const menus = readFileSync('menu/menus.js', 'utf8').replace(/\nif \(typeof module[\s\S]*$/, '');
