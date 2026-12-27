@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const MENUS = createRequire(import.meta.url)('../menu/menus.js'), food = JSON.parse(readFileSync('data/food.json')), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const FR = 'services-restaurant-brands', CF = 'places-cafes', URL = process.env.SITE || 'https://slayslay333-sudo.github.io/eomma/';
+const FR = 'services-restaurant-brands', CF = 'places-cafes', URL = process.env.SITE || 'https://slayslay333-sudo.github.io/mwo-meokji/';
 // [주소, 이름, 메뉴를 알아보는 말, 가게를 알아보는 말, 볼 분야]
 export const KINDS = [
   ['pizza', '피자', /피자/, /피자|도미노|파파존스/, FR],

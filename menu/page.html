@@ -450,7 +450,7 @@
     <p class="log-count"><strong id="logCount">0</strong> / 60끼 <span id="logLeft"></span></p>
     <div class="bar" aria-hidden="true"><span id="logBar"></span></div>
     <p class="note" id="exNote"></p>
-    <label class="check"><input type="checkbox" id="famChk"> 비슷한 메뉴도 같이 빼기 <span>(김치찌개를 먹으면 차돌 김치찌개도 빠져요)</span></label>
+    <label class="check"><input type="checkbox" id="famChk"> 비슷한 메뉴도 같이 빼기 <span>(김치찌개를 먹으면 차돌 김치찌개도 빠져요. 치킨이나 피자처럼 큰 갈래는 사흘 동안 덜 나와요)</span></label>
     <div id="logList"></div>
 
     <div class="add">
@@ -505,13 +505,13 @@ const QUESTIONS = [
 const CHIP_FIRST = 3;
 const CHIP_STEP = 40;
 const MEAL_GOAL = 60;
-const TIER_WEIGHT = [1, 10, 5, 2, 1];   // 대표 메뉴일수록 먼저 나오게
+const TIER_WEIGHT = [60, 10, 5, 2, 1];   // 흔히 먹는 메뉴일수록 자주 나오게
 const state = { answers: QUESTIONS.map(() => null), step: 0, list: [], idx: 0, fallback: false, shown: CHIP_FIRST, wideFor: "" };
 const $ = (id) => document.getElementById(id);
 
 /* ---------- 같은 메뉴 · 비슷한 메뉴 판단 ---------- */
 const BRANDS = ["맥도날드","버거킹","롯데리아","맘스터치","KFC","노브랜드버거","쉐이크쉑","프랭크버거","파이브가이즈","써브웨이","이삭토스트","에그드랍","홍루이젠","도미노피자","피자헛","파파존스","미스터피자","피자알볼로","피자스쿨","엽기떡볶이","신전떡볶이","죠스떡볶이","청년다방","배떡","응급실국물떡볶이","두끼","본죽","한솥도시락","고봉민김밥","바르다김선생","김가네","봉추찜닭","두찜","가장맛있는족발","원할머니보쌈족발","새마을식당","홍콩반점","한신포차","본가","명륜진사갈비","놀부부대찌개","명동교자","탕화쿵푸","아웃백","매드포갈릭","스타벅스","메가커피","빽다방","이디야","투썸플레이스","공차","할리스","폴바셋","설빙","던킨","크리스피크림","노티드","배스킨라빈스","성심당","bhc","BBQ","교촌","굽네","푸라닭","멕시카나","자담","페리카나","60계","네네","처갓집","노랑통닭","지코바","보드람","바른치킨"];
-const FAMILIES = ["김치찌개","된장찌개","순두부찌개","부대찌개","짜글이","김치볶음밥","짜장면","짬뽕","탕수육","마라탕","마라샹궈","떡볶이","라면","삼계탕","칼국수","수제비","냉면","돈가스","돈카츠","와퍼","삼각김밥","닭갈비","찜닭","족발","보쌈","삼겹살","갈비탕","설렁탕","곰탕","육개장","감자탕","닭발","쌀국수","팟타이","우동","라멘","카레","콩국수","막국수","짬뽕밥","순대국밥","해장국","닭볶음탕","제육볶음"]
+const FAMILIES = ["김치찌개","된장찌개","순두부찌개","부대찌개","짜글이","김치볶음밥","짜장면","짬뽕","탕수육","마라탕","마라샹궈","떡볶이","라면","삼계탕","칼국수","수제비","냉면","돈가스","돈카츠","와퍼","삼각김밥","닭갈비","찜닭","족발","보쌈","삼겹살","갈비탕","설렁탕","곰탕","육개장","감자탕","돼지국밥","소머리국밥","콩나물국밥","비빔국수","잔치국수","미역국","된장국","아귀찜","닭도리탕","오므라이스","크림파스타","비빔밥","생선구이","김밥","잡채","닭발","쌀국수","팟타이","우동","라멘","카레","콩국수","막국수","짬뽕밥","순대국밥","해장국","닭볶음탕","제육볶음"]
   .sort((a, b) => b.length - a.length);
 
 function normKey(name) {
@@ -519,7 +519,7 @@ function normKey(name) {
   for (let i = 0; i < BRANDS.length; i++) {
     if (n.indexOf(BRANDS[i] + " ") === 0) { n = n.slice(BRANDS[i].length + 1); break; }
   }
-  n = n.replace(/\(.*?\)/g, "").replace(/\s+/g, "").replace(/돈까스/g, "돈가스").replace(/라떼/g, "라테");
+  n = n.replace(/\(.*?\)/g, "").replace(/\s+/g, "").replace(/돈까스/g, "돈가스").replace(/라떼/g, "라테").replace(/쭈꾸미/g, "주꾸미").replace(/까페/g, "카페");
   if (n.length > 3 && n.slice(-2) === "치킨") n = n.slice(0, -2);
   return n || String(name);
 }
@@ -811,12 +811,30 @@ function wxFactor(m) {
   if (c.rain && k[1]) f *= RAIN_BOOST;
   return f;
 }
-function drawWeight(m) { return (TIER_WEIGHT[m[6]] || 1) * wxFactor(m); }
+// 어제오늘 먹은 것과 큰 갈래가 같으면 사흘 동안 덜 나오게 한다 (치킨 다음 날 또 치킨이 나오지 않게)
+const GROUPS = [["버거", /버거|와퍼/], ["피자", /피자/], ["치킨", /치킨|통닭|닭강정|윙|bhc|BBQ|교촌|굽네|푸라닭/], ["떡볶이", /떡볶이|라볶이/], ["초밥", /초밥|스시|회덮밥|사시미|[^육]회$|롤$/], ["파스타", /파스타|스파게티|리조또|뇨끼|라자냐/], ["빵", /샌드위치|토스트|베이글|파니니|서브/],
+  ["비빔밥", /비빔밥/], ["볶음밥", /볶음밥|필라프|나시고렝/], ["덮밥", /덮밥|동$|동 /], ["김밥", /김밥|주먹밥/], ["카레", /카레|커리/], ["죽", /죽$/], ["국밥", /국밥|해장국|곰탕|설렁탕/], ["찌개", /찌개|짜글이|전골/], ["라면", /라면|라멘/], ["국수", /국수|소바|우동|메밀/], ["중식면", /짜장|짬뽕/], ["마라", /마라/], ["족발보쌈", /족발|보쌈|수육/], ["구이고기", /삼겹|갈비|목살|스테이크|불고기|제육/]];
+const REST = 0.12;
+const GROUP = new Map(MENUS.map((m) => [m[0], m[1] === "D" ? "" : groupOf(m[0])]));
+function groupOf(n) { const g = GROUPS.find((x) => x[1].test(n)); return g ? g[0] : ""; }
+let restCache = null;
+function resting() {
+  const day = todayStr();
+  if (restCache && restCache.ver === ver && restCache.day === day) return restCache.set;
+  const from = new Date(); from.setDate(from.getDate() - 2);
+  const lo = ymd(from), set = new Set();
+  [shiftYm(nowYm(), -1), nowYm()].forEach((ym) => monthItems(ym).forEach((x) => {
+    if (x.d >= lo && x.d <= day) { const g = GROUP.has(x.n) ? GROUP.get(x.n) : groupOf(x.n); if (g) set.add(g); }
+  }));
+  restCache = { ver: ver, day: day, set: set };
+  return set;
+}
+function drawWeight(m) { return (TIER_WEIGHT[m[6]]) * wxFactor(m) * (resting().has(GROUP.get(m[0])) ? REST : 1); }
 // 첫 추천으로 뽑힐 확률 = 그 메뉴 가중치 / 후보 전체 가중치. 뜨거운·시원한 메뉴별로 합친다.
 function wxOdds(list) {
   let tw = 0, hw = 0, cw = 0, tb = 0, hb = 0, cb = 0;
   list.forEach((m) => {
-    const b = TIER_WEIGHT[m[6]] || 1, w = b * wxFactor(m), k = WXK.get(m[0])[0];
+    const b = TIER_WEIGHT[m[6]], w = drawWeight(m), k = WXK.get(m[0])[0];
     tb += b; tw += w;
     if (k === "h") { hb += b; hw += w; } else if (k === "c") { cb += b; cw += w; }
   });
