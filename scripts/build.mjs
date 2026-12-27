@@ -25,7 +25,7 @@ export const KINDS = [
   ['western', '양식', m => m[1] == 'W', /./, 'places-dining-western'],
 ];
 const hit = (k, m) => (k[0] != 'chicken' || m[1] == 'F' && !/버거|피자|랩|샐러드|샌드/.test(m[0]) || /[^ ]치킨$|통닭$/.test(m[0])) && (typeof k[2] == 'function' ? k[2](m) : m[1] != 'D' && k[2].test(m[0].replace(/\(.*?\)/g, '')));
-const kinds = KINDS.map(k => ({ id: k[0], name: k[1], cat: k[4], shops: food.names.filter(n => n.cats.includes(k[4]) && k[3].test(n.name)).map(n => [n.name, n.slug]), k }));
+const kinds = KINDS.map(k => ({ id: k[0], name: k[1], cat: k[4], shops: food.names.filter(n => n.cats.includes(k[4]) && k[3].test(n.name)).filter((n, i, a) => a.findIndex(x => x.name.replace(/\s/g, '').toLowerCase() == n.name.replace(/\s/g, '').toLowerCase()) == i).map(n => [n.name, n.slug]), k }));
 const kindOf = m => kinds.findIndex(k => k.shops.length && hit(k.k, m));
 const map = MENUS.map(kindOf), known = map.filter(x => x >= 0).length;
 const GR = { week: food.week, kinds: kinds.map(k => ({ id: k.id, name: k.name, cat: k.cat, shops: k.shops })), map };
