@@ -13,13 +13,18 @@ const N = same;
 const keys = [...new Map(MENUS.map(m => [N(m[0]), m[0]])).entries()].filter(([k]) => k.length > 1).sort((a, b) => b[0].length - a[0].length);
 const first = new Map(); keys.forEach(e => { const c = e[0].slice(0, 2); first.has(c) ? first.get(c).push(e) : first.set(c, [e]); });
 const scan = t => { const s = N(t), got = new Set(); for (let i = 0; i < s.length - 1;) { const h = first.get(s.slice(i, i + 2))?.find(([k]) => s.startsWith(k, i)); if (h) { got.add(h[1]); i += h[0].length; } else i++; } return got; };
+// 흔한 음식 말은 짧은 말 그대로 답에 들어 있는지 따로 센다. '물냉면' 0편이 '냉면'도 0편이라는 뜻은 아니기 때문이다
+const WORDS = ['국밥', '비빔밥', '김밥', '냉면', '칼국수', '잔치국수', '비빔국수', '막국수', '콩국수', '수제비', '떡볶이', '라볶이', '떡국', '만두', '볶음밥', '김치찌개', '된장찌개', '순두부', '부대찌개', '청국장', '미역국', '북엇국', '콩나물국', '육개장', '갈비탕', '삼계탕', '설렁탕', '곰탕', '감자탕', '해장국', '추어탕', '매운탕', '삼겹살', '갈비찜', '불고기', '제육', '닭갈비', '찜닭', '닭볶음탕', '족발', '보쌈', '곱창', '아귀찜', '해물찜', '낙지볶음', '오징어볶음', '생선구이', '간장게장', '계란찜', '계란말이', '잡채', '파전', '김치전', '빈대떡', '쌈밥', '보리밥', '덮밥', '짜장', '짬뽕', '탕수육', '마라탕', '양꼬치', '초밥', '라멘', '우동', '소바', '돈가스', '카레', '오므라이스', '텐동', '회덮밥', '파스타', '피자', '스테이크', '리조또', '햄버거', '치킨', '샌드위치', '샐러드', '토스트', '쌀국수', '팟타이', '타코', '부리또', '라면', '김치', '커피', '빙수', '붕어빵', '호떡', '순대', '튀김', '어묵', '닭강정', '닭발', '육회'];
+const words = Object.fromEntries(WORDS.map(w => [w, { n: 0, by: {}, q: [] }])), ai = {}; let names = {};
 const Q = [], said = {}; let week = '', total = 0;
 for (const c of CATS) {
   const r = await get(`/categories/${c}/questions?language=ko&limit=20`); if (r.bad) { if (r.bad == 429) break; continue; }
   const slugs = r.questions.filter(q => q.status == 'active').map(q => q.slug).slice(0, 12); if (!slugs.length) continue;
   const a = await get(`/questions/results?language=ko&slugs=${slugs.join(',')}`); if (a.bad) { if (a.bad == 429) break; continue; }
-  for (const x of a.results) { const ok = x.responses.filter(y => y.status == 'ok' && y.response_text); week = x.week_start || week; const id = Q.length; Q.push([x.question.slug, x.question.text, ok.length, c]); total += ok.length; for (const y of ok) for (const m of scan(y.response_text)) { const e = said[m] ??= { n: 0, q: [] }; e.n++; if (!e.q.includes(id)) e.q.push(id); } }
+  for (const x of a.results) { const ok = x.responses.filter(y => y.status == 'ok' && y.response_text); week = x.week_start || week; const id = Q.length; Q.push([x.question.slug, x.question.text, ok.length, c]); total += ok.length; for (const v of x.models || a.models || []) names[v.model_id] = v.name;
+    for (const y of ok) { const t = N(y.response_text), w = ai[y.model_id] ??= { n: 0, m: 0 }, got = scan(y.response_text); w.n++; w.m += got.size; for (const k of WORDS) if (t.includes(N(k))) { const e = words[k]; e.n++; e.by[y.model_id] = (e.by[y.model_id] || 0) + 1; const z = e.q.find(z => z[0] == id); z ? z[1]++ : e.q.push([id, 1]); }
+     for (const m of got) { const e = said[m] ??= { n: 0, q: [] }; e.n++; if (!e.q.includes(id)) e.q.push(id); } } }
 }
 console.log(`요청 ${calls}번, 질문 ${Q.length}개, 답 ${total}편, 답에 나온 메뉴 ${Object.keys(said).length}개`);
 if (Q.length < 20) { console.log('너무 적어 바꾸지 않는다'); process.exit(0); }
-await writeFile(FILE, JSON.stringify({ week, answers: total, questions: Q, said }));
+await writeFile(FILE, JSON.stringify({ week, answers: total, questions: Q, said, words, ai: Object.fromEntries(Object.entries(ai).map(([k, v]) => [k, { ...v, name: names[k] || k }])) }));
