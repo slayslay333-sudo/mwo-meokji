@@ -21,7 +21,7 @@ jobs:
         run: node test/hear.js
       - name: GenRank.com 이름표 받기
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[자료]')
-        env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
+        env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}', LIST: "${{ contains(github.event.head_commit.message, '[목록]') && '1' || '' }}" }
         run: node scripts/fetch.mjs
       - name: 바뀐 이름표 남기기
         run: |

@@ -25,6 +25,7 @@ if (!all) throw new Error('분야 목록을 받지 못했다');
 const parents = new Set(all.categories.map(c => c.parent_key));
 const order = k => { const i = WANT.findIndex(r => r.test(k)); return i < 0 ? 99 : i; };
 const pick = all.categories.filter(c => !parents.has(c.key) && c.brands >= 8 && order(c.key) < 99).sort((a, b) => order(a.key) - order(b.key) || b.brands - a.brands).slice(0, MAX - 1);
+if (process.env.LIST) { console.log(all.categories.filter(c => !parents.has(c.key) && c.brands >= 8).map(c => `${c.key}|${c.name_ko}|${c.brands}`).join('\n')); process.exit(0); }
 const cats = [], seen = new Map(); let week = '';
 for (const c of pick) {
   await wait(GAP);
