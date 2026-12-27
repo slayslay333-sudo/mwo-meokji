@@ -2,7 +2,7 @@
 // 부르는 길: GET /categories, GET /categories/{key}/rankings
 import { writeFile, readFile } from 'node:fs/promises';
 const KEY = process.env.GENRANK_API_KEY, BASE = 'https://www.genrank.com/api/v2', OUT = process.env.OUT || 'site/names.json';
-const MAX = +(process.env.MAX_CALLS || 90), GAP = +(process.env.GAP_MS || 6500);
+const MAX = +(process.env.MAX_CALLS || 41), GAP = +(process.env.GAP_MS || 6500);
 if (!KEY) { console.log('GENRANK_API_KEY 가 없어 지금 이름표를 그대로 둔다.'); process.exit(0); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 let calls = 0;
@@ -36,5 +36,7 @@ for (const c of pick) {
   for (const e of r.rankings) if (/[가-힣a-zA-Z]/.test(e.name) && !seen.has(e.id)) seen.set(e.id, { name: e.name.replace(/\s*\([^)]*\)\s*$/, ''), cat: c.key, slug: e.slug });
 }
 if (seen.size < 200) throw new Error(`이름이 ${seen.size}개뿐이라 이름표를 바꾸지 않는다`);
-await writeFile(OUT, JSON.stringify({ week, cats, names: [...seen.values()] }));
+// 순위표를 옮기는 것이 아니므로 순위와 점수는 버리고 가나다순으로 섞어 담는다
+const names = [...seen.values()].sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+await writeFile(OUT, JSON.stringify({ week, cats, names }));
 console.log(`요청 ${calls}번, 분야 ${cats.length}개, 이름 ${seen.size}개, 측정 주 ${week}`);
