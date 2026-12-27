@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘 뭐 먹지: 이번 달에 먹은 건 다시 안 나와요</title>
+<meta name="description" content="메뉴 %개수%개에서 오늘 먹을 것 하나를 뽑아요. 먹었다고 누르면 그달에는 다시 안 나오고, AI가 이름을 댄 가게까지 이어 드려요.">
+<meta property="og:title" content="오늘 뭐 먹지"><meta property="og:description" content="한 달 60끼, 같은 거 두 번 안 먹기"><meta property="og:image" content="%주소%og.png">
+<link rel="canonical" href="%주소%">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Nanum+Pen+Script&display=swap">
+<style>
+  :root {
+    --bg: #2e7a59;
+    --speck: rgba(255, 255, 255, 0.18);
+    --on-bg: #ffffff;
+    --on-bg-soft: rgba(255, 255, 255, 0.86);
+    --paper: #fdfdf8;
+    --ink: #1c2b24;
+    --muted: #5a6a62;
+    --line: #c4cec7;
+    --pen: #1e3fa8;
+    --stamp: #cf332b;
+    --row-now: #eaf3ee;
+    --focus: #ffd84a;
+
+    --font-sign: "Do Hyeon", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    --font-pen: "Nanum Pen Script", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", cursive;
+    --font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12312a;
+      --speck: rgba(255, 255, 255, 0.12);
+      --on-bg: #f1f5f0;
+      --on-bg-soft: rgba(241, 245, 240, 0.8);
+      --paper: #1d2924;
+      --ink: #eef2ec;
+      --muted: #a3b2aa;
+      --line: #3b4b43;
+      --pen: #a3bbff;
+      --stamp: #ff776b;
+      --row-now: #26362f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12312a;
+    --speck: rgba(255, 255, 255, 0.12);
+    --on-bg: #f1f5f0;
+    --on-bg-soft: rgba(241, 245, 240, 0.8);
+    --paper: #1d2924;
+    --ink: #eef2ec;
+    --muted: #a3b2aa;
+    --line: #3b4b43;
+    --pen: #a3bbff;
+    --stamp: #ff776b;
+    --row-now: #26362f;
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(var(--speck) 1px, transparent 1.6px),
+      radial-gradient(var(--speck) 0.8px, transparent 1.4px);
+    background-size: 37px 41px, 23px 29px;
+    background-position: 0 0, 11px 17px;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  main {
+    max-width: 27.5rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  h1 {
+    margin: 0 0 1rem;
+    font-family: var(--font-sign);
+    font-weight: 400;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    color: var(--on-bg);
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* 주문서 */
+  .slip {
+    background: var(--paper);
+    padding: 1rem 1rem 1.75rem;
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+            mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+  }
+  .slip-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .slip-head h2 {
+    margin: 0;
+    font-family: var(--font-sign);
+    font-weight: 400;
+    font-size: 1.375rem;
+  }
+  .count { font-size: 0.875rem; color: var(--muted); }
+  .count strong { color: var(--ink); font-size: 1rem; }
+
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .row {
+    display: grid;
+    grid-template-columns: 5.25rem 1fr;
+    align-items: end;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.25rem 0.375rem;
+    background: none;
+    border: 0;
+    border-bottom: 1px dashed var(--line);
+    text-align: left;
+  }
+  .row.now { background: var(--row-now); }
+  .row-label { font-size: 0.875rem; color: var(--muted); padding-bottom: 0.375rem; }
+  .row.now .row-label { color: var(--ink); font-weight: 700; }
+  .row-value {
+    font-family: var(--font-pen);
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: var(--pen);
+    min-height: 1.9rem;
+  }
+
+  .pick {
+    position: relative;
+    margin-top: 0.75rem;
+    padding: 0.75rem 0.375rem 0;
+    border-top: 2px solid var(--ink);
+  }
+  .pick-label { font-size: 0.875rem; color: var(--muted); }
+  .pick-name {
+    margin: 0;
+    padding-right: 5rem;
+    font-family: var(--font-pen);
+    font-weight: 400;
+    font-size: 3rem;
+    line-height: 1.05;
+    color: var(--pen);
+    word-break: keep-all;
+  }
+  .stamp {
+    position: absolute;
+    right: 0.25rem;
+    top: 0.75rem;
+    width: 4.25rem;
+    height: 4.25rem;
+    display: grid;
+    place-items: center;
+    border: 3px solid var(--stamp);
+    border-radius: 50%;
+    color: var(--stamp);
+    font-family: var(--font-sign);
+    font-size: 1.375rem;
+    transform: rotate(-12deg);
+    opacity: 0.9;
+  }
+  .stamp.hit { animation: hit 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+  @keyframes hit {
+    from { transform: rotate(-12deg) scale(1.9); opacity: 0; }
+    to   { transform: rotate(-12deg) scale(1);   opacity: 0.9; }
+  }
+  .note { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted); }
+
+  .hint { margin: 0.5rem 0 0; font-size: 0.8125rem; color: var(--on-bg-soft); }
+
+  /* 질문 */
+  .ask { margin-top: 1.5rem; }
+  .ask-step { margin: 0; font-size: 0.875rem; color: var(--on-bg-soft); }
+  .ask-q {
+    margin: 0.125rem 0 0.75rem;
+    font-family: var(--font-sign);
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    color: var(--on-bg);
+  }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .opt {
+    min-height: 3.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 0.75rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .opt:active { transform: translateY(1px); }
+  .opt.any { background: transparent; color: var(--on-bg); border-color: var(--on-bg); }
+  .opt.wide { grid-column: 1 / -1; }
+  .opt.random { width: 100%; border-style: dashed; }
+  .ask .opt.random { margin-top: 0.5rem; }
+
+  /* 결과 */
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.5rem; }
+  .others { margin-top: 1.5rem; }
+  .others h3 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-sign);
+    font-weight: 400;
+    font-size: 1.125rem;
+    color: var(--on-bg);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .chip {
+    min-height: 2.5rem;
+    padding: 0.25rem 0.75rem;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    font-size: 0.9375rem;
+  }
+  .chip[aria-pressed="true"] { border: 2px solid var(--pen); color: var(--pen); font-weight: 700; }
+  .chip.more { background: transparent; color: var(--on-bg); border: 1px dashed var(--on-bg); }
+
+  /* 먹은 기록 */
+  .opt.solid { background: var(--pen); color: var(--paper); border-color: var(--pen); }
+  .opt:disabled { opacity: 0.5; cursor: default; }
+  .paper { background: var(--paper); margin-top: 2rem; padding: 1rem; border-radius: 0.25rem; }
+  .log-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    padding-bottom: 0.5rem; border-bottom: 2px solid var(--ink);
+  }
+  .log-head h2 {
+    flex: 1; margin: 0; text-align: center;
+    font-family: var(--font-sign); font-weight: 400; font-size: 1.375rem;
+  }
+  .nav {
+    flex: none; width: 2.75rem; height: 2.75rem; padding: 0;
+    background: none; border: 1px solid var(--line); border-radius: 50%;
+    font-size: 1.5rem; line-height: 1; color: var(--ink);
+  }
+  .nav:disabled { opacity: 0.35; cursor: default; }
+  .log-count { margin: 0.75rem 0 0.375rem; font-size: 0.9375rem; color: var(--muted); }
+  .log-count strong {
+    font-family: var(--font-pen); font-weight: 400; font-size: 2.25rem; line-height: 1; color: var(--pen);
+  }
+  .bar { height: 0.5rem; background: var(--row-now); border: 1px solid var(--line); border-radius: 0.25rem; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--pen); }
+  .day { margin-top: 0.875rem; }
+  .day h3 { margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+  .ate {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    min-height: 2.75rem; padding: 0.125rem 0; border-bottom: 1px dashed var(--line);
+  }
+  .ate-name { font-family: var(--font-pen); font-size: 1.625rem; line-height: 1.1; color: var(--pen); word-break: keep-all; }
+  .del {
+    flex: none; min-height: 2.5rem; padding: 0 0.625rem;
+    background: none; border: 1px solid var(--line); border-radius: 0.5rem;
+    font-size: 0.8125rem; color: var(--muted);
+  }
+  .empty { margin: 0.875rem 0 0; font-size: 0.9375rem; color: var(--muted); }
+  .add { margin-top: 1.25rem; padding-top: 0.875rem; border-top: 2px solid var(--ink); }
+  .add h3 { margin: 0 0 0.5rem; font-family: var(--font-sign); font-weight: 400; font-size: 1.125rem; }
+  .add-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 9.5rem); gap: 0.5rem; }
+  .add input {
+    min-width: 0; min-height: 3rem; padding: 0 0.625rem;
+    font: inherit; font-size: 1rem; color: var(--ink);
+    background: var(--paper); border: 2px solid var(--ink); border-radius: 0.75rem;
+  }
+  .add input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .add .chips { margin-top: 0.5rem; }
+  .add .opt { width: 100%; margin-top: 0.5rem; }
+  .link {
+    min-height: 2.75rem; margin-top: 0.25rem; padding: 0.5rem 0;
+    background: none; border: 0; font-size: 0.8125rem; color: var(--muted); text-decoration: underline;
+  }
+
+  /* 추천 범위 · 숨기기 */
+  .scope {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin: 0 0 1rem; border: 2px solid var(--on-bg); border-radius: 0.75rem; overflow: hidden;
+  }
+  .scope button {
+    min-height: 2.75rem; padding: 0 0.25rem; background: transparent; color: var(--on-bg);
+    border: 0; font-size: 0.9375rem; font-weight: 600;
+  }
+  .scope button + button { border-left: 2px solid var(--on-bg); }
+  .scope button[aria-pressed="true"] { background: var(--on-bg); color: var(--bg); }
+  .scope button:focus-visible { outline-offset: -4px; }
+  .wx { margin: 0 0 1rem; }
+  .wx-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.75rem;
+    color: var(--on-bg);
+  }
+  .wx-head h2 { margin: 0; font-family: var(--font-sign); font-weight: 400; font-size: 1.125rem; }
+  .wx-head h2 span { margin-left: 0.25rem; font-size: 1.375rem; }
+  .wx-rain { display: flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; font-size: 0.9375rem; }
+  .wx-rain input { width: 1.25rem; height: 1.25rem; accent-color: var(--focus); }
+  .wx .scope { grid-template-columns: repeat(4, 1fr); margin-bottom: 0.5rem; }
+  .wx-note { margin: 0.125rem 0 0; font-size: 0.8125rem; color: var(--on-bg-soft); word-break: keep-all; }
+  .link.on-bg { display: block; color: var(--on-bg-soft); margin-top: 0.5rem; text-align: left; }
+  a.link { min-height: 0; padding: 0.75rem 0; }
+  .find { margin-top: 1.5rem; }
+  .find h3 {
+    margin: 0; font-family: var(--font-sign); font-weight: 400; font-size: 1.125rem; color: var(--on-bg);
+  }
+  .find-q { margin: 0.125rem 0 0.5rem; font-size: 0.875rem; color: var(--on-bg-soft); word-break: keep-all; }
+  .find-q strong { color: var(--on-bg); }
+  .find-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  a.opt { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+  a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .check {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem;
+    min-height: 2.75rem; margin-top: 0.25rem; font-size: 0.9375rem;
+  }
+  .check input { width: 1.25rem; height: 1.25rem; accent-color: var(--pen); }
+  .check span { font-size: 0.8125rem; color: var(--muted); }
+  .hiddenbox { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px dashed var(--line); }
+  .hiddenbox summary { min-height: 2.5rem; font-size: 0.9375rem; cursor: pointer; }
+  .hiddenbox .chips { margin-top: 0.5rem; }
+  .lead { margin: -0.5rem 0 1rem; color: var(--on-bg); word-break: keep-all; }
+  .said { margin-top: 1.5rem; padding: 1rem; background: var(--paper); border-radius: 0.25rem; }
+  .said h3, .sub { margin: 0; font-family: var(--font-sign); font-weight: 400; font-size: 1.25rem; }
+  .shops { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+  .shops li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 2.75rem; border-bottom: 1px dashed var(--line); }
+  .shops a { color: var(--pen); } .shops span a { margin-left: 0.75rem; font-size: 0.9375rem; }
+  .said .note a, .paper .note a, .names a { color: var(--pen); } .names { word-break: keep-all; }
+  .foot { margin-top: 2rem; color: var(--on-bg-soft); font-size: 0.875rem; } .foot a { color: var(--on-bg); display: inline-block; padding: 0.375rem 0.5rem 0.375rem 0; }
+  a.opt.solid { width: 100%; } .paper + .paper { margin-top: 1rem; }
+  [hidden] { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stamp.hit { animation: none; }
+    .opt:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div id="noJs" style="background:#c0392b;color:#fff;padding:14px 16px;font:600 16px/1.5 system-ui,sans-serif;text-align:center">지금은 미리보기 화면이라 버튼이 눌리지 않아요.<br>보낸 사람에게 <b>링크</b>를 받아 <b>사파리</b>에서 열거나, PC·안드로이드 크롬에서 이 파일을 열어 주세요.</div>
+<main>
+  <h1>오늘 뭐 먹지</h1>
+  <p class="lead">메뉴 %개수%개에서 하나 뽑아 드려요. 먹었다고 누르면 이번 달에는 다시 안 나와요.</p>
+
+  <div class="scope" id="scope" role="group" aria-label="추천 범위">
+    <button type="button" data-scope="meal">식사</button>
+    <button type="button" data-scope="snack">간식·디저트</button>
+    <button type="button" data-scope="all">전체</button>
+  </div>
+
+  <section class="wx" aria-labelledby="wxTitle">
+    <div class="wx-head">
+      <h2 id="wxTitle">오늘 날씨 <span id="wxTemp"></span></h2>
+      <label class="wx-rain"><input type="checkbox" id="rainChk"> 비 와요</label>
+    </div>
+    <div class="scope" id="wxMode" role="group" aria-label="오늘 날씨 고르기">
+      <button type="button" data-wx="auto">자동</button>
+      <button type="button" data-wx="hot">더워요</button>
+      <button type="button" data-wx="mild">보통</button>
+      <button type="button" data-wx="cold">추워요</button>
+    </div>
+    <p class="wx-note" id="wxNote"></p>
+    <p class="wx-note" id="wxOdds"></p>
+  </section>
+
+  <section class="slip" aria-label="주문서">
+    <div class="slip-head">
+      <h2>주문서</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <ul class="rows" id="rows"></ul>
+    <div class="pick" id="pick" hidden aria-live="polite">
+      <span class="pick-label">메뉴</span>
+      <p class="pick-name" id="pickName"></p>
+      <span class="stamp" id="stamp" aria-hidden="true">결정</span>
+      <p class="note" id="note" hidden></p>
+    </div>
+  </section>
+  <p class="hint">주문서의 줄을 누르면 그 답을 바꿀 수 있어요.</p>
+
+  <section class="ask" id="ask">
+    <p class="ask-step" id="askStep"></p>
+    <h2 class="ask-q" id="askQ"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="opt any random" id="randomBtn" type="button"></button>
+  </section>
+
+  <section id="result" hidden>
+    <div class="actions">
+      <button class="opt solid wide" id="ateBtn" type="button">이거 먹었어요</button>
+      <button class="opt" id="nextBtn" type="button">다른 메뉴 보기</button>
+      <button class="opt any" id="resetBtn" type="button">처음부터 다시</button>
+      <button class="opt any wide random" id="randomBtn2" type="button">랜덤으로 다시 뽑기</button>
+    </div>
+    <section class="said" id="said" aria-labelledby="saidTitle">
+      <h3 id="saidTitle"></h3>
+      <p class="note" id="saidNote"></p>
+      <ul class="shops" id="shops"></ul>
+      <button class="link" id="moreShops" type="button">다른 곳 보기</button>
+      <p class="note">출처: <a id="saidSrc" target="_blank" rel="noopener">GenRank.com</a> <span id="saidWeek"></span></p>
+    </section>
+    <div class="find" id="find">
+      <h3 id="findTitle">근처 매장 찾기</h3>
+      <p class="find-q">검색어 <strong id="findQ"></strong></p>
+      <div class="find-links">
+        <a class="opt any" id="naverLink" target="_blank" rel="noopener noreferrer">네이버지도</a>
+        <a class="opt any" id="kakaoLink" target="_blank" rel="noopener noreferrer">카카오맵</a>
+      </div>
+      <button class="link on-bg" id="widerBtn" type="button"></button>
+    </div>
+    <a class="link on-bg" id="recipeLink" target="_blank" rel="noopener noreferrer">이 메뉴 레시피 찾기</a>
+    <button class="link on-bg" id="hideBtn" type="button">이 메뉴 다시 안 보기</button>
+    <div class="others">
+      <h3 id="othersTitle"></h3>
+      <div class="chips" id="chips"></div>
+    </div>
+  </section>
+
+  <section class="paper" aria-labelledby="logTitle">
+    <div class="log-head">
+      <button class="nav" id="prevMonth" type="button" aria-label="이전 달">‹</button>
+      <h2 id="logTitle"></h2>
+      <button class="nav" id="nextMonth" type="button" aria-label="다음 달">›</button>
+    </div>
+    <p class="log-count"><strong id="logCount">0</strong> / 60끼 <span id="logLeft"></span></p>
+    <div class="bar" aria-hidden="true"><span id="logBar"></span></div>
+    <p class="note" id="exNote"></p>
+    <label class="check"><input type="checkbox" id="famChk"> 비슷한 메뉴도 같이 빼기 <span>(김치찌개를 먹으면 차돌 김치찌개도 빠져요)</span></label>
+    <div id="logList"></div>
+
+    <div class="add">
+      <h3>먹은 것 직접 추가</h3>
+      <div class="add-row">
+        <input id="addName" type="text" placeholder="메뉴 이름" autocomplete="off" aria-label="먹은 메뉴 이름">
+        <input id="addDate" type="date" aria-label="먹은 날짜">
+      </div>
+      <div class="chips" id="addSuggest"></div>
+      <button class="opt solid" id="addBtn" type="button">기록에 추가</button>
+    </div>
+
+    <details class="hiddenbox" id="hiddenBox">
+      <summary>숨긴 메뉴 <span id="hiddenCount">0</span>개</summary>
+      <p class="note">누르면 다시 추천에 나옵니다.</p>
+      <div class="chips" id="hiddenList"></div>
+    </details>
+
+    <p class="note" id="savePlace"></p>
+    <button class="link" id="clearMonth" type="button">이 달 기록 모두 지우기</button>
+  </section>
+  <footer class="foot">
+    <p>갈래별로 보기<br><!--분야--></p>
+    <p>가게 이름 출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a> %주% 측정 주. AI 서비스가 답에서 이름을 댄 곳이고, 맛이나 판매 순위가 아니에요. 메뉴는 직접 모았어요.</p>
+  </footer>
+</main>
+
+<script>
+/*여기에 메뉴*/
+
+const ANY = "any";
+const QUESTIONS = [
+  { label: "맵기", q: "매운 거 먹을래요?",
+    opts: [[1,"매콤하게"],[0,"안 맵게"],[ANY,"상관없음"]],
+    test: (m, v) => m[4] === v },
+  { label: "당기는 것", q: "지금 뭐가 당겨요?",
+    opts: [["r","밥"],["n","면"],["s","국물"],["m","고기"],["e","빵·떡·그 외"],
+           ["c","커피·차·음료"],["b","베이커리"],["k","케이크·쿠키"],["i","아이스크림·빙수"],["g","과자·간식"],["f","과일"],["t","떡·한과"],
+           [ANY,"상관없음"]],
+    test: (m, v) => m[3].includes(v) },
+  { label: "종류", q: "어떤 종류가 좋아요?",
+    opts: [["K","한식"],["C","중식"],["J","일식"],["W","양식"],["B","분식"],["A","아시안"],["F","치킨·버거"],["D","카페·디저트"],[ANY,"상관없음"]],
+    test: (m, v) => m[1] === v },
+  { label: "양", q: "얼마나 먹을 건가요?",
+    opts: [["l","가볍게"],["h","든든하게"],[ANY,"상관없음"]],
+    test: (m, v) => m[5] === v },
+  { label: "어디서", q: "어디서 먹을 건가요?",
+    opts: [["h","집에서"],["d","배달"],["o","나가서"],[ANY,"상관없음"]],
+    test: (m, v) => m[2].includes(v) }
+];
+
+const CHIP_FIRST = 3;
+const CHIP_STEP = 40;
+const MEAL_GOAL = 60;
+const TIER_WEIGHT = [1, 10, 5, 2, 1];   // 대표 메뉴일수록 먼저 나오게
+const state = { answers: QUESTIONS.map(() => null), step: 0, list: [], idx: 0, fallback: false, shown: CHIP_FIRST, wideFor: "" };
+const $ = (id) => document.getElementById(id);
+
+/* ---------- 같은 메뉴 · 비슷한 메뉴 판단 ---------- */
+const BRANDS = ["맥도날드","버거킹","롯데리아","맘스터치","KFC","노브랜드버거","쉐이크쉑","프랭크버거","파이브가이즈","써브웨이","이삭토스트","에그드랍","홍루이젠","도미노피자","피자헛","파파존스","미스터피자","피자알볼로","피자스쿨","엽기떡볶이","신전떡볶이","죠스떡볶이","청년다방","배떡","응급실국물떡볶이","두끼","본죽","한솥도시락","고봉민김밥","바르다김선생","김가네","봉추찜닭","두찜","가장맛있는족발","원할머니보쌈족발","새마을식당","홍콩반점","한신포차","본가","명륜진사갈비","놀부부대찌개","명동교자","탕화쿵푸","아웃백","매드포갈릭","스타벅스","메가커피","빽다방","이디야","투썸플레이스","공차","할리스","폴바셋","설빙","던킨","크리스피크림","노티드","배스킨라빈스","성심당","bhc","BBQ","교촌","굽네","푸라닭","멕시카나","자담","페리카나","60계","네네","처갓집","노랑통닭","지코바","보드람","바른치킨"];
+const FAMILIES = ["김치찌개","된장찌개","순두부찌개","부대찌개","짜글이","김치볶음밥","짜장면","짬뽕","탕수육","마라탕","마라샹궈","떡볶이","라면","삼계탕","칼국수","수제비","냉면","돈가스","돈카츠","와퍼","삼각김밥","닭갈비","찜닭","족발","보쌈","삼겹살","갈비탕","설렁탕","곰탕","육개장","감자탕","닭발","쌀국수","팟타이","우동","라멘","카레","콩국수","막국수","짬뽕밥","순대국밥","해장국","닭볶음탕","제육볶음"]
+  .sort((a, b) => b.length - a.length);
+
+function normKey(name) {
+  let n = String(name).trim();
+  for (let i = 0; i < BRANDS.length; i++) {
+    if (n.indexOf(BRANDS[i] + " ") === 0) { n = n.slice(BRANDS[i].length + 1); break; }
+  }
+  n = n.replace(/\(.*?\)/g, "").replace(/\s+/g, "").replace(/돈까스/g, "돈가스").replace(/라떼/g, "라테");
+  if (n.length > 3 && n.slice(-2) === "치킨") n = n.slice(0, -2);
+  return n || String(name);
+}
+function famOf(key) {
+  for (let i = 0; i < FAMILIES.length; i++) {
+    const f = FAMILIES[i];
+    if (key.length >= f.length && key.slice(-f.length) === f) return f === "돈카츠" ? "돈가스" : f;
+  }
+  return "";
+}
+// 지도에서 찾을 때 쓰는 검색어
+const BRAND_QUERY = { "bhc": "bhc치킨", "BBQ": "BBQ치킨", "교촌": "교촌치킨", "굽네": "굽네치킨", "자담": "자담치킨", "60계": "60계치킨", "네네": "네네치킨", "처갓집": "처갓집양념치킨", "보드람": "보드람치킨", "지코바": "지코바치킨", "본가": "본가 우삼겹" };
+const GENERIC_TAIL = ["구이", "정식", "세트", "볶음", "찜", "조림", "튀김", "무침", "꼬치", "요리", "플래터", "모둠", "도시락"];
+function brandOf(name) {
+  for (let i = 0; i < BRANDS.length; i++) {
+    if (name.indexOf(BRANDS[i] + " ") === 0) return BRANDS[i];
+  }
+  return name.indexOf("교촌") === 0 ? "교촌" : "";
+}
+function findInfo(menu) {
+  const name = menu[0].replace(/\s*\(.*?\)/g, "").trim() || menu[0];
+  const brand = brandOf(menu[0]);
+  if (brand) return { name: name, q: BRAND_QUERY[brand] || brand, wide: "", brand: true };
+  const parts = name.split(/\s+/);
+  const tail = parts[parts.length - 1];
+  return { name: name, q: name, wide: parts.length > 1 && GENERIC_TAIL.indexOf(tail) === -1 ? tail : "", brand: false };
+}
+const META = new Map();
+MENUS.forEach((m) => { const k = normKey(m[0]); META.set(m[0], [k, famOf(k)]); });
+
+/* ---------- 기기 저장 ---------- */
+function readJson(key, fallback) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+}
+function writeJson(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+}
+function localWorks() {
+  try { localStorage.setItem("wte:test", "1"); localStorage.removeItem("wte:test"); return true; } catch (e) { return false; }
+}
+const savedPrefs = readJson("wte:prefs", null) || {};
+const prefs = {
+  scope: ["meal", "snack", "all"].indexOf(savedPrefs.scope) !== -1 ? savedPrefs.scope : "meal",
+  family: savedPrefs.family !== false
+};
+const savedHidden = readJson("wte:hidden", []);
+const hidden = new Set(Array.isArray(savedHidden) ? savedHidden.filter((x) => typeof x === "string") : []);
+let ver = 0;                       // 기록·숨김·범위가 바뀔 때마다 올림
+function bump() { ver++; }
+
+/* ---------- 먹은 기록 저장 ---------- */
+const pad = (n) => String(n).padStart(2, "0");
+function ymd(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function todayStr() { return ymd(new Date()); }
+function nowYm() { return todayStr().slice(0, 7); }
+function shiftYm(ym, delta) {
+  const d = new Date(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)) - 1 + delta, 1);
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1);
+}
+
+const LS_PREFIX = "wte:log:";
+const log = { months: {}, viewYm: nowYm(), place: "local", db: null, uid: null, synced: {}, chains: {}, deleted: {} };
+
+function cleanItems(v) {
+  if (!Array.isArray(v)) return [];
+  const out = [];
+  v.forEach((x) => {
+    if (x && typeof x.n === "string" && typeof x.d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.d)) {
+      const item = { id: String(x.id || (x.d + ":" + x.n)), n: x.n, d: x.d };
+      if (x.p) item.p = 1;
+      out.push(item);
+    }
+  });
+  return out;
+}
+function monthItems(ym) {
+  if (!log.months[ym]) log.months[ym] = cleanItems(readJson(LS_PREFIX + ym, null));
+  return log.months[ym];
+}
+let infoCache = null;
+function eatenInfo() {
+  const ym = nowYm();
+  if (!infoCache || infoCache.ym !== ym || infoCache.ver !== ver) {
+    const keys = new Set(), fams = new Set();
+    monthItems(ym).forEach((x) => {
+      const k = normKey(x.n);
+      keys.add(k);
+      const f = famOf(k);
+      if (f) fams.add(f);
+    });
+    infoCache = { ym: ym, ver: ver, keys: keys, fams: fams };
+  }
+  return infoCache;
+}
+function eatenExact(name) {
+  const mt = META.get(name);
+  return eatenInfo().keys.has(mt ? mt[0] : normKey(name));
+}
+function goneByRecord(m) {
+  const e = eatenInfo(), mt = META.get(m[0]);
+  if (e.keys.has(mt[0])) return true;
+  return prefs.family && mt[1] !== "" && e.fams.has(mt[1]);
+}
+function excluded(m) { return hidden.has(m[0]) || goneByRecord(m); }
+function inScope(m) {
+  if (prefs.scope === "all") return true;
+  if (prefs.scope === "snack") return m[1] === "D";
+  return m[1] !== "D" && !m[7];
+}
+let poolCache = null;
+function pool() {
+  const ym = nowYm();
+  if (poolCache && poolCache.ver === ver && poolCache.ym === ym) return poolCache.list;
+  const scoped = MENUS.filter(inScope);
+  let list = scoped.filter((m) => !excluded(m));
+  if (!list.length) list = scoped;
+  poolCache = { ver: ver, ym: ym, list: list };
+  return list;
+}
+
+function setPlace(place) {
+  log.place = place;
+  const el = $("savePlace");
+  if (place === "cloud") el.textContent = "저장 위치: 이 페이지 (내 계정). 다른 기기에서 이 페이지를 열어도 기록이 보여요.";
+  else if (place === "local") el.textContent = "저장 위치: 이 기기의 브라우저. 브라우저 데이터를 지우면 기록도 사라져요.";
+  else el.textContent = "이 브라우저에서는 저장이 안 돼요. 페이지를 닫으면 기록이 사라집니다.";
+}
+function userDoc(name) { return log.db.doc("data/users/" + log.uid + "/" + name); }
+function chain(key, job) {
+  const next = (log.chains[key] || Promise.resolve()).then(job);
+  log.chains[key] = next.catch(() => {});
+  return next;
+}
+function saveMonth(ym) {
+  bump();
+  const okLocal = writeJson(LS_PREFIX + ym, monthItems(ym));
+  if (!(log.db && log.uid)) { if (!okLocal) setPlace("none"); return; }
+  if (!log.synced[ym]) { syncMonth(ym); return; }
+  chain(ym, () => {
+    const items = monthItems(ym);
+    return userDoc("log-" + ym).set({ items: items.map((x) => ({ id: x.id, n: x.n, d: x.d })) }).then(() => {
+      items.forEach((x) => { delete x.p; });
+      writeJson(LS_PREFIX + ym, items);
+      setPlace("cloud");
+    });
+  }).catch(() => { setPlace(okLocal ? "local" : "none"); });
+}
+function syncMonth(ym) {
+  if (!(log.db && log.uid) || log.synced[ym]) return Promise.resolve();
+  log.synced[ym] = true;
+  return chain(ym, () => userDoc("log-" + ym).get().then((snap) => {
+    const mine = monthItems(ym);
+    let needWrite = false;
+    if (snap.exists) {
+      const gone = log.deleted[ym] || new Set();
+      const all = cleanItems((snap.data() || {}).items);
+      const remote = all.filter((x) => !gone.has(x.id));
+      const ids = new Set(remote.map((x) => x.id));
+      const pending = mine.filter((x) => x.p && !ids.has(x.id));
+      needWrite = pending.length > 0 || remote.length !== all.length;
+      log.months[ym] = remote.concat(pending);
+    } else {
+      needWrite = mine.length > 0;
+    }
+    bump();
+    writeJson(LS_PREFIX + ym, monthItems(ym));
+    setPlace("cloud");
+    if (needWrite) saveMonth(ym);
+    render(false);
+  })).catch(() => { log.synced[ym] = false; });
+}
+function saveHidden() {
+  bump();
+  writeJson("wte:hidden", Array.from(hidden));
+  if (log.db && log.uid) {
+    chain("_hidden", () => userDoc("hidden").set({ names: Array.from(hidden) })).catch(() => {});
+  }
+}
+function syncHidden() {
+  return chain("_hidden", () => userDoc("hidden").get().then((snap) => {
+    const remote = snap.exists && Array.isArray((snap.data() || {}).names) ? snap.data().names : [];
+    const before = hidden.size;
+    remote.forEach((n) => { if (typeof n === "string") hidden.add(n); });
+    if (hidden.size !== before) { bump(); writeJson("wte:hidden", Array.from(hidden)); render(false); }
+    if (hidden.size !== remote.length) return userDoc("hidden").set({ names: Array.from(hidden) });
+  })).catch(() => {});
+}
+async function initCloud() {
+  if (!window.claude || typeof window.claude.use !== "function") return;
+  try {
+    const got = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    if (!got[0] || !got[1]) return;
+    const uid = await got[1].id();
+    if (!uid) return;
+    log.db = got[0];
+    log.uid = uid;
+    await syncMonth(nowYm());
+    if (log.viewYm !== nowYm()) await syncMonth(log.viewYm);
+    await syncHidden();
+  } catch (e) { /* 기기 저장으로 계속 */ }
+}
+
+function addRecord(name, dateStr) {
+  name = String(name || "").trim();
+  if (!name) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr || "")) dateStr = todayStr();
+  const ym = dateStr.slice(0, 7);
+  monthItems(ym).push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), n: name, d: dateStr, p: 1 });
+  log.viewYm = ym;
+  saveMonth(ym);
+  return true;
+}
+function removeRecord(ym, id) {
+  log.months[ym] = monthItems(ym).filter((x) => x.id !== id);
+  (log.deleted[ym] = log.deleted[ym] || new Set()).add(id);
+  saveMonth(ym);
+}
+
+/* ---------- 날씨에 따라 뽑힐 확률 조정 ---------- */
+// 메뉴를 뜨거운 것(h) / 시원한 것(c) / 그 외로 나눈다. 국물 요리는 기본으로 뜨거운 것.
+const COLD_FIRST = /(초계|물회|냉짬뽕|냉면|콩국수|가스파초|묵밥|냉 라면|냉우동|냉모밀|냉국수|자루우동)/;
+const HOT_RE = /(찌개|전골|국밥|해장국|뚝배기|탕\)?$|탕 |샤브|나베|훠궈|스키야키|죽\)?$|돌솥|솥밥|그라탕|스튜|찜닭)/;
+const COLD_RE = /(냉파스타|냉채|중국냉면|량몐|량피|밀면|막국수|메밀소바|붓카케|히야시|소멘|츠케 소바|토로로 소바|동치미|비빔면|비빔국수|김치말이|골뱅이소면|쟁반국수|비빔당면|회국수|쫄면|세비체|카르파초|샐러드|포케|월남쌈)/;
+const COLD_SNACK = /(빙수|설빙|아이스|젤라토|셔벗|스무디|프라페|프라푸치노|플랫치노|블렌디드|피지오|크러쉬|에이드|쉐이크|셰이크|주스|콜드 ?브루|화채|파르페|맥플러리|토네이도|선데|소프트|쿨피|할로할로|첸돌|카키고리|수박|참외|콜라$|사이다$|탄산수|식혜|수정과)/;
+const HOT_SNACK = /(녹차$|홍차|보이차|우롱차|자스민차|둥굴레차|메밀차|국화차|모과차|한라봉차|꿀차|인삼차|유자차|레몬차|생강차|대추차|쌍화차|오미자차|매실차|율무차|캐모마일|페퍼민트 티|루이보스|얼그레이 티$|차이 티| 차$|핫초코|핫 초콜릿|호빵|찐빵|군고구마|군밤|붕어빵|호떡|찐 |타이야키|델리만쥬|호두과자)/;
+const RAIN_RE = /(파전|전\)?$|빈대떡|부침|칼국수|수제비|짬뽕|우동$|국밥|라면$|어묵탕|떡볶이$|김치찌개$|부대찌개$)/;
+const BOYANG_RE = /(삼계탕|백숙|해신탕|반계탕|옻닭|추어탕|장어탕|흑염소|닭한마리)/;   // 한여름 보양식은 더워도 줄이지 않는다
+function tempKind(m) {
+  const n = m[0];
+  if (m[1] === "D") {
+    if (m[3].indexOf("i") !== -1 || COLD_SNACK.test(n)) return "c";
+    return HOT_SNACK.test(n) ? "h" : "";
+  }
+  if (/^온 /.test(n)) return "h";
+  if (COLD_FIRST.test(n)) return "c";
+  if (m[3].indexOf("s") !== -1 || HOT_RE.test(n)) return "h";
+  return COLD_RE.test(n) ? "c" : "";
+}
+const WXK = new Map();
+MENUS.forEach((m) => { WXK.set(m[0], [tempKind(m), m[1] !== "D" && RAIN_RE.test(m[0]), BOYANG_RE.test(m[0])]); });
+
+// 기온(°C)별 배수. 18~23°C는 그대로, 추울수록 뜨거운 메뉴가 늘고 더울수록 시원한 메뉴가 는다.
+const HOT_PTS = [[-5, 2.2], [5, 1.8], [12, 1.4], [18, 1], [23, 1], [28, 0.55], [33, 0.35]];
+const COLD_PTS = [[-5, 0.3], [5, 0.4], [12, 0.65], [18, 1], [23, 1], [28, 1.9], [33, 2.6]];
+const RAIN_BOOST = 1.4;
+const BOYANG_HEAT = 26, BOYANG_BOOST = 1.2;
+function lerp(pts, t) {
+  if (t <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) {
+    if (t <= pts[i][0]) {
+      const a = pts[i - 1], b = pts[i];
+      return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]);
+    }
+  }
+  return pts[pts.length - 1][1];
+}
+// 서울 평년(1991~2020) 월별 낮 최고기온. 실시간 날씨를 못 받을 때 날짜로 추정하는 데 쓴다.
+const NORMAL_MAX = [2, 5, 11, 18, 24, 28, 29, 30, 26, 20, 12, 4];
+function seasonTemp(d) {
+  const m = d.getMonth(), day = d.getDate();
+  const a = day >= 15 ? m : (m + 11) % 12, b = (a + 1) % 12;
+  const t = day >= 15 ? (day - 15) / 30 : (day + 15) / 30;
+  return NORMAL_MAX[a] + (NORMAL_MAX[b] - NORMAL_MAX[a]) * t;
+}
+const MANUAL_TEMP = { hot: 31, mild: 20, cold: 0 };
+const wx = { mode: "auto", rainPick: null, live: null, cur: null };
+(function () {
+  const s = readJson("wte:wx", null);          // 직접 고른 날씨는 그날만 유지
+  if (s && s.day === todayStr()) {
+    if (s.mode === "hot" || s.mode === "mild" || s.mode === "cold") wx.mode = s.mode;
+    if (typeof s.rain === "boolean") wx.rainPick = s.rain;
+  }
+})();
+function refreshWx() {
+  let temp, src;
+  if (wx.mode !== "auto") { temp = MANUAL_TEMP[wx.mode]; src = "manual"; }
+  else if (wx.live) { temp = wx.live.temp; src = "live"; }
+  else { temp = seasonTemp(new Date()); src = "season"; }
+  const rain = wx.rainPick !== null ? wx.rainPick : !!(wx.live && wx.live.rain);
+  wx.cur = { temp: temp, rain: rain, src: src, hot: lerp(HOT_PTS, temp), cold: lerp(COLD_PTS, temp) };
+  return wx.cur;
+}
+function saveWx() { writeJson("wte:wx", { day: todayStr(), mode: wx.mode, rain: wx.rainPick }); }
+function wxFactor(m) {
+  const k = WXK.get(m[0]), c = wx.cur;
+  let f = 1;
+  if (k[0] === "h") f = (k[2] && c.temp >= BOYANG_HEAT) ? Math.max(c.hot, BOYANG_BOOST) : c.hot;
+  else if (k[0] === "c") f = c.cold;
+  if (c.rain && k[1]) f *= RAIN_BOOST;
+  return f;
+}
+function drawWeight(m) { return (TIER_WEIGHT[m[6]] || 1) * wxFactor(m); }
+// 첫 추천으로 뽑힐 확률 = 그 메뉴 가중치 / 후보 전체 가중치. 뜨거운·시원한 메뉴별로 합친다.
+function wxOdds(list) {
+  let tw = 0, hw = 0, cw = 0, tb = 0, hb = 0, cb = 0;
+  list.forEach((m) => {
+    const b = TIER_WEIGHT[m[6]] || 1, w = b * wxFactor(m), k = WXK.get(m[0])[0];
+    tb += b; tw += w;
+    if (k === "h") { hb += b; hw += w; } else if (k === "c") { cb += b; cw += w; }
+  });
+  return tw ? { hot: hw / tw, cold: cw / tw, hot0: hb / tb, cold0: cb / tb } : null;
+}
+// 실시간 기온은 따로 내려받은 파일이나 자체 주소에서만 받는다. Claude 페이지 안에서는 외부 접속이 막혀 있다.
+function loadLiveWeather() {
+  if (window.claude || typeof fetch !== "function") return;
+  const cached = readJson("wte:live", null);
+  if (cached && typeof cached.temp === "number" && Date.now() - cached.at < 30 * 60000) { wx.live = cached; return; }
+  const ctl = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = setTimeout(() => { if (ctl) ctl.abort(); }, 6000);
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&current=temperature_2m,apparent_temperature,precipitation&timezone=Asia%2FSeoul", ctl ? { signal: ctl.signal } : undefined)
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error("weather"))))
+    .then((j) => {
+      const c = j && j.current;
+      const t = c && (typeof c.apparent_temperature === "number" ? c.apparent_temperature : c.temperature_2m);
+      if (typeof t !== "number") return;
+      wx.live = { temp: t, rain: Number(c.precipitation) > 0, at: Date.now() };
+      writeJson("wte:live", wx.live);
+      render(false);
+    })
+    .catch(() => {})
+    .then(() => clearTimeout(timer));
+}
+function pct(x) { return x > 0 && x < 0.01 ? "1% 미만" : Math.round(x * 100) + "%"; }
+function times(x) { return (Math.round(x * 10) / 10).toFixed(1) + "배"; }
+function renderWx() {
+  const c = refreshWx();
+  $("wxTemp").textContent = Math.round(c.temp) + "°C";
+  Array.prototype.forEach.call($("wxMode").children, (b) => {
+    b.setAttribute("aria-pressed", b.dataset.wx === wx.mode ? "true" : "false");
+  });
+  $("rainChk").checked = c.rain;
+  let text = c.src === "live" ? "서울의 지금 체감 기온이에요 (자료: Open-Meteo)."
+    : c.src === "manual" ? "직접 고른 날씨예요. 내일은 자동으로 돌아갑니다."
+    : (new Date().getMonth() + 1) + "월 서울의 평년 낮 기온으로 추정했어요.";
+  if (Math.abs(c.hot - 1) < 0.05 && Math.abs(c.cold - 1) < 0.05) text += " 이 기온에서는 뜨거운 메뉴와 시원한 메뉴를 똑같이 뽑아요.";
+  else text += " 뜨거운 국물·찌개류는 " + times(c.hot) + ", 시원한 메뉴는 " + times(c.cold) + "로 뽑아요.";
+  if (c.rain) text += " 비 오는 날 메뉴(전·칼국수·짬뽕 등)는 " + times(RAIN_BOOST) + " 더.";
+  $("wxNote").textContent = text;
+  let list = exactMatches();
+  if (!list.length) list = pool();
+  const o = wxOdds(list);
+  $("wxOdds").textContent = !o || (o.hot0 === 0 && o.cold0 === 0) ? "지금 후보에는 날씨를 타는 메뉴가 없어요."
+    : "지금 후보에서 뜨거운 메뉴가 나올 확률 " + pct(o.hot) + " (날씨 반영 전 " + pct(o.hot0) + "), 시원한 메뉴 " + pct(o.cold) + " (반영 전 " + pct(o.cold0) + ").";
+}
+
+/* ---------- 메뉴 고르기 ---------- */
+function matches(m, skip) {
+  for (let j = 0; j < QUESTIONS.length; j++) {
+    if (j === skip) continue;
+    const v = state.answers[j];
+    if (v !== null && v !== ANY && !QUESTIONS[j].test(m, v)) return false;
+  }
+  return true;
+}
+function score(menu) {
+  let s = 0;
+  QUESTIONS.forEach((q, i) => {
+    const v = state.answers[i];
+    if (v !== null && v !== ANY && q.test(menu, v)) s++;
+  });
+  return s;
+}
+function exactMatches() { return pool().filter((m) => matches(m, -1)); }
+function liveOpts(i) {
+  const q = QUESTIONS[i];
+  const base = pool().filter((m) => matches(m, i));
+  return q.opts.filter((o) => o[0] !== ANY && base.some((m) => q.test(m, o[0])));
+}
+function weightedOrder(arr) {
+  return arr.map((m) => [Math.pow(Math.random(), 1 / drawWeight(m)), m])
+    .sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+}
+function labelOf(i) {
+  const v = state.answers[i];
+  if (v === null) return "";
+  if (v === ANY) return "아무거나";
+  return QUESTIONS[i].opts.find((o) => o[0] === v)[1];
+}
+
+function buildResult() {
+  let list = exactMatches();
+  state.fallback = false;
+  if (!list.length) {
+    const p = pool();
+    let best = 0;
+    p.forEach((m) => { const s = score(m); if (s > best) best = s; });
+    list = p.filter((m) => score(m) === best);
+    state.fallback = true;
+  }
+  state.list = weightedOrder(list);
+  state.idx = 0;
+  state.shown = CHIP_FIRST;
+}
+// 고를 게 하나뿐인 질문은 건너뛰고 다음 질문(또는 결과)으로 간다
+function advance() {
+  for (;;) {
+    const next = state.answers.indexOf(null);
+    if (next === -1) { buildResult(); state.step = "result"; return; }
+    if (liveOpts(next).length >= 2) { state.step = next; return; }
+    state.answers[next] = ANY;
+  }
+}
+function restart() {
+  state.answers = QUESTIONS.map(() => null);
+  advance();
+}
+function choose(value) {
+  state.answers[state.step] = value;
+  advance();
+  render(true);
+}
+
+function renderScope() {
+  const names = { meal: "식사 중에서 랜덤", snack: "간식·디저트 중에서 랜덤", all: "전체 랜덤" };
+  Array.prototype.forEach.call($("scope").children, (b) => {
+    b.setAttribute("aria-pressed", b.dataset.scope === prefs.scope ? "true" : "false");
+  });
+  $("randomBtn").textContent = "고르기 귀찮아요, " + names[prefs.scope];
+}
+
+function renderRows() {
+  const rows = $("rows");
+  rows.textContent = "";
+  QUESTIONS.forEach((q, i) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "row" + (state.step === i ? " now" : "");
+    const answered = state.answers[i] !== null;
+    btn.setAttribute("aria-label", q.label + (answered ? ": " + labelOf(i) + ", 눌러서 바꾸기" : ": 아직 안 고름"));
+    const l = document.createElement("span");
+    l.className = "row-label";
+    l.textContent = q.label;
+    const v = document.createElement("span");
+    v.className = "row-value";
+    v.textContent = labelOf(i);
+    btn.append(l, v);
+    btn.addEventListener("click", () => { state.step = i; render(false); });
+    li.append(btn);
+    rows.append(li);
+  });
+}
+
+function renderCount() {
+  const el = $("count");
+  el.textContent = "";
+  const strong = document.createElement("strong");
+  strong.textContent = exactMatches().length + "개";
+  el.append("후보 ", strong);
+}
+
+function renderAsk() {
+  const q = QUESTIONS[state.step];
+  $("askStep").textContent = "질문 " + (state.step + 1) + " / " + QUESTIONS.length;
+  $("askQ").textContent = q.q;
+  let opts = liveOpts(state.step);
+  opts = opts.length ? opts.concat(q.opts.filter((o) => o[0] === ANY)) : q.opts;
+  const box = $("opts");
+  box.textContent = "";
+  opts.forEach(([value, text]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt" + (value === ANY ? " any" : "");
+    if (value === ANY && opts.length % 2 === 1) b.className += " wide";
+    b.textContent = text;
+    b.addEventListener("click", () => choose(value));
+    box.append(b);
+  });
+}
+
+// 지금 메뉴 다음부터 돌면서, 아직 추천할 수 있는 후보의 위치를 순서대로
+function otherIndexes() {
+  const out = [];
+  for (let k = 1; k < state.list.length; k++) {
+    const i = (state.idx + k) % state.list.length;
+    if (!excluded(state.list[i])) out.push(i);
+  }
+  return out;
+}
+
+function renderPick(stampIt) {
+  const menu = state.list[state.idx];
+  const ate = eatenExact(menu[0]);
+  $("pickName").textContent = menu[0];
+
+  const note = $("note");
+  if (ate) note.textContent = "이번 달 기록에 있어요. 이번 달에는 다시 추천하지 않아요.";
+  else if (state.fallback) note.textContent = "고른 조건에 다 맞는 메뉴가 없어서, 가장 가까운 메뉴를 골랐어요.";
+  else if (wxFactor(menu) >= 1.15) note.textContent = "오늘 날씨에 맞춰 더 자주 나오게 한 메뉴예요.";
+  else note.textContent = "";
+  note.hidden = !note.textContent;
+
+  const stamp = $("stamp");
+  stamp.textContent = ate ? "먹음" : "결정";
+  if (stampIt) {
+    stamp.classList.remove("hit");
+    void stamp.offsetWidth;
+    stamp.classList.add("hit");
+  }
+
+  const ateBtn = $("ateBtn");
+  ateBtn.disabled = ate;
+  ateBtn.textContent = ate ? "기록했어요" : "이거 먹었어요";
+
+  const others = otherIndexes();
+  $("othersTitle").textContent = others.length ? "다른 후보 " + others.length + "개" : "다른 후보가 없어요";
+  const chips = $("chips");
+  chips.textContent = "";
+  others.slice(0, state.shown).forEach((i) => {
+    const c = document.createElement("button");
+    c.type = "button";
+    c.className = "chip";
+    c.textContent = state.list[i][0];
+    c.addEventListener("click", () => { state.idx = i; state.shown = CHIP_FIRST; renderPick(true); });
+    chips.append(c);
+  });
+  if (others.length > state.shown) {
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "chip more";
+    more.textContent = "후보 더 보기";
+    more.addEventListener("click", () => { state.shown += CHIP_STEP; renderPick(false); });
+    chips.append(more);
+  }
+  $("nextBtn").disabled = !others.length;
+  renderFind();
+}
+
+// 이 메뉴와 이어지는, AI가 답에서 이름을 댄 가게. 누를 때마다 다른 곳을 보여 준다
+const KIND = new Map(MENUS.map((m, i) => [m[0], GR.map[i]]));
+let saidFor = "", saidAt = 0, saidList = [];
+function renderSaid(menu) {
+  const g = GR.kinds[KIND.get(menu[0])], G = "https://www.genrank.com/ko-kr/";
+  $("said").hidden = !g;
+  if (!g) return;
+  if (saidFor !== menu[0]) {
+    saidFor = menu[0]; saidAt = 0;
+    const b = brandOf(menu[0]).toLowerCase();
+    saidList = g.shops.map((s) => [b && s[0].toLowerCase().indexOf(b) !== -1 ? -1 : Math.random(), s]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+  }
+  $("saidTitle").textContent = "AI가 말한 " + g.name + (g.cat.indexOf("products") === 0 ? " 이름" : " 가게");
+  $("saidNote").textContent = g.shops.length + "곳 가운데 섞어서 보여요. 이 메뉴가 있는지는 가게에 확인하세요.";
+  const box = $("shops");
+  box.textContent = "";
+  for (let i = 0; i < Math.min(3, saidList.length); i++) {
+    const s = saidList[(saidAt + i) % saidList.length], li = document.createElement("li"), a = document.createElement("a");
+    a.textContent = s[0]; a.href = G + "e/" + encodeURIComponent(s[1]); a.target = "_blank"; a.rel = "noopener";
+    li.append(a);
+    if (g.cat.indexOf("products") !== 0) {
+      const sp = document.createElement("span");
+      [["네이버지도", "https://map.naver.com/p/search/"], ["카카오맵", "https://map.kakao.com/link/search/"]].forEach((x) => {
+        const l = document.createElement("a"); l.textContent = x[0]; l.href = x[1] + encodeURIComponent(s[0]); l.target = "_blank"; l.rel = "noopener"; sp.append(l);
+      });
+      li.append(sp);
+    }
+    box.append(li);
+  }
+  $("moreShops").hidden = saidList.length <= 3;
+  $("saidSrc").href = G + "c/" + g.cat;
+  $("saidWeek").textContent = GR.week + " 측정 주";
+}
+$("moreShops").addEventListener("click", () => { saidAt += 3; renderSaid(state.list[state.idx]); });
+
+// 결과 메뉴를 파는 곳을 지도 서비스에서 검색하는 링크 (집에서만 먹는 메뉴는 레시피 검색)
+function renderFind() {
+  const menu = state.list[state.idx];
+  const info = findInfo(menu);
+  const canStore = /[do]/.test(menu[2]);
+  const canCook = menu[2].indexOf("h") !== -1 && menu[1] !== "D";
+  $("find").hidden = !canStore;
+  if (canStore) {
+    const useWide = info.wide !== "" && state.wideFor === menu[0];
+    const q = useWide ? info.wide : info.q;
+    $("findTitle").textContent = info.brand ? "가까운 지점 찾기" : "근처 매장 찾기";
+    $("findQ").textContent = q;
+    $("naverLink").href = "https://map.naver.com/p/search/" + encodeURIComponent(q);
+    $("kakaoLink").href = "https://map.kakao.com/link/search/" + encodeURIComponent(q);
+    const w = $("widerBtn");
+    w.hidden = info.wide === "";
+    w.textContent = useWide ? "원래 검색어 ‘" + info.q + "’로 돌아가기" : "결과가 없으면 ‘" + info.wide + "’만으로 넓게 찾기";
+  }
+  renderSaid(menu);
+  const r = $("recipeLink");
+  r.hidden = !canCook;
+  if (canCook) r.href = "https://search.naver.com/search.naver?query=" + encodeURIComponent(info.name + " 레시피");
+}
+
+/* ---------- 이번 달 먹은 것 ---------- */
+const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+function dayLabel(d) {
+  const dt = new Date(Number(d.slice(0, 4)), Number(d.slice(5, 7)) - 1, Number(d.slice(8, 10)));
+  return (dt.getMonth() + 1) + "월 " + dt.getDate() + "일 (" + WEEK[dt.getDay()] + ")";
+}
+function renderLog() {
+  const ym = log.viewYm;
+  const items = monthItems(ym);
+  $("logTitle").textContent = Number(ym.slice(0, 4)) + "년 " + Number(ym.slice(5, 7)) + "월 먹은 것";
+  $("nextMonth").disabled = ym >= nowYm();
+  $("logCount").textContent = items.length;
+  const left = MEAL_GOAL - items.length;
+  $("logLeft").textContent = left > 0 ? "· " + left + "끼 남음" : "· 60끼를 채웠어요";
+  $("logBar").style.width = Math.min(100, Math.round(items.length / MEAL_GOAL * 100)) + "%";
+
+  let gone = 0;
+  for (let i = 0; i < MENUS.length; i++) if (goneByRecord(MENUS[i])) gone++;
+  $("exNote").textContent = gone
+    ? "이번 달 기록 때문에 추천에서 빠진 메뉴: " + gone + "개. 다음 달이 되면 다시 나옵니다."
+    : "이번 달에 먹은 메뉴는 추천에서 빠져요. 다음 달이 되면 다시 나옵니다.";
+  $("famChk").checked = prefs.family;
+
+  const box = $("logList");
+  box.textContent = "";
+  if (!items.length) {
+    const p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = "아직 기록이 없어요. 메뉴를 뽑고 ‘이거 먹었어요’를 누르거나, 아래에서 직접 추가하세요.";
+    box.append(p);
+  } else {
+    const sorted = items.slice().sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
+    let cur = null, group = null;
+    sorted.forEach((x) => {
+      if (x.d !== cur) {
+        cur = x.d;
+        group = document.createElement("div");
+        group.className = "day";
+        const h = document.createElement("h3");
+        h.textContent = dayLabel(x.d);
+        group.append(h);
+        box.append(group);
+      }
+      const row = document.createElement("div");
+      row.className = "ate";
+      const name = document.createElement("span");
+      name.className = "ate-name";
+      name.textContent = x.n;
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "del";
+      del.textContent = "삭제";
+      del.setAttribute("aria-label", x.n + " 기록 삭제");
+      del.addEventListener("click", () => { removeRecord(ym, x.id); render(false); });
+      row.append(name, del);
+      group.append(row);
+    });
+  }
+  const clear = $("clearMonth");
+  clear.hidden = !items.length;
+  if (!clear.dataset.armed) clear.textContent = "이 달 기록 모두 지우기";
+
+  $("hiddenBox").hidden = !hidden.size;
+  $("hiddenCount").textContent = hidden.size;
+  const hl = $("hiddenList");
+  hl.textContent = "";
+  Array.from(hidden).sort().forEach((n) => {
+    const c = document.createElement("button");
+    c.type = "button";
+    c.className = "chip";
+    c.textContent = n + " ✕";
+    c.setAttribute("aria-label", n + " 다시 추천에 넣기");
+    c.addEventListener("click", () => { hidden.delete(n); saveHidden(); render(false); });
+    hl.append(c);
+  });
+}
+
+function renderSuggest() {
+  const q = $("addName").value.replace(/\s+/g, "");
+  const box = $("addSuggest");
+  box.textContent = "";
+  if (!q) return;
+  const hits = [];
+  for (let i = 0; i < MENUS.length && hits.length < 300; i++) {
+    if (MENUS[i][0].replace(/\s+/g, "").indexOf(q) !== -1) hits.push(MENUS[i]);
+  }
+  hits.sort((a, b) => (a[6] - b[6]) || (a[0].length - b[0].length));
+  hits.slice(0, 8).forEach((m) => {
+    const c = document.createElement("button");
+    c.type = "button";
+    c.className = "chip";
+    c.textContent = m[0];
+    c.addEventListener("click", () => submitAdd(m[0]));
+    box.append(c);
+  });
+}
+function submitAdd(name) {
+  const date = $("addDate").value || todayStr();
+  if (!addRecord(name, date)) { $("addName").focus(); return; }
+  $("addName").value = "";
+  $("addSuggest").textContent = "";
+  if (log.db && log.uid) syncMonth(log.viewYm);
+  render(false);
+}
+
+function render(stampIt) {
+  const done = state.step === "result";
+  renderScope();
+  renderWx();
+  renderRows();
+  renderCount();
+  $("ask").hidden = done;
+  $("result").hidden = !done;
+  $("pick").hidden = !done;
+  if (done) renderPick(stampIt);
+  else renderAsk();
+  renderLog();
+}
+
+$("scope").addEventListener("click", (ev) => {
+  const b = ev.target.closest ? ev.target.closest("button") : ev.target;
+  if (!b || !b.dataset || !b.dataset.scope || b.dataset.scope === prefs.scope) return;
+  prefs.scope = b.dataset.scope;
+  writeJson("wte:prefs", prefs);
+  bump();
+  restart();
+  render(false);
+});
+function weatherChanged() {
+  saveWx();
+  refreshWx();
+  if (state.step === "result") buildResult();    // 바뀐 날씨로 다시 뽑는다
+  render(state.step === "result");
+}
+$("wxMode").addEventListener("click", (ev) => {
+  const b = ev.target.closest ? ev.target.closest("button") : ev.target;
+  if (!b || !b.dataset || !b.dataset.wx || b.dataset.wx === wx.mode) return;
+  wx.mode = b.dataset.wx;
+  weatherChanged();
+});
+$("rainChk").addEventListener("change", () => {
+  wx.rainPick = $("rainChk").checked;
+  weatherChanged();
+});
+$("famChk").addEventListener("change", () => {
+  prefs.family = $("famChk").checked;
+  writeJson("wte:prefs", prefs);
+  bump();
+  render(false);
+});
+$("nextBtn").addEventListener("click", () => {
+  const others = otherIndexes();
+  if (!others.length) return;
+  state.idx = others[0];
+  state.shown = CHIP_FIRST;
+  renderPick(true);
+});
+$("ateBtn").addEventListener("click", () => {
+  addRecord(state.list[state.idx][0], todayStr());
+  render(true);
+});
+$("widerBtn").addEventListener("click", () => {
+  const name = state.list[state.idx][0];
+  state.wideFor = state.wideFor === name ? "" : name;
+  renderFind();
+});
+$("hideBtn").addEventListener("click", () => {
+  const others = otherIndexes();
+  hidden.add(state.list[state.idx][0]);
+  saveHidden();
+  if (others.length) { state.idx = others[0]; state.shown = CHIP_FIRST; render(true); }
+  else { restart(); render(false); }
+});
+function pickRandom() {
+  state.answers = QUESTIONS.map(() => ANY);
+  buildResult();
+  state.step = "result";
+  render(true);
+  window.scrollTo({ top: 0 });
+}
+$("randomBtn").addEventListener("click", pickRandom);
+$("randomBtn2").addEventListener("click", pickRandom);
+$("resetBtn").addEventListener("click", () => {
+  restart();
+  render(false);
+  window.scrollTo({ top: 0 });
+});
+function goMonth(delta) {
+  const ym = shiftYm(log.viewYm, delta);
+  if (ym > nowYm()) return;
+  log.viewYm = ym;
+  renderLog();
+  if (log.db && log.uid) syncMonth(ym);
+}
+$("prevMonth").addEventListener("click", () => goMonth(-1));
+$("nextMonth").addEventListener("click", () => goMonth(1));
+$("addName").addEventListener("input", renderSuggest);
+$("addName").addEventListener("keydown", (ev) => { if (ev.key === "Enter") submitAdd($("addName").value); });
+$("addBtn").addEventListener("click", () => submitAdd($("addName").value));
+$("clearMonth").addEventListener("click", () => {
+  const btn = $("clearMonth");
+  if (!btn.dataset.armed) {
+    btn.dataset.armed = "1";
+    btn.textContent = "정말 지울까요? 한 번 더 누르면 이 달 기록이 모두 삭제됩니다";
+    setTimeout(() => { delete btn.dataset.armed; renderLog(); }, 5000);
+    return;
+  }
+  delete btn.dataset.armed;
+  const ym = log.viewYm;
+  const gone = (log.deleted[ym] = log.deleted[ym] || new Set());
+  monthItems(ym).forEach((x) => gone.add(x.id));
+  log.months[ym] = [];
+  saveMonth(ym);
+  render(false);
+});
+
+$("addDate").value = todayStr();
+$("addDate").max = todayStr();
+setPlace(localWorks() ? "local" : "none");
+document.getElementById("noJs").remove();
+loadLiveWeather();
+refreshWx();
+restart();
+render(false);
+(function () {
+  const k = GR.kinds.findIndex((x) => x.id === new URLSearchParams(location.search).get("k"));
+  if (k < 0) return;
+  let list = MENUS.filter((m, i) => GR.map[i] === k && !m[7] && !excluded(m));
+  if (!list.length) return;
+  state.answers = QUESTIONS.map(() => ANY); state.fallback = false; state.list = weightedOrder(list); state.idx = 0; state.step = "result";
+  render(true);
+})();
+initCloud();
+</script>
+</body>
+</html>
