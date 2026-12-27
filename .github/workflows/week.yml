@@ -17,7 +17,7 @@ jobs:
       - name: GenRank.com 자료 받기
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[자료]')
         env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
-        run: node scripts/fetch.mjs
+        run: node scripts/said.mjs && node scripts/fetch.mjs
       - run: node scripts/build.mjs && node test/check.mjs
       - name: 바뀐 자료 남기기
         run: |
