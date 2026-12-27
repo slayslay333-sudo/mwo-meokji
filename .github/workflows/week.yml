@@ -1,0 +1,35 @@
+name: 이름표 새로 받기와 올리기
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'scripts/**', '.github/workflows/week.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '20 3 * * 1' # 매주 월요일 낮 12시 20분(한국)
+permissions:
+  contents: write
+concurrency: week
+jobs:
+  week:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: 소리 계산 시험
+        run: node test/hear.js
+      - name: GenRank.com 이름표 받기
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[자료]')
+        env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
+        run: node scripts/fetch.mjs
+      - name: 바뀐 이름표 남기기
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/names.json; git diff --cached --quiet || (git commit -m "이름표를 새 측정 주로 바꿈" && git push)
+      - name: 화면 올리기
+        run: |
+          rm -rf /tmp/out; cp -r site /tmp/out; touch /tmp/out/.nojekyll; cd /tmp/out; git init -q -b gh-pages
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A; git commit -qm "화면 올리기"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gh-pages
