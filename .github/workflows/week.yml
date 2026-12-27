@@ -2,7 +2,7 @@ name: 이름표 새로 받기와 올리기
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'scripts/**', '.github/workflows/week.yml']
+    paths: ['site/**', 'scripts/fetch.mjs', '.github/workflows/week.yml']
   workflow_dispatch:
   schedule:
     - cron: '20 3 * * 1' # 매주 월요일 낮 12시 20분(한국)

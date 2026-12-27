@@ -1,0 +1,16 @@
+name: 소음 이야기 세기
+on:
+  push: { branches: [main], paths: ['scripts/noise.mjs', '.github/workflows/noise.yml'] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  noise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/noise.mjs
+        env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data; git diff --cached --quiet || (git commit -m "소음 이야기 센 결과" && git push)
