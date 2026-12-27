@@ -1,4746 +1,1058 @@
-{
-"week": "2026-12-27",
-"cats": {
-"products-food-snacks": "스낵 및 과자",
-"products-food-instant": "라면 및 간편식",
-"products-food-coffee": "커피",
-"products-food-dairy": "유제품 및 대체유",
-"products-food-softdrinks": "탄산음료 및 주스",
-"services-restaurant-brands": "외식 프랜차이즈",
-"places-cafes": "카페 및 베이커리"
-},
-"names": [
-{
-"name": "153구포국수",
-"slug": "153구포국수",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "33떡볶이",
-"slug": "33떡볶이",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "60계치킨",
-"slug": "60계치킨",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "가마치통닭",
-"slug": "가마치통닭",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "가장맛있는족발",
-"slug": "가장맛있는족발",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "갈아만든배 저칼로리 배주스",
-"slug": "갈아만든배-저칼로리-배주스",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "감자톡",
-"slug": "감자톡",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "감탄떡볶이",
-"slug": "감탄떡볶이",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "강훈목장 수제 그릭요거트",
-"slug": "강훈목장-수제-그릭요거트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "건국유업 착한목장 소화가 잘되는 우유 락토프리",
-"slug": "건국유업-착한목장-소화가-잘되는-우유-락토프리",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "경자국밥 살고기국밥",
-"slug": "경자국밥-살고기국밥",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "곡물도감 21곡 서리태 가득 콩물두유",
-"slug": "곡물도감-21곡-서리태-가득-콩물두유",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "곡물도감 서리태 콩물 두유",
-"slug": "곡물도감-서리태-콩물-두유",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "곰곰 바삭 한입 돈까스",
-"slug": "곰곰-바삭-한입-돈까스",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "곰곰 소불고기볶음밥",
-"slug": "곰곰-소불고기볶음밥",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "공릉동원조멸치국수",
-"slug": "공릉동원조멸치국수",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "과테말라",
-"slug": "과테말라",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "과테말라 안티구아",
-"slug": "과테말라-안티구아",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "교촌치킨",
-"slug": "교촌치킨",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "구구족",
-"slug": "구구족",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "구카 누가크래커",
-"slug": "구카-누가크래커",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "굽네치킨",
-"slug": "굽네치킨",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "궁전제과",
-"slug": "궁전제과",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "귀한족발",
-"slug": "귀한족발",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "그릭데이 꾸덕한 그릭요거트",
-"slug": "그릭데이-꾸덕한-그릭요거트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "그릭데이 시그니처 그릭요거트",
-"slug": "그릭데이-시그니처-그릭요거트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "그릭핏 플레인",
-"slug": "그릭핏-플레인",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "극소수 국밥",
-"slug": "극소수-국밥",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "까르보불닭",
-"slug": "까르보불닭",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "깐부치킨",
-"slug": "깐부치킨",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "꼬깔콘",
-"slug": "꼬깔콘",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "꼬깔콘 쌈장 삼겹살 맛",
-"slug": "꼬깔콘-쌈장-삼겹살-맛",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "꼬랑지 프로틴 나쵸칩",
-"slug": "꼬랑지-프로틴-나쵸칩",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "꼬북칩 초코츄러스맛",
-"slug": "꼬북칩-초코츄러스맛",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "꿔바칩",
-"slug": "꿔바칩",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "나랑드 사이다 제로",
-"slug": "나랑드-사이다-제로",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "나랑드사이다 제로 245ml × 30캔",
-"slug": "나랑드사이다-제로-245ml-30캔",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "나무사이로",
-"slug": "나무사이로",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "나탈리스",
-"slug": "나탈리스-natalis",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "나폴레옹제과점",
-"slug": "나폴레옹제과점",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "나폴리 맛피아 트러플하몽 포테이토 스틱",
-"slug": "나폴리-맛피아-트러플하몽-포테이토-스틱",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "남양 맛있는우유GT 소화 잘되는 배 안아픈 우유",
-"slug": "남양-맛있는우유gt-소화-잘되는-배-안아픈-우유",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "남양 배 안아픈 우유 진짜 고소한 락토프리우유",
-"slug": "남양-배-안아픈-우유-진짜-고소한-락토프리우유",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "남양유업",
-"slug": "남양유업",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "너구리",
-"slug": "너구리",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "넛츠그린 제로 스파클링 자몽블랙티",
-"slug": "넛츠그린-제로-스파클링-자몽블랙티",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "네네치킨",
-"slug": "네네치킨",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "네스프레소 마스터 오리진 콜롬비아",
-"slug": "네스프레소-마스터-오리진-콜롬비아",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "네스프레소 볼루토",
-"slug": "네스프레소-볼루토",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "네스프레소 아르페지오",
-"slug": "네스프레소-아르페지오",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "노랑통닭",
-"slug": "노랑통닭",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "노모어피자",
-"slug": "노모어피자",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "노브랜드",
-"slug": "노브랜드",
-"cats": [
-"products-food-snacks",
-"products-food-instant",
-"products-food-dairy",
-"products-food-softdrinks"
-]
-},
-{
-"name": "노브랜드 간편식",
-"slug": "노브랜드-간편식",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "노브랜드 감자칩",
-"slug": "노브랜드-감자칩",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "노브랜드 감자칩 샤워크림&어니언",
-"slug": "노브랜드-감자칩-샤워크림-어니언",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "노브랜드 버거",
-"slug": "노브랜드-버거",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "노브랜드 버터&솔트 팝콘",
-"slug": "노브랜드-버터-솔트-팝콘",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "노브랜드 버터쿠키",
-"slug": "노브랜드-버터쿠키",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "노브랜드 사이다",
-"slug": "노브랜드-사이다",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "노브랜드 착즙포도주스",
-"slug": "노브랜드-착즙포도주스",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "노브랜드 콘칩",
-"slug": "노브랜드-콘칩",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "노브랜드 콜라",
-"slug": "노브랜드-콜라",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "노브랜드 Fresh 감귤",
-"slug": "노브랜드-fresh-감귤",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "노티드",
-"slug": "노티드",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "놀부보쌈족발",
-"slug": "놀부보쌈족발",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "농심",
-"slug": "농심",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "농심 건면 새우탕",
-"slug": "농심-건면-새우탕",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "농심 누들핏 새우탕맛",
-"slug": "농심-누들핏-새우탕맛",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "농심 누들핏 시리즈",
-"slug": "농심-누들핏-시리즈",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "농심 누들핏 육개장사발면맛",
-"slug": "농심-누들핏-육개장사발면맛",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "농심 빵부장 말차빵",
-"slug": "농심-빵부장-말차빵",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "농심 신라면",
-"slug": "농심-신라면",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "농심 신라면 건면",
-"slug": "농심-신라면-건면",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "농심 야채라면",
-"slug": "농심-야채라면",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "농심 육포깡",
-"slug": "농심-육포깡",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "다복향마라탕",
-"slug": "다복향마라탕",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "닥터유 (Doctor You) 브랜드",
-"slug": "닥터유-doctor-you-브랜드",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "닥터유 단백질칩",
-"slug": "닥터유-단백질칩",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "닥터페퍼",
-"slug": "닥터페퍼",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "달떡볶이",
-"slug": "달떡볶이",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "더맛있는족발보쌈",
-"slug": "더맛있는족발보쌈",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "더미식",
-"slug": "더미식",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "더벤티",
-"slug": "더벤티",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "더블 에스프레소 돌체",
-"slug": "더블-에스프레소-돌체",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "덕연이 딸 김치제육 도시락",
-"slug": "덕연이-딸-김치제육-도시락",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "던킨",
-"slug": "던킨",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "덮덮밥",
-"slug": "덮덮밥",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "덴마크 하이 요구르트",
-"slug": "덴마크-하이-요구르트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "덴마크우유",
-"slug": "덴마크우유",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "델몬트",
-"slug": "델몬트",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "도리토스",
-"slug": "도리토스",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "도미노",
-"slug": "도미노-피자-프랜차이즈",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "도미노피자",
-"slug": "도미노피자",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "돈시몬",
-"slug": "돈시몬",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "돌체구스토 아메리카노 캡슐",
-"slug": "돌체구스토-아메리카노-캡슐",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "동대문 엽기떡볶이",
-"slug": "동대문-엽기떡볶이",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "동아오츠카 라인바싸",
-"slug": "동아오츠카-라인바싸",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "동양염전베이커리카페",
-"slug": "동양염전베이커리카페",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "동원F&B",
-"slug": "동원f-b",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "동원F&B 덴마크 소화가 잘되는 우유",
-"slug": "동원f-b-덴마크-소화가-잘되는-우유",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "동원F&B 덴마크 소화가 잘되는 우유 락토프리",
-"slug": "동원f-b-덴마크-소화가-잘되는-우유-락토프리",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "동원F&B 덴마크 하이 그릭요거트",
-"slug": "동원f-b-덴마크-하이-그릭요거트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "두가지 떡볶이",
-"slug": "두가지-떡볶이",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "두끼",
-"slug": "두끼",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "디저트39",
-"slug": "디저트39",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "디제이앤에이 표고버섯과자",
-"slug": "디제이앤에이-표고버섯과자",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "딥블루레이크",
-"slug": "딥블루레이크",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "떡참",
-"slug": "떡참-떡볶이-참-잘하는집",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "뚜레쥬르",
-"slug": "뚜레쥬르",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "뚜쥬루 빵돌가마마을",
-"slug": "뚜쥬루-빵돌가마마을",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "라 크로이",
-"slug": "라-크로이",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "라꽁비에뜨",
-"slug": "라꽁비에뜨",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "라아부엘라 니에베스",
-"slug": "라아부엘라-니에베스",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "라인바싸",
-"slug": "라인바싸",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "라홍방마라탕",
-"slug": "라홍방마라탕",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "라화쿵푸",
-"slug": "라화쿵푸",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "랑콩트레",
-"slug": "랑콩트레",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "랩노쉬",
-"slug": "랩노쉬",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "랩노쉬 프로틴 쿠키 / 프로틴 바",
-"slug": "랩노쉬-프로틴-쿠키-프로틴-바",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "런던 베이글 뮤지엄",
-"slug": "런던-베이글-뮤지엄",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "레디블룸 프로틴팝",
-"slug": "레디블룸-프로틴팝",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "로아커",
-"slug": "로아커-loacker",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "로아커 웨하스",
-"slug": "로아커-웨하스",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "로카에스프레소",
-"slug": "로카에스프레소",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "로투스",
-"slug": "로투스",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "로투스 비스코프",
-"slug": "로투스-비스코프",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "롤링핀",
-"slug": "롤링핀",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "롯데 찰떡파이 솔티드카라멜",
-"slug": "롯데-찰떡파이-솔티드카라멜",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "롯데리아",
-"slug": "롯데리아",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "롯데마트",
-"slug": "롯데마트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "롯데마트 온리프라이스",
-"slug": "롯데마트-온리프라이스",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "롯데웰푸드",
-"slug": "롯데웰푸드",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "롯데웰푸드 제로 플레인 요거트",
-"slug": "롯데웰푸드-제로-플레인-요거트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "롯데푸드",
-"slug": "롯데푸드",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "루나더커피",
-"slug": "루나더커피",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "루리커피",
-"slug": "루리커피",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "루베르 로스터리",
-"slug": "루베르-로스터리",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "루브레드",
-"slug": "루브레드",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "룩트 꾸덕한 그릭요거트 아이슬란딕 요거트 띠크",
-"slug": "룩트-꾸덕한-그릭요거트-아이슬란딕-요거트-띠크",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "룩트 띠크 그릭요거트",
-"slug": "룩트-띠크-그릭요거트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "리치몬드 과자점",
-"slug": "리치몬드-과자점",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "리치몬드 과자점 성산본점",
-"slug": "리치몬드-과자점-성산본점",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "리틀앤머치",
-"slug": "리틀앤머치",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "마가렛트",
-"slug": "마가렛트",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "마라공방",
-"slug": "마라공방",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "마르켄 버터",
-"slug": "마르켄-버터",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "마왕족발",
-"slug": "마왕족발",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "마이노멀",
-"slug": "마이노멀",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "만동제과",
-"slug": "만동제과",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "만족오향족발",
-"slug": "만족오향족발",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "맑은농장 어린이주스 시리즈",
-"slug": "맑은농장-어린이주스-시리즈",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "맘마밀 요미요미 유기농 주스",
-"slug": "맘마밀-요미요미-유기농-주스",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "맘모스베이커리",
-"slug": "맘모스베이커리",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "맘스터치",
-"slug": "맘스터치",
-"cats": [
-"products-food-instant",
-"services-restaurant-brands"
-]
-},
-{
-"name": "맛있는우유 GT 락토프리",
-"slug": "맛있는우유-gt-락토프리",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "매머드익스프레스",
-"slug": "매머드익스프레스",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "매머드커피",
-"slug": "매머드커피",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "매운 새우깡",
-"slug": "매운-새우깡",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "매일 바이오",
-"slug": "매일-바이오",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "매일 바이오 그릭요거트 무가당 플레인",
-"slug": "매일-바이오-그릭요거트-무가당-플레인",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "매일두유",
-"slug": "매일두유",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "매일두유 99.9",
-"slug": "매일두유-99-9",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "매일바이오 그릭요거트",
-"slug": "매일바이오-그릭요거트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "매일바이오 락토프리 그릭요거트",
-"slug": "매일바이오-락토프리-그릭요거트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "매일우유",
-"slug": "매일우유",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "매일유업",
-"slug": "매일유업",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "매일유업 바리스타룰스 시리즈",
-"slug": "매일유업-바리스타룰스-시리즈",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "매일유업 소화가 잘되는 우유 저지방",
-"slug": "매일유업-소화가-잘되는-우유-저지방",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "맥널티",
-"slug": "맥널티",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "맥도날드",
-"slug": "맥도날드",
-"cats": [
-"services-restaurant-brands",
-"places-cafes"
-]
-},
-{
-"name": "맥심 모카골드",
-"slug": "맥심-모카골드",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "맥심 모카골드 마일드",
-"slug": "맥심-모카골드-마일드",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "맥심 모카골드 스테비아 커피믹스",
-"slug": "맥심-모카골드-스테비아-커피믹스",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "맥심 화이트골드",
-"slug": "맥심-화이트골드",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "맥카페",
-"slug": "맥카페",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "먹태깡",
-"slug": "먹태깡",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "메가엠지씨커피",
-"slug": "메가엠지씨커피",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "메가칩스",
-"slug": "메가칩스",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "메가커피",
-"slug": "메가커피",
-"cats": [
-"products-food-coffee",
-"services-restaurant-brands",
-"places-cafes"
-]
-},
-{
-"name": "메종드커피 너츠블렌드",
-"slug": "메종드커피-너츠블렌드",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "멜로지오 디카페인",
-"slug": "멜로지오-디카페인",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "멜로치오",
-"slug": "멜로치오",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "모모스커피",
-"slug": "모모스커피",
-"cats": [
-"products-food-coffee",
-"places-cafes"
-]
-},
-{
-"name": "모모스커피 스페셜티 아메리카노 스틱",
-"slug": "모모스커피-스페셜티-아메리카노-스틱",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "모유유래유산균 일동 프로바이오틱스",
-"slug": "모유유래유산균-일동-프로바이오틱스",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "몽베스트 레몬+라임",
-"slug": "몽베스트-레몬-라임",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "몽베스트 플레인",
-"slug": "몽베스트-플레인",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "몽쉘",
-"slug": "몽쉘",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "문지리535",
-"slug": "문지리535",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "믈레코비타",
-"slug": "믈레코비타",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "미네마인 스파클링",
-"slug": "미네마인-스파클링",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "미네마인 스파클링 고밀도 강탄산",
-"slug": "미네마인-스파클링-고밀도-강탄산",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "미네마인 스파클링 고밀도 강탄산 플레인",
-"slug": "미네마인-스파클링-고밀도-강탄산-플레인",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "미스티브루",
-"slug": "미스티브루",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "미왕 쌀과자",
-"slug": "미왕-쌀과자",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "밀키스",
-"slug": "밀키스",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "밀키스 제로",
-"slug": "밀키스-제로",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "바디랩 순수두유 99.9",
-"slug": "바디랩-순수두유-99-9",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "바로먹는 발효곤약 라면",
-"slug": "바로먹는-발효곤약-라면",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "바리스타룰스",
-"slug": "바리스타룰스",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "바리스타룰스 에스프레소라떼",
-"slug": "바리스타룰스-에스프레소라떼",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "바리스타룰스 플란넬드립 라떼",
-"slug": "바리스타룰스-플란넬드립-라떼",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "반올림피자",
-"slug": "반올림피자",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "배떡",
-"slug": "배떡",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "백종원 편의점 도시락 시리즈",
-"slug": "백종원-편의점-도시락-시리즈",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "버거킹",
-"slug": "버거킹",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "버츄오 스타벅스 파이크 플레이스 로스트",
-"slug": "버츄오-스타벅스-파이크-플레이스-로스트",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "버터와플",
-"slug": "버터와플",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "베노프 핑거팝",
-"slug": "베노프-핑거팝",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "베지밀",
-"slug": "베지밀",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "베지밀 무첨가 국산콩 두유",
-"slug": "베지밀-무첨가-국산콩-두유",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "본죽&비빔밥",
-"slug": "본죽-비빔밥",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "볼레로 믹스36",
-"slug": "볼레로-믹스36",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "부르르 제로 사이다",
-"slug": "부르르-제로-사이다",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "부채표 소다활 제로 매실맛",
-"slug": "부채표-소다활-제로-매실맛",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "분식을품다",
-"slug": "분식을품다",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "불닭볶음면",
-"slug": "불닭볶음면",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "불오징어집",
-"slug": "불오징어집",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "브라운체리",
-"slug": "브라운체리",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "브라운체리 꼬숩 하우스 블렌드",
-"slug": "브라운체리-꼬숩-하우스-블렌드",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "브라질",
-"slug": "브라질",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "브라질 산토스",
-"slug": "브라질-산토스",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "브리스토트",
-"slug": "브리스토트",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "블랙트러플하몽 포테이토스틱",
-"slug": "블랙트러플하몽-포테이토스틱",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "블루보틀",
-"slug": "블루보틀",
-"cats": [
-"products-food-coffee",
-"places-cafes"
-]
-},
-{
-"name": "비락 유기농 어린이 과일주스 바이올렛",
-"slug": "비락-유기농-어린이-과일주스-바이올렛",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "비비고",
-"slug": "비비고",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "비비고 한입 떡갈비",
-"slug": "비비고-한입-떡갈비",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "빅토리아",
-"slug": "빅토리아",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "빅토리아 플레인 탄산수",
-"slug": "빅토리아-플레인-탄산수",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "빈브라더스",
-"slug": "빈브라더스",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "빈츠",
-"slug": "빈츠",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "빌리엔젤",
-"slug": "빌리엔젤",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "빙그레",
-"slug": "빙그레",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "빙그레 광화문라떼",
-"slug": "빙그레-광화문라떼",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "빙그레 따옴 오가닉",
-"slug": "빙그레-따옴-오가닉",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "빙그레 인테이크 99칼로리칩",
-"slug": "빙그레-인테이크-99칼로리칩",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "빙그레 제로 아이스티",
-"slug": "빙그레-제로-아이스티-복숭아-샤인머스캣",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "빙그레 플랫화이트",
-"slug": "빙그레-플랫화이트",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "빠새",
-"slug": "빠새",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "빵백화점 청라점",
-"slug": "빵백화점-청라점",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "빽다방",
-"slug": "빽다방",
-"cats": [
-"products-food-coffee",
-"places-cafes"
-]
-},
-{
-"name": "빽보이피자",
-"slug": "빽보이피자",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "사세",
-"slug": "사세",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "사옹원",
-"slug": "사옹원",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "산펠레그리노",
-"slug": "산펠레그리노",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "삼송빵집",
-"slug": "삼송빵집",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "삼양 불닭볶음면 시리즈",
-"slug": "삼양-불닭볶음면-시리즈",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "삼양라면",
-"slug": "삼양라면",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "삼양식품 삼양라면 매운맛",
-"slug": "삼양식품-삼양라면-매운맛",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "삼육두유",
-"slug": "삼육두유",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "삼육두유 순수",
-"slug": "삼육두유-순수",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "상하목장",
-"slug": "상하목장",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "상하목장 유기농 요거트",
-"slug": "상하목장-유기농-요거트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "상하목장 유기농 우유 락토프리",
-"slug": "상하목장-유기농-우유-락토프리",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "새우깡",
-"slug": "새우깡",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "샐러디",
-"slug": "샐러디",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "샐러리아",
-"slug": "샐러리아",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "생미쉘 쿠키",
-"slug": "생미쉘-쿠키",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "샤브20",
-"slug": "샤브20",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "서브웨이",
-"slug": "서브웨이",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "서울우유",
-"slug": "서울우유",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "서울우유 강릉커피 아인슈페너",
-"slug": "서울우유-강릉커피-아인슈페너",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "서울우유 내속이편안한",
-"slug": "서울우유-내속이편안한",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "서울우유 더 진한 플레인 요거트",
-"slug": "서울우유-더-진한-플레인-요거트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "서울우유 더진한 그릭요거트",
-"slug": "서울우유-더진한-그릭요거트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "서울우유 버터",
-"slug": "서울우유-버터",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "서울우유 브랜드",
-"slug": "서울우유-브랜드",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "설빙",
-"slug": "설빙",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "성심당",
-"slug": "성심당",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "세븐일레븐",
-"slug": "세븐일레븐",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "세븐일레븐 한도초과 바싹불고기&함박 도시락",
-"slug": "세븐일레븐-한도초과-바싹불고기-함박-도시락",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "세븐일레븐 SEVEN CAFE",
-"slug": "세븐일레븐-seven-cafe",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "센비타",
-"slug": "센비타",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "센터커피",
-"slug": "센터커피",
-"cats": [
-"products-food-coffee",
-"places-cafes"
-]
-},
-{
-"name": "센터커피 서초",
-"slug": "센터커피-서초",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "셰이크쉑",
-"slug": "셰이크쉑",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "소담목장",
-"slug": "소담목장",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "소림마라",
-"slug": "소림마라",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "소화가 잘되는 우유",
-"slug": "소화가-잘되는-우유",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "수달리커피 고소한 너티초코 블렌드",
-"slug": "수달리커피-고소한-너티초코-블렌드",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "순대고집",
-"slug": "순대고집",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "쉐푸드",
-"slug": "쉐푸드",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "슈퍼말차 하임",
-"slug": "슈퍼말차-하임",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "스윙칩",
-"slug": "스윙칩",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "스타벅스",
-"slug": "스타벅스",
-"cats": [
-"products-food-coffee",
-"places-cafes"
-]
-},
-{
-"name": "스타벅스 더블샷 돌체",
-"slug": "스타벅스-더블샷-돌체",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "스타벅스 리저브",
-"slug": "스타벅스-리저브",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "스타벅스 미디엄 로스트 아메리카노 스틱",
-"slug": "스타벅스-미디엄-로스트-아메리카노-스틱",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "스타벅스 스틱커피",
-"slug": "스타벅스-스틱커피-다크-로스트",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "스타벅스 카페라떼 컵커피",
-"slug": "스타벅스-카페라떼-컵커피",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "스타벅스 파이크 플레이스",
-"slug": "스타벅스-파이크-플레이스",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "스타벅스 편의점 라떼",
-"slug": "스타벅스-편의점-라떼",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "스타벅스 하우스 블렌드",
-"slug": "스타벅스-하우스-블렌드",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "스팅프리커피웍스",
-"slug": "스팅프리커피웍스",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "스프라이트",
-"slug": "스프라이트",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "스프라이트 제로",
-"slug": "스프라이트-제로",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "슬로우캘리",
-"slug": "슬로우캘리",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "신라면 더 레드",
-"slug": "신라면-더-레드",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "신라면 툼바",
-"slug": "신라면-툼바",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "신세계푸드",
-"slug": "신세계푸드",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "신전떡볶이",
-"slug": "신전떡볶이",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "심플러스",
-"slug": "심플러스",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "싱하 레몬 소다워터",
-"slug": "싱하-레몬-소다워터",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "싱하 소다워터",
-"slug": "싱하-소다워터",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "싱하 소다워터 탄산수",
-"slug": "싱하-소다워터-탄산수",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "싸움의고수",
-"slug": "싸움의고수",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "써브웨이",
-"slug": "써브웨이",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "쎈쿡",
-"slug": "쎈쿡",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "씨그램",
-"slug": "씨그램",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "씨그램 플레인",
-"slug": "씨그램-플레인",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "씨즌커피 파운데이션 캡슐",
-"slug": "씨즌커피-파운데이션-캡슐",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "아르페지오",
-"slug": "아르페지오",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "아름 염라대왕라면",
-"slug": "아름-염라대왕라면",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "아몬드 브리즈",
-"slug": "아몬드-브리즈",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "아임리얼 미니",
-"slug": "아임리얼-미니",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "아티제",
-"slug": "아티제",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "안스베이커리",
-"slug": "안스베이커리",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "알프로",
-"slug": "알프로",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "애소아소금빵",
-"slug": "애소아소금빵",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "애슐리 볶음밥 10인분",
-"slug": "애슐리-볶음밥-10인분",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "애슐리 볶음밥 5종 대용량",
-"slug": "애슐리-볶음밥-5종-대용량",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "애슐리 홈밀",
-"slug": "애슐리-홈밀",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "앤트러사이트 합정점",
-"slug": "앤트러사이트-합정점",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "앤티앤스",
-"slug": "앤티앤스",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "야쿠르트",
-"slug": "야쿠르트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "양반 100밥",
-"slug": "양반-100밥",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "어니언 안국",
-"slug": "어니언-안국",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "어메이징 오트",
-"slug": "어메이징-오트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "어반리st",
-"slug": "어반리st",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "얼티브",
-"slug": "얼티브-cj제일제당-brand",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "에센티아 팩토리",
-"slug": "에센티아-팩토리",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "에쉬레",
-"slug": "에쉬레",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "에이바우트커피",
-"slug": "에이바우트커피",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "에티오피아",
-"slug": "에티오피아",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "엔제리너스",
-"slug": "엔제리너스",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "엘카페 커피 로스터스",
-"slug": "엘카페-커피-로스터스",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "연세대학교 연세유업",
-"slug": "연세대학교-연세유업",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "연세두유 무가당 국산약콩",
-"slug": "연세두유-무가당-국산약콩",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "연세두유 무가당 두유",
-"slug": "연세두유-무가당-두유-검은콩",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "연세두유 무당",
-"slug": "연세두유-무당",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "연세우유",
-"slug": "연세우유",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "연세우유 소화가 잘 되는 멸균우유",
-"slug": "연세우유-소화가-잘-되는-멸균우유",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "열라면",
-"slug": "열라면",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "오가닉디노 과채주스",
-"slug": "오가닉디노-과채주스",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "오구피자",
-"slug": "오구피자",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "오꾸밥 구운 주먹밥 12봉",
-"slug": "오꾸밥-구운-주먹밥-12봉-6가지-맛",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "오늘좋은",
-"slug": "오늘좋은",
-"cats": [
-"products-food-dairy",
-"products-food-softdrinks"
-]
-},
-{
-"name": "오떡",
-"slug": "오떡",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "오뚜기",
-"slug": "오뚜기",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "오뚜기 3분 소스 10종",
-"slug": "오뚜기-3분-소스-10종",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "오뚜기 3분 짜장",
-"slug": "오뚜기-3분-짜장",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "오뚜기 3분 카레",
-"slug": "오뚜기-3분-카레",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "오뚜기 가뿐한끼 곤누들 비빔국수",
-"slug": "오뚜기-가뿐한끼-곤누들-비빔국수",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "오뚜기 열라면",
-"slug": "오뚜기-열라면",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "오뚜기 진라면",
-"slug": "오뚜기-진라면",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "오뚜기 컵누들",
-"slug": "오뚜기-컵누들",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "오뚜기 컵누들 매콤한맛",
-"slug": "오뚜기-컵누들-매콤한맛",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "오뚜기 컵누들 참깨라면",
-"slug": "오뚜기-컵누들-참깨라면",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "오뚜기 컵밥 10종 세트",
-"slug": "오뚜기-컵밥-10종-세트",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "오뚜기 컵밥 시리즈",
-"slug": "오뚜기-컵밥-시리즈",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "오뚜기 흰밥",
-"slug": "오뚜기-흰밥",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "오뚜기밥",
-"slug": "오뚜기밥",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "오란씨 오렌지",
-"slug": "오란씨-오렌지",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "오르에르",
-"slug": "오르에르",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "오리온 마라뿌린 치킨팝",
-"slug": "오리온-마라뿌린-치킨팝",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "오리온 무뚝뚝감자칩",
-"slug": "오리온-무뚝뚝감자칩",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "오리온 무뚝뚝감자칩 통후추소금맛",
-"slug": "오리온-무뚝뚝감자칩-통후추소금맛",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "오리온 미쯔 황치즈",
-"slug": "오리온-미쯔-황치즈",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "오리온 비쵸비 딸기맛",
-"slug": "오리온-비쵸비-딸기맛",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "오리온 포카칩 치즈맛",
-"slug": "오리온-포카칩-치즈맛",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "오아시드 어린이주스",
-"slug": "오아시드-어린이주스",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "오예스",
-"slug": "오예스",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "오예스 미니",
-"slug": "오예스-미니",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "오징어땅콩",
-"slug": "오징어땅콩",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "오키오 젤리",
-"slug": "오키오-젤리",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "오트사이드",
-"slug": "오트사이드",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "오틀리",
-"slug": "오틀리",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "오프라이스 한촌 정통설렁탕",
-"slug": "오프라이스-한촌-정통설렁탕",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "올가홀푸드",
-"slug": "올가홀푸드",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "올덴버거",
-"slug": "올덴버거",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "옵스",
-"slug": "옵스",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "완미족발",
-"slug": "완미족발",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "왓더파머스",
-"slug": "왓더파머스",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "요미요미 유기농주스 과일믹스",
-"slug": "요미요미-유기농주스-과일믹스",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "요즘 플레인 그릭요거트",
-"slug": "요즘-플레인-그릭요거트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "요츠바유업",
-"slug": "요츠바유업",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "용사라면",
-"slug": "용사라면",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "우리할매떡볶이",
-"slug": "우리할매떡볶이",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "우스블랑",
-"slug": "우스블랑",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "우와한 콩칩",
-"slug": "우와한-콩칩",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "웅진 빅토리아 플레인",
-"slug": "웅진-빅토리아-플레인",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "원할머니 보쌈족발",
-"slug": "원할머니-보쌈족발",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "웬디스",
-"slug": "웬디스",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "웰치스",
-"slug": "웰치스",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "웰치스 제로",
-"slug": "웰치스-제로",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "웰치스 제로",
-"slug": "웰치스-제로-샤인머스캣",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "웰치스 제로 애플망고맛",
-"slug": "웰치스-제로-애플망고맛",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "유어홈커피",
-"slug": "유어홈커피",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "의정부 아나키아",
-"slug": "의정부-아나키아-anatkh",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "이노센트 저당 프로틴 크런치볼",
-"slug": "이노센트-저당-프로틴-크런치볼",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "이노센트 프로틴 크런치볼 바베큐맛",
-"slug": "이노센트-프로틴-크런치볼-바베큐맛",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "이디야",
-"slug": "이디야",
-"cats": [
-"products-food-coffee",
-"places-cafes"
-]
-},
-{
-"name": "이디야 비니스트",
-"slug": "이디야-비니스트",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "이디야 비니스트 오리지널 아메리카노",
-"slug": "이디야-비니스트-오리지널-아메리카노",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "이디야 토피넛 시그니처 라떼",
-"slug": "이디야-토피넛-시그니처-라떼",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "이롬 황성주 박사의 국산콩두유 무가당",
-"slug": "이롬-황성주-박사의-국산콩두유-무가당",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "이마트",
-"slug": "이마트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "이마트24",
-"slug": "이마트24",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "이마트트레이더스",
-"slug": "이마트트레이더스",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "이삭토스트",
-"slug": "이삭토스트",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "이성당",
-"slug": "이성당",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "이스피라치오네 리스트레토",
-"slug": "이스피라치오네-리스트레토",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "이즈니",
-"slug": "이즈니",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "이천 사거리족발집",
-"slug": "이천-사거리족발집",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "이흥용과자점",
-"slug": "이흥용과자점",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "인도네시아 만델링",
-"slug": "인도네시아-만델링",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "인텐소",
-"slug": "인텐소-일리-캡슐",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "일동후디스 그릭요거트",
-"slug": "일동후디스-그릭요거트",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "일리 디카페인",
-"slug": "일리-디카페인",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "일리 클래식 로스트 스틱",
-"slug": "일리-클래식-로스트-스틱",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "일킬로커피",
-"slug": "일킬로커피",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "일화 부르르 제로 콜라",
-"slug": "일화-부르르-제로-콜라",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "자가리코 사라다맛",
-"slug": "자가리코-사라다맛",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "자가비",
-"slug": "자가비",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "자담치킨",
-"slug": "자담치킨",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "자연은 1.5L 음료수 세트",
-"slug": "자연은-1-5l-음료수-세트",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "장수한방족발보쌈",
-"slug": "장수한방족발보쌈",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "장충동왕족발보쌈",
-"slug": "장충동왕족발보쌈",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "잭슨피자",
-"slug": "잭슨피자",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "쟝블랑제리",
-"slug": "쟝블랑제리",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "정식품",
-"slug": "정식품",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "제크",
-"slug": "제크",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "조리퐁",
-"slug": "조리퐁",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "족발신선생",
-"slug": "족발신선생",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "족발야시장",
-"slug": "족발야시장",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "죠스떡볶이",
-"slug": "죠스떡볶이",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "지코바양념치킨",
-"slug": "지코바양념치킨",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "진라면 매운맛",
-"slug": "진라면-매운맛",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "진라면 순한맛",
-"slug": "진라면-순한맛",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "진짬뽕",
-"slug": "진짬뽕",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "짜파게티",
-"slug": "짜파게티",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "착즙하는남자",
-"slug": "착즙하는남자",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "참크래커",
-"slug": "참크래커",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "참프레",
-"slug": "참프레",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "창 소다워터",
-"slug": "창-소다워터",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "처갓집양념치킨",
-"slug": "처갓집양념치킨",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "천일",
-"slug": "천일",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "청년다방",
-"slug": "청년다방-떡볶이-프랜차이즈",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "청년피자",
-"slug": "청년피자",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "청정원",
-"slug": "청정원",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "초록매실 스파클링 제로",
-"slug": "초록매실-스파클링-제로",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "초정탄산수",
-"slug": "초정탄산수",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "초코하임",
-"slug": "초코하임",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "춘리마라탕",
-"slug": "춘리마라탕",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "칙촉",
-"slug": "칙촉",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "칙피스",
-"slug": "칙피스",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "칠성사이다",
-"slug": "칠성사이다",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "칠성사이다 제로",
-"slug": "칠성사이다-제로",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "칠성사이다 제로 유자",
-"slug": "칠성사이다-제로-유자",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "카누 다크 로스트",
-"slug": "카누-다크-로스트",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "카누 마일드 로스트 아메리카노",
-"slug": "카누-마일드-로스트-아메리카노",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "카누 미니 마일드 로스트",
-"slug": "카누-미니-마일드-로스트",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "카누 에스프레소",
-"slug": "카누-에스프레소",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "카스타드",
-"slug": "카스타드",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "칼리오페",
-"slug": "칼리오페",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "커피리브레",
-"slug": "커피리브레",
-"cats": [
-"products-food-coffee",
-"places-cafes"
-]
-},
-{
-"name": "커피비 오리지널 50캡슐",
-"slug": "커피비-오리지널-50캡슐",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "커피빈 콜롬비아 아메리카노",
-"slug": "커피빈-콜롬비아-아메리카노",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "커피선생로스터리",
-"slug": "커피선생로스터리",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "커피타운 딥브라운 모카",
-"slug": "커피타운-딥브라운-모카",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "컴포즈커피",
-"slug": "컴포즈커피",
-"cats": [
-"products-food-coffee",
-"services-restaurant-brands",
-"places-cafes"
-]
-},
-{
-"name": "컵누들",
-"slug": "컵누들",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "컵누들 열라면",
-"slug": "컵누들-열라면",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "코롬방제과",
-"slug": "코롬방제과",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "코스트코 커클랜드",
-"slug": "코스트코-커클랜드",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "코카콜라",
-"slug": "코카콜라-오리지널",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "코카콜라 미닛메이드",
-"slug": "코카콜라-미닛메이드",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "코카콜라 제로 레몬",
-"slug": "코카콜라-제로-레몬",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "코카콜라 제로슈거",
-"slug": "코카콜라-제로슈거",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "콜롬비아",
-"slug": "콜롬비아",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "콜롬비아 수프리모",
-"slug": "콜롬비아-수프리모",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "쿠크다스",
-"slug": "쿠크다스",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "쿠팡",
-"slug": "쿠팡",
-"cats": [
-"products-food-instant",
-"products-food-softdrinks"
-]
-},
-{
-"name": "쿠팡 곰곰",
-"slug": "쿠팡-곰곰",
-"cats": [
-"products-food-instant",
-"products-food-coffee"
-]
-},
-{
-"name": "크리스피크림",
-"slug": "크리스피크림",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "클룹 오솔레 리얼 자몽",
-"slug": "클룹-오솔레-리얼-자몽",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "키스톤스피시즈",
-"slug": "키스톤스피시즈-남양주",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "타오 마라탕",
-"slug": "타오-마라탕",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "탐스제로",
-"slug": "탐스제로",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "탐앤탐스",
-"slug": "탐앤탐스",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "탑씨",
-"slug": "탑씨",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "탑씨 제로",
-"slug": "탑씨-제로",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "탕화쿵푸마라탕",
-"slug": "탕화쿵푸마라탕",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "태극당",
-"slug": "태극당",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "테라로사",
-"slug": "테라로사",
-"cats": [
-"products-food-coffee",
-"places-cafes"
-]
-},
-{
-"name": "테라로사 강남점",
-"slug": "테라로사-강남점",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "테라로사 오리진 블렌드",
-"slug": "테라로사-오리진-블렌드",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "테루파",
-"slug": "테루파",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "텐퍼센트스페셜티커피",
-"slug": "텐퍼센트스페셜티커피",
-"cats": [
-"services-restaurant-brands",
-"places-cafes"
-]
-},
-{
-"name": "토레스 블랙 트러플 감자칩",
-"slug": "토레스-블랙-트러플-감자칩",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "투썸",
-"slug": "투썸",
-"cats": [
-"products-food-coffee",
-"places-cafes"
-]
-},
-{
-"name": "트레비",
-"slug": "트레비",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "트레비 라임 탄산수",
-"slug": "트레비-라임-탄산수",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "트레비 레몬",
-"slug": "트레비-레몬",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "트레비 무라벨 레몬",
-"slug": "트레비-무라벨-레몬",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "트로피카나",
-"slug": "트로피카나",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "틈새라면",
-"slug": "틈새라면",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "티로그 스파클링 레몬라임 아이스티",
-"slug": "티로그-스파클링-레몬라임-아이스티",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "티로그 제로 아이스티 납작복숭아",
-"slug": "티로그-제로-아이스티-납작복숭아",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "팁코",
-"slug": "팁코",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "파리바게뜨",
-"slug": "파리바게뜨",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "파리크라상",
-"slug": "파리크라상-베이커리-브랜드",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "파스쿠찌",
-"slug": "파스쿠찌",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "파스퇴르",
-"slug": "파스퇴르-유제품-브랜드",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "파이브가이즈",
-"slug": "파이브가이즈",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "파파아이 프레쉬벨",
-"slug": "파파아이-프레쉬벨",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "파파존스",
-"slug": "파파존스",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "팔도 틈새라면 극한체험",
-"slug": "팔도-틈새라면-극한체험",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "팔도 틈새라면 빨계떡",
-"slug": "팔도-틈새라면-빨계떡",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "팔도 팔도비빔면",
-"slug": "팔도-팔도비빔면",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "페리에",
-"slug": "페리에",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "페리카나",
-"slug": "페리카나",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "펩시 제로",
-"slug": "펩시-제로",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "펩시 제로슈거 라임향",
-"slug": "펩시-제로슈거-라임향",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "펩시 제로슈거 요거트향",
-"slug": "펩시-제로슈거-요거트향-프리바이오틱-함유",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "펩시 제로슈거 피치향",
-"slug": "펩시-제로슈거-피치향",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "포레스트 아웃팅스",
-"slug": "포레스트-아웃팅스-인천-송도점",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "포레스트아웃팅스",
-"slug": "포레스트아웃팅스",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "포빈즈 로스터리카페",
-"slug": "포빈즈-로스터리카페",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "포지티브 스페이스566",
-"slug": "포지티브-스페이스566",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "포카칩",
-"slug": "포카칩",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "포카칩",
-"slug": "포카칩-어니언",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "포카칩 황치즈맛",
-"slug": "포카칩-황치즈맛",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "포케올데이",
-"slug": "포케올데이",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "포켓샐러드",
-"slug": "포켓샐러드",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "포테이토 크리스프",
-"slug": "포테이토-크리스프",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "포테토칩 교촌간장치킨맛",
-"slug": "포테토칩-교촌간장치킨맛",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "폴바셋",
-"slug": "폴바셋",
-"cats": [
-"products-food-coffee",
-"places-cafes"
-]
-},
-{
-"name": "폴앤폴리나",
-"slug": "폴앤폴리나",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "푸라닭",
-"slug": "푸라닭",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "풀무원",
-"slug": "풀무원",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "풀무원 납작군만두",
-"slug": "풀무원-납작군만두",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "풀무원 브리지톡",
-"slug": "풀무원-브리지톡",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "풀무원 생면식감 매운맛",
-"slug": "풀무원-생면식감-매운맛",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "풀무원 생면식감 순한맛",
-"slug": "풀무원-생면식감-순한맛",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "풀무원 아임리얼",
-"slug": "풀무원-아임리얼",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "풍년제과",
-"slug": "풍년제과",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "프랭크버거",
-"slug": "프랭크버거",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "프레퍼스 다이어트 푸드",
-"slug": "프레퍼스-다이어트-푸드",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "프렌치카페 로스터리 돌체 연유 라떼",
-"slug": "프렌치카페-로스터리-돌체-연유-라떼",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "프로티너",
-"slug": "프로티너",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "프롬더도우",
-"slug": "프롬더도우",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "프롬잇 프로틴칩",
-"slug": "프롬잇-프로틴칩",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "프릳츠",
-"slug": "프릳츠",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "프릳츠 도화점",
-"slug": "프릳츠-도화점",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "프릳츠 올드독",
-"slug": "프릳츠-올드독",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "프릳츠 커피",
-"slug": "프릳츠-커피",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "프링글스",
-"slug": "프링글스",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "프링글스 사워크림 & 어니언",
-"slug": "프링글스-사워크림-어니언",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "프링글스 오리지널",
-"slug": "프링글스-오리지널",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "플라이밀 단백질바",
-"slug": "플라이밀-단백질바",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "플랜테이션 베이커리 카페",
-"slug": "플랜테이션-베이커리-카페-고양",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "플러스82",
-"slug": "플러스82",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "플레인 베이크샵",
-"slug": "플레인-베이크샵",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "피자나라치킨공주",
-"slug": "피자나라치킨공주",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "피자마루",
-"slug": "피자마루",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "피자스쿨",
-"slug": "피자스쿨",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "피자알볼로",
-"slug": "피자알볼로",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "피자헛",
-"slug": "피자헛",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "피코크",
-"slug": "피코크",
-"cats": [
-"products-food-instant",
-"products-food-dairy"
-]
-},
-{
-"name": "픽코어 로스터스",
-"slug": "픽코어-로스터스",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "하루 견과",
-"slug": "하루-견과",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "하루야채 밸런스100",
-"slug": "하루야채-밸런스100",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "하림",
-"slug": "하림-식품-기업",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "하삼동커피",
-"slug": "하삼동커피",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "하우스베이커리",
-"slug": "하우스베이커리-양평",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "하이탠탠마라탕",
-"slug": "하이탠탠마라탕",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "한도초과 바싹불고기&함박",
-"slug": "한도초과-바싹불고기-함박",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "한미 완전두유 국산콩 무가당",
-"slug": "한미-완전두유-국산콩-무가당",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "한미 완전두유 더진한 무가당",
-"slug": "한미-완전두유-더진한-무가당",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "한솥도시락",
-"slug": "한솥도시락",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "한신우동",
-"slug": "한신우동",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "한우물 참치김치 구운주먹밥",
-"slug": "한우물-참치김치-구운주먹밥",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "할리스",
-"slug": "할리스",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "함소아 유기농 푸룬사과 주스",
-"slug": "함소아-유기농-푸룬사과-주스",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "핫식스 더킹 프로즌 블루 제로",
-"slug": "핫식스-더킹-프로즌-블루-제로",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "해밀화",
-"slug": "해밀화-시흥-거북섬",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "해태 에이스",
-"slug": "해태-에이스",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "해태 허니버터칩",
-"slug": "해태-허니버터칩",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "해태 허니버터칩 청양트러플",
-"slug": "해태-허니버터칩-청양트러플",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "햇반",
-"slug": "햇반",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "허니버터칩",
-"slug": "허니버터칩",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "혜자로운 시리즈",
-"slug": "혜자로운-시리즈",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "혜자로운 집밥 시리즈",
-"slug": "혜자로운-집밥-시리즈",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "혜자로운 집밥 한상가득 도시락",
-"slug": "혜자로운-집밥-한상가득-도시락",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "홍종흔베이커리",
-"slug": "홍종흔베이커리",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "화성 404 베이커리",
-"slug": "화성-404-베이커리",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "화이트캐슬 버터쿠키",
-"slug": "화이트캐슬-버터쿠키",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "화이트하임",
-"slug": "화이트하임",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "환타",
-"slug": "환타",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "환타 제로 상큼 피치",
-"slug": "환타-제로-상큼-피치",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "환타 제로 파인애플",
-"slug": "환타-제로-파인애플",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "황남빵",
-"slug": "황남빵",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "후디스 그릭요거트 플레인",
-"slug": "후디스-그릭요거트-플레인",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "후버",
-"slug": "후버-착즙-주스-브랜드",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "훅트포켓",
-"slug": "훅트포켓",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "희와제과",
-"slug": "희와제과",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "히떼",
-"slug": "히떼",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "히떼로스터리 광안점",
-"slug": "히떼로스터리-광안점",
-"cats": [
-"places-cafes"
-]
-},
-{
-"name": "Amul",
-"slug": "amul-2",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "Anchor",
-"slug": "anchor-dairy-brand",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "ARMOR 아머",
-"slug": "armor-아머",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "Bacha Coffee",
-"slug": "bacha-coffee",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "BBQ",
-"slug": "bbq",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "BBQ",
-"slug": "bbq-제너시스bbq",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "bhc",
-"slug": "bhc",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "Blue Diamond",
-"slug": "blue-diamond",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "Brazil Cerrado coffee bean",
-"slug": "brazil-cerrado-coffee-bean",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "Cafe Bustelo",
-"slug": "cafe-bustelo",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "Califia Farms",
-"slug": "califia-farms-2",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "CASTLE 캐슬",
-"slug": "castle-캐슬",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "Chomps",
-"slug": "chomps-2",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "CJ 고메",
-"slug": "cj-고메",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "CJ 비비고 왕교자",
-"slug": "cj-비비고-왕교자",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "CJ 햇반",
-"slug": "cj-햇반",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "CJ제일제당",
-"slug": "cj제일제당",
-"cats": [
-"products-food-instant",
-"products-food-dairy"
-]
-},
-{
-"name": "Costco",
-"slug": "costco-2",
-"cats": [
-"products-food-instant",
-"products-food-softdrinks"
-]
-},
-{
-"name": "CU",
-"slug": "cu",
-"cats": [
-"products-food-snacks",
-"products-food-instant"
-]
-},
-{
-"name": "CU 7첩한상",
-"slug": "cu-7첩한상",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "CU 치킨마요 덮밥",
-"slug": "cu-치킨마요-덮밥",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "CU get커피",
-"slug": "cu-get커피",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "Danone",
-"slug": "danone-2",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "Epic Provisions",
-"slug": "epic-provisions-2",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "FAGE Total 0%",
-"slug": "fage-total-0-2",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "Fairlife",
-"slug": "fairlife-2",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "GS25",
-"slug": "gs25",
-"cats": [
-"products-food-snacks",
-"products-food-instant"
-]
-},
-{
-"name": "GS25",
-"slug": "gs25-카페25",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "GS25 오늘의 든든한 도시락",
-"slug": "gs25-오늘의-든든한-도시락",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "hy",
-"slug": "hy",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "illy",
-"slug": "illy-coffee-brand",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "illy Classico coffee product",
-"slug": "illy-classico-coffee-product",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "In-N-Out Burger",
-"slug": "in-n-out-burger-2",
-"cats": [
-"services-restaurant-brands"
-]
-},
-{
-"name": "K-MILK 인증",
-"slug": "k-milk-인증",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "Kerrygold",
-"slug": "kerrygold-2",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "La Colombe",
-"slug": "la-colombe",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "Lavazza",
-"slug": "lavazza",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "Lay's Classic Potato Chips",
-"slug": "lay-s-classic-potato-chips",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "Nespresso",
-"slug": "nespresso-2",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "Nongshim Potato Chips Original",
-"slug": "nongshim-potato-chips-original",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "Onyx Coffee Lab",
-"slug": "onyx-coffee-lab-2",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "Organic Valley",
-"slug": "organic-valley-2",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "Orion Pocachip Original",
-"slug": "orion-pocachip-original",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "Paleovalley",
-"slug": "paleovalley-2",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "Paul Bassett Signature Blend coffee",
-"slug": "paul-bassett-signature-blend-coffee",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "Peet’s Coffee",
-"slug": "peet-s-coffee",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "Président",
-"slug": "président-dairy-brand",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "Quest Nutrition",
-"slug": "quest-nutrition-2",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "Ripple",
-"slug": "ripple-plant-based-milk-brand",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "RXBAR",
-"slug": "rxbar-2",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "Silk",
-"slug": "silk-plant-based-milk-brand",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "So Delicious",
-"slug": "so-delicious",
-"cats": [
-"products-food-dairy"
-]
-},
-{
-"name": "Spindrift",
-"slug": "spindrift-2",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "Starbucks Espresso Roast coffee capsule",
-"slug": "starbucks-espresso-roast-coffee-capsule",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "Stumptown",
-"slug": "stumptown-2",
-"cats": [
-"products-food-coffee"
-]
-},
-{
-"name": "Sumichip Original",
-"slug": "sumichip-original",
-"cats": [
-"products-food-snacks"
-]
-},
-{
-"name": "T Standard",
-"slug": "t-standard",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "Terra Real Zero 0.00",
-"slug": "terra-real-zero-0-00",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "The미식(더미식)밥",
-"slug": "the미식-더미식-밥",
-"cats": [
-"products-food-instant"
-]
-},
-{
-"name": "Topo Chico",
-"slug": "topo-chico-2",
-"cats": [
-"products-food-softdrinks"
-]
-},
-{
-"name": "Yili",
-"slug": "yili",
-"cats": [
-"products-food-dairy"
-]
-}
-]
-}
+{"week":"2026-12-27","cats":{"products-food-snacks":"스낵 및 과자","products-food-instant":"라면 및 간편식","products-food-coffee":"커피","products-food-dairy":"유제품 및 대체유","products-food-softdrinks":"탄산음료 및 주스","services-restaurant-brands":"외식 프랜차이즈","places-cafes":"카페 및 베이커리","places-dining-korean":"한식당","places-dining-chinese":"중식당","places-dining-japanese":"일식당","places-dining-western":"양식당"},"names":[{"name":"153구포국수","slug":"153구포국수","cats":["services-restaurant-brands"]},
+{"name":"1953형제돼지국밥","slug":"1953형제돼지국밥","cats":["places-dining-korean"]},
+{"name":"1953형제돼지국밥 본점","slug":"1953형제돼지국밥-본점","cats":["places-dining-korean"]},
+{"name":"33떡볶이","slug":"33떡볶이","cats":["services-restaurant-brands"]},
+{"name":"60계치킨","slug":"60계치킨","cats":["services-restaurant-brands"]},
+{"name":"70년전통할매국밥","slug":"70년전통할매국밥","cats":["places-dining-korean"]},
+{"name":"가마치통닭","slug":"가마치통닭","cats":["services-restaurant-brands"]},
+{"name":"가장맛있는족발","slug":"가장맛있는족발","cats":["services-restaurant-brands"]},
+{"name":"갈아만든배 저칼로리 배주스","slug":"갈아만든배-저칼로리-배주스","cats":["products-food-softdrinks"]},
+{"name":"감나무집 가마솥 돼지국밥","slug":"감나무집-가마솥-돼지국밥","cats":["places-dining-korean"]},
+{"name":"감자톡","slug":"감자톡","cats":["products-food-snacks"]},
+{"name":"감탄떡볶이","slug":"감탄떡볶이","cats":["services-restaurant-brands"]},
+{"name":"갓덴스시","slug":"갓덴스시","cats":["places-dining-japanese"]},
+{"name":"갓파스시","slug":"갓파스시","cats":["places-dining-japanese"]},
+{"name":"강남","slug":"강남","cats":["places-dining-chinese"]},
+{"name":"강훈목장 수제 그릭요거트","slug":"강훈목장-수제-그릭요거트","cats":["products-food-dairy"]},
+{"name":"갤러거스 스테이크하우스","slug":"갤러거스-스테이크하우스","cats":["places-dining-western"]},
+{"name":"건국유업 착한목장 소화가 잘되는 우유 락토프리","slug":"건국유업-착한목장-소화가-잘되는-우유-락토프리","cats":["products-food-dairy"]},
+{"name":"경복궁","slug":"경복궁","cats":["places-dining-korean"]},
+{"name":"경자국밥 살고기국밥","slug":"경자국밥-살고기국밥","cats":["products-food-instant"]},
+{"name":"계근상","slug":"계근상","cats":["places-dining-korean"]},
+{"name":"계절밥상","slug":"계절밥상","cats":["places-dining-western"]},
+{"name":"고반식당","slug":"고반식당","cats":["places-dining-korean"]},
+{"name":"곡물도감 21곡 서리태 가득 콩물두유","slug":"곡물도감-21곡-서리태-가득-콩물두유","cats":["products-food-dairy"]},
+{"name":"곡물도감 서리태 콩물 두유","slug":"곡물도감-서리태-콩물-두유","cats":["products-food-dairy"]},
+{"name":"곤지암할매소머리국밥","slug":"곤지암할매소머리국밥","cats":["places-dining-korean"]},
+{"name":"골드피쉬 딤섬퀴진","slug":"골드피쉬-딤섬퀴진-압구정","cats":["places-dining-chinese"]},
+{"name":"골드피쉬 딤섬퀴진","slug":"골드피쉬-딤섬퀴진","cats":["places-dining-chinese"]},
+{"name":"곰곰 바삭 한입 돈까스","slug":"곰곰-바삭-한입-돈까스","cats":["products-food-instant"]},
+{"name":"곰곰 소불고기볶음밥","slug":"곰곰-소불고기볶음밥","cats":["products-food-instant"]},
+{"name":"공릉동원조멸치국수","slug":"공릉동원조멸치국수","cats":["services-restaurant-brands"]},
+{"name":"공리","slug":"공리-중국집","cats":["places-dining-chinese"]},
+{"name":"공화춘","slug":"공화춘","cats":["places-dining-chinese"]},
+{"name":"과테말라","slug":"과테말라","cats":["products-food-coffee"]},
+{"name":"과테말라 안티구아","slug":"과테말라-안티구아","cats":["products-food-coffee"]},
+{"name":"광화문국밥","slug":"광화문국밥","cats":["places-dining-korean"]},
+{"name":"교동카페","slug":"교동카페","cats":["places-dining-western"]},
+{"name":"교촌치킨","slug":"교촌치킨","cats":["services-restaurant-brands"]},
+{"name":"교코츠야","slug":"교코츠야","cats":["places-dining-japanese"]},
+{"name":"구구족","slug":"구구족","cats":["services-restaurant-brands"]},
+{"name":"구스테이크 528","slug":"구스테이크-528","cats":["places-dining-western"]},
+{"name":"구전국밥","slug":"구전국밥","cats":["places-dining-korean"]},
+{"name":"구카 누가크래커","slug":"구카-누가크래커","cats":["products-food-snacks"]},
+{"name":"국밥참맛있는집","slug":"국밥참맛있는집","cats":["places-dining-korean"]},
+{"name":"국일따로국밥","slug":"국일따로국밥","cats":["places-dining-korean"]},
+{"name":"굴마을낙지촌 태평역점","slug":"굴마을낙지촌-태평역점","cats":["places-dining-korean"]},
+{"name":"굽네치킨","slug":"굽네치킨","cats":["services-restaurant-brands"]},
+{"name":"궁전제과","slug":"궁전제과","cats":["places-cafes"]},
+{"name":"귀한족발","slug":"귀한족발","cats":["services-restaurant-brands"]},
+{"name":"그릭데이 꾸덕한 그릭요거트","slug":"그릭데이-꾸덕한-그릭요거트","cats":["products-food-dairy"]},
+{"name":"그릭데이 시그니처 그릭요거트","slug":"그릭데이-시그니처-그릭요거트","cats":["products-food-dairy"]},
+{"name":"그릭핏 플레인","slug":"그릭핏-플레인","cats":["products-food-dairy"]},
+{"name":"극소수 국밥","slug":"극소수-국밥","cats":["products-food-instant"]},
+{"name":"금돼지식당","slug":"금돼지식당","cats":["places-dining-korean"]},
+{"name":"금문도","slug":"금문도","cats":["places-dining-chinese"]},
+{"name":"긴자 바이린","slug":"긴자-바이린","cats":["places-dining-japanese"]},
+{"name":"긴자 바이린 본점","slug":"긴자-바이린-본점","cats":["places-dining-japanese"]},
+{"name":"까르보불닭","slug":"까르보불닭","cats":["products-food-instant"]},
+{"name":"깐부치킨","slug":"깐부치킨","cats":["services-restaurant-brands"]},
+{"name":"꼬깔콘","slug":"꼬깔콘","cats":["products-food-snacks"]},
+{"name":"꼬깔콘 쌈장 삼겹살 맛","slug":"꼬깔콘-쌈장-삼겹살-맛","cats":["products-food-snacks"]},
+{"name":"꼬랑지 프로틴 나쵸칩","slug":"꼬랑지-프로틴-나쵸칩","cats":["products-food-snacks"]},
+{"name":"꼬북칩 초코츄러스맛","slug":"꼬북칩-초코츄러스맛","cats":["products-food-snacks"]},
+{"name":"꼰떼","slug":"꼰떼","cats":["places-dining-western"]},
+{"name":"꽃밥에피다","slug":"꽃밥에피다-인사동","cats":["places-dining-korean"]},
+{"name":"꿔바칩","slug":"꿔바칩","cats":["products-food-snacks"]},
+{"name":"나기카츠","slug":"나기카츠","cats":["places-dining-japanese"]},
+{"name":"나랑드 사이다 제로","slug":"나랑드-사이다-제로","cats":["products-food-softdrinks"]},
+{"name":"나랑드사이다 제로 245ml × 30캔","slug":"나랑드사이다-제로-245ml-30캔","cats":["products-food-softdrinks"]},
+{"name":"나무사이로","slug":"나무사이로","cats":["places-cafes"]},
+{"name":"나탈리스","slug":"나탈리스-natalis","cats":["products-food-softdrinks"]},
+{"name":"나폴레옹제과점","slug":"나폴레옹제과점","cats":["places-cafes"]},
+{"name":"나폴리 맛피아 트러플하몽 포테이토 스틱","slug":"나폴리-맛피아-트러플하몽-포테이토-스틱","cats":["products-food-snacks"]},
+{"name":"남양 맛있는우유GT 소화 잘되는 배 안아픈 우유","slug":"남양-맛있는우유gt-소화-잘되는-배-안아픈-우유","cats":["products-food-dairy"]},
+{"name":"남양 배 안아픈 우유 진짜 고소한 락토프리우유","slug":"남양-배-안아픈-우유-진짜-고소한-락토프리우유","cats":["products-food-dairy"]},
+{"name":"남양유업","slug":"남양유업","cats":["products-food-dairy"]},
+{"name":"남영돈","slug":"남영돈","cats":["places-dining-korean"]},
+{"name":"남향티하우스","slug":"남향티하우스","cats":["places-dining-chinese"]},
+{"name":"너구리","slug":"너구리","cats":["products-food-instant"]},
+{"name":"넛츠그린 제로 스파클링 자몽블랙티","slug":"넛츠그린-제로-스파클링-자몽블랙티","cats":["products-food-softdrinks"]},
+{"name":"네네치킨","slug":"네네치킨","cats":["services-restaurant-brands"]},
+{"name":"네스프레소 마스터 오리진 콜롬비아","slug":"네스프레소-마스터-오리진-콜롬비아","cats":["products-food-coffee"]},
+{"name":"네스프레소 볼루토","slug":"네스프레소-볼루토","cats":["products-food-coffee"]},
+{"name":"네스프레소 아르페지오","slug":"네스프레소-아르페지오","cats":["products-food-coffee"]},
+{"name":"노랑통닭","slug":"노랑통닭","cats":["services-restaurant-brands"]},
+{"name":"노모어피자","slug":"노모어피자","cats":["services-restaurant-brands"]},
+{"name":"노브랜드","slug":"노브랜드","cats":["products-food-instant","products-food-snacks","products-food-dairy","products-food-softdrinks"]},
+{"name":"노브랜드 간편식","slug":"노브랜드-간편식","cats":["products-food-instant"]},
+{"name":"노브랜드 감자칩","slug":"노브랜드-감자칩","cats":["products-food-snacks"]},
+{"name":"노브랜드 감자칩 샤워크림&어니언","slug":"노브랜드-감자칩-샤워크림-어니언","cats":["products-food-snacks"]},
+{"name":"노브랜드 버거","slug":"노브랜드-버거","cats":["services-restaurant-brands"]},
+{"name":"노브랜드 버터&솔트 팝콘","slug":"노브랜드-버터-솔트-팝콘","cats":["products-food-snacks"]},
+{"name":"노브랜드 버터쿠키","slug":"노브랜드-버터쿠키","cats":["products-food-snacks"]},
+{"name":"노브랜드 사이다","slug":"노브랜드-사이다","cats":["products-food-softdrinks"]},
+{"name":"노브랜드 착즙포도주스","slug":"노브랜드-착즙포도주스","cats":["products-food-softdrinks"]},
+{"name":"노브랜드 콘칩","slug":"노브랜드-콘칩","cats":["products-food-snacks"]},
+{"name":"노브랜드 콜라","slug":"노브랜드-콜라","cats":["products-food-softdrinks"]},
+{"name":"노브랜드 Fresh 감귤","slug":"노브랜드-fresh-감귤","cats":["products-food-softdrinks"]},
+{"name":"노티드","slug":"노티드","cats":["places-cafes"]},
+{"name":"놀부보쌈족발","slug":"놀부보쌈족발","cats":["services-restaurant-brands"]},
+{"name":"농민백암순대","slug":"농민백암순대-선릉본점-강남점-등","cats":["places-dining-korean"]},
+{"name":"농민백암순대 본점","slug":"농민백암순대-본점","cats":["places-dining-korean"]},
+{"name":"농심","slug":"농심","cats":["products-food-instant"]},
+{"name":"농심 건면 새우탕","slug":"농심-건면-새우탕","cats":["products-food-instant"]},
+{"name":"농심 누들핏 새우탕맛","slug":"농심-누들핏-새우탕맛","cats":["products-food-instant"]},
+{"name":"농심 누들핏 시리즈","slug":"농심-누들핏-시리즈","cats":["products-food-instant"]},
+{"name":"농심 누들핏 육개장사발면맛","slug":"농심-누들핏-육개장사발면맛","cats":["products-food-instant"]},
+{"name":"농심 빵부장 말차빵","slug":"농심-빵부장-말차빵","cats":["products-food-snacks"]},
+{"name":"농심 신라면","slug":"농심-신라면","cats":["products-food-instant"]},
+{"name":"농심 신라면 건면","slug":"농심-신라면-건면","cats":["products-food-instant"]},
+{"name":"농심 야채라면","slug":"농심-야채라면","cats":["products-food-instant"]},
+{"name":"농심 육포깡","slug":"농심-육포깡","cats":["products-food-snacks"]},
+{"name":"니시무라멘","slug":"니시무라멘","cats":["places-dining-japanese"]},
+{"name":"다림원","slug":"다림원","cats":["places-dining-chinese"]},
+{"name":"다복향마라탕","slug":"다복향마라탕","cats":["services-restaurant-brands"]},
+{"name":"닥터유 (Doctor You) 브랜드","slug":"닥터유-doctor-you-브랜드","cats":["products-food-snacks"]},
+{"name":"닥터유 단백질칩","slug":"닥터유-단백질칩","cats":["products-food-snacks"]},
+{"name":"닥터페퍼","slug":"닥터페퍼","cats":["products-food-softdrinks"]},
+{"name":"달떡볶이","slug":"달떡볶이","cats":["services-restaurant-brands"]},
+{"name":"담솥","slug":"담솥","cats":["places-dining-korean"]},
+{"name":"담택","slug":"담택","cats":["places-dining-japanese"]},
+{"name":"대관원","slug":"대관원","cats":["places-dining-chinese"]},
+{"name":"댄싱홍콩","slug":"댄싱홍콩-잠실-롯데월드몰","cats":["places-dining-chinese"]},
+{"name":"더맛있는족발보쌈","slug":"더맛있는족발보쌈","cats":["services-restaurant-brands"]},
+{"name":"더미식","slug":"더미식","cats":["products-food-instant"]},
+{"name":"더벤티","slug":"더벤티","cats":["places-cafes"]},
+{"name":"더블 에스프레소 돌체","slug":"더블-에스프레소-돌체","cats":["products-food-coffee"]},
+{"name":"더진국","slug":"더진국","cats":["places-dining-korean"]},
+{"name":"덕연이 딸 김치제육 도시락","slug":"덕연이-딸-김치제육-도시락","cats":["products-food-instant"]},
+{"name":"덕합반점","slug":"덕합반점","cats":["places-dining-chinese"]},
+{"name":"던킨","slug":"던킨","cats":["places-cafes"]},
+{"name":"덮덮밥","slug":"덮덮밥","cats":["services-restaurant-brands"]},
+{"name":"덴마크 하이 요구르트","slug":"덴마크-하이-요구르트","cats":["products-food-dairy"]},
+{"name":"덴마크우유","slug":"덴마크우유","cats":["products-food-dairy"]},
+{"name":"델몬트","slug":"델몬트","cats":["products-food-softdrinks"]},
+{"name":"도리토스","slug":"도리토스","cats":["products-food-snacks"]},
+{"name":"도마 유즈라멘","slug":"도마-유즈라멘","cats":["places-dining-japanese"]},
+{"name":"도미노","slug":"도미노-피자-프랜차이즈","cats":["services-restaurant-brands"]},
+{"name":"도미노피자","slug":"도미노피자","cats":["services-restaurant-brands"]},
+{"name":"도우룸","slug":"도우룸","cats":["places-dining-western"]},
+{"name":"돈까스클럽","slug":"돈까스클럽","cats":["places-dining-western"]},
+{"name":"돈시몬","slug":"돈시몬","cats":["products-food-softdrinks"]},
+{"name":"돈카츠 마루시치","slug":"돈카츠-마루시치","cats":["places-dining-japanese"]},
+{"name":"돈카츠 아오키","slug":"돈카츠-아오키","cats":["places-dining-japanese"]},
+{"name":"돈카츠 타로","slug":"돈카츠-타로","cats":["places-dining-japanese"]},
+{"name":"돈카츠 하세가와","slug":"돈카츠-하세가와","cats":["places-dining-japanese"]},
+{"name":"돈카츠 하세가와 히가시긴자점","slug":"돈카츠-하세가와-히가시긴자점","cats":["places-dining-japanese"]},
+{"name":"돈카츠 하지메 하나레","slug":"돈카츠-하지메-하나레","cats":["places-dining-japanese"]},
+{"name":"돈카츠창현","slug":"돈카츠창현","cats":["places-dining-japanese"]},
+{"name":"돌체구스토 아메리카노 캡슐","slug":"돌체구스토-아메리카노-캡슐","cats":["products-food-coffee"]},
+{"name":"동네반점","slug":"동네반점","cats":["places-dining-chinese"]},
+{"name":"동대문 엽기떡볶이","slug":"동대문-엽기떡볶이","cats":["services-restaurant-brands"]},
+{"name":"동동국밥","slug":"동동국밥","cats":["places-dining-korean"]},
+{"name":"동순각","slug":"동순각","cats":["places-dining-chinese"]},
+{"name":"동아오츠카 라인바싸","slug":"동아오츠카-라인바싸","cats":["products-food-softdrinks"]},
+{"name":"동양염전베이커리카페","slug":"동양염전베이커리카페","cats":["places-cafes"]},
+{"name":"동원집","slug":"동원집","cats":["places-dining-korean"]},
+{"name":"동원F&B","slug":"동원f-b","cats":["products-food-instant"]},
+{"name":"동원F&B 덴마크 소화가 잘되는 우유","slug":"동원f-b-덴마크-소화가-잘되는-우유","cats":["products-food-dairy"]},
+{"name":"동원F&B 덴마크 소화가 잘되는 우유 락토프리","slug":"동원f-b-덴마크-소화가-잘되는-우유-락토프리","cats":["products-food-dairy"]},
+{"name":"동원F&B 덴마크 하이 그릭요거트","slug":"동원f-b-덴마크-하이-그릭요거트","cats":["products-food-dairy"]},
+{"name":"동해루","slug":"동해루","cats":["places-dining-chinese"]},
+{"name":"동흥관","slug":"동흥관","cats":["places-dining-chinese"]},
+{"name":"두가지 떡볶이","slug":"두가지-떡볶이","cats":["services-restaurant-brands"]},
+{"name":"두끼","slug":"두끼","cats":["services-restaurant-brands"]},
+{"name":"두레유","slug":"두레유-평창동","cats":["places-dining-korean"]},
+{"name":"두찜","slug":"두찜","cats":["places-dining-korean"]},
+{"name":"디저트39","slug":"디저트39","cats":["places-cafes"]},
+{"name":"디제이앤에이 표고버섯과자","slug":"디제이앤에이-표고버섯과자","cats":["products-food-snacks"]},
+{"name":"딘타이펑","slug":"딘타이펑","cats":["places-dining-chinese"]},
+{"name":"딘타이펑 롯데월드몰점","slug":"딘타이펑-롯데월드몰점","cats":["places-dining-chinese"]},
+{"name":"딤딤섬","slug":"딤딤섬","cats":["places-dining-chinese"]},
+{"name":"딤딤섬","slug":"딤딤섬-잠실점-센트럴시티점-등","cats":["places-dining-chinese"]},
+{"name":"딤딤섬 롯데월드몰점","slug":"딤딤섬-롯데월드몰점","cats":["places-dining-chinese"]},
+{"name":"딤딤섬 센트럴시티점","slug":"딤딤섬-센트럴시티점","cats":["places-dining-chinese"]},
+{"name":"딤딤섬 파르나스몰점","slug":"딤딤섬-파르나스몰점","cats":["places-dining-chinese"]},
+{"name":"딤섬가이즈 수원점","slug":"딤섬가이즈-수원점","cats":["places-dining-chinese"]},
+{"name":"딥블루레이크","slug":"딥블루레이크","cats":["products-food-coffee"]},
+{"name":"딩딤1968","slug":"딩딤1968-신사-가로수길","cats":["places-dining-chinese"]},
+{"name":"딩딤1968","slug":"딩딤1968","cats":["places-dining-chinese"]},
+{"name":"따띠삼겹","slug":"따띠삼겹","cats":["places-dining-korean"]},
+{"name":"떡참","slug":"떡참-떡볶이-참-잘하는집","cats":["services-restaurant-brands"]},
+{"name":"뚜레쥬르","slug":"뚜레쥬르","cats":["places-cafes"]},
+{"name":"뚜쥬루 빵돌가마마을","slug":"뚜쥬루-빵돌가마마을","cats":["places-cafes"]},
+{"name":"라 크로이","slug":"라-크로이","cats":["products-food-softdrinks"]},
+{"name":"라공방","slug":"라공방","cats":["places-dining-chinese"]},
+{"name":"라그릴리아 강남스퀘어점","slug":"라그릴리아-강남스퀘어점","cats":["places-dining-western"]},
+{"name":"라꽁비에뜨","slug":"라꽁비에뜨","cats":["products-food-dairy"]},
+{"name":"라라코스트","slug":"라라코스트","cats":["places-dining-western"]},
+{"name":"라멘 시미즈","slug":"라멘-시미즈","cats":["places-dining-japanese"]},
+{"name":"라멘 신겐","slug":"라멘-신겐","cats":["places-dining-japanese"]},
+{"name":"라멘 코킨타","slug":"라멘-코킨타","cats":["places-dining-japanese"]},
+{"name":"라멘 히이라기","slug":"라멘-히이라기","cats":["places-dining-japanese"]},
+{"name":"라멘트럭","slug":"라멘트럭","cats":["places-dining-japanese"]},
+{"name":"라무라","slug":"라무라","cats":["places-dining-japanese"]},
+{"name":"라무치이","slug":"라무치이","cats":["places-dining-japanese"]},
+{"name":"라미아파스타","slug":"라미아파스타","cats":["places-dining-western"]},
+{"name":"라보스테이크하우스","slug":"라보스테이크하우스","cats":["places-dining-western"]},
+{"name":"라아부엘라 니에베스","slug":"라아부엘라-니에베스","cats":["products-food-snacks"]},
+{"name":"라인바싸","slug":"라인바싸","cats":["products-food-softdrinks"]},
+{"name":"라홍방마라탕","slug":"라홍방마라탕","cats":["places-dining-chinese","services-restaurant-brands"]},
+{"name":"라화쿵푸","slug":"라화쿵푸","cats":["places-dining-chinese","services-restaurant-brands"]},
+{"name":"랑콩트레","slug":"랑콩트레","cats":["places-cafes"]},
+{"name":"랩노쉬","slug":"랩노쉬","cats":["products-food-snacks"]},
+{"name":"랩노쉬 프로틴 쿠키 / 프로틴 바","slug":"랩노쉬-프로틴-쿠키-프로틴-바","cats":["products-food-snacks"]},
+{"name":"런던 베이글 뮤지엄","slug":"런던-베이글-뮤지엄","cats":["places-cafes"]},
+{"name":"레디블룸 프로틴팝","slug":"레디블룸-프로틴팝","cats":["products-food-snacks"]},
+{"name":"로아커","slug":"로아커-loacker","cats":["products-food-snacks"]},
+{"name":"로아커 웨하스","slug":"로아커-웨하스","cats":["products-food-snacks"]},
+{"name":"로얄 호스트","slug":"로얄-호스트","cats":["places-dining-western"]},
+{"name":"로카에스프레소","slug":"로카에스프레소","cats":["products-food-coffee"]},
+{"name":"로투스","slug":"로투스","cats":["products-food-snacks"]},
+{"name":"로투스 비스코프","slug":"로투스-비스코프","cats":["products-food-snacks"]},
+{"name":"록예딤섬","slug":"록예딤섬","cats":["places-dining-chinese"]},
+{"name":"롤링핀","slug":"롤링핀","cats":["places-cafes"]},
+{"name":"롯데 찰떡파이 솔티드카라멜","slug":"롯데-찰떡파이-솔티드카라멜","cats":["products-food-snacks"]},
+{"name":"롯데리아","slug":"롯데리아","cats":["services-restaurant-brands"]},
+{"name":"롯데마트","slug":"롯데마트","cats":["products-food-dairy"]},
+{"name":"롯데마트 온리프라이스","slug":"롯데마트-온리프라이스","cats":["products-food-softdrinks"]},
+{"name":"롯데웰푸드","slug":"롯데웰푸드","cats":["products-food-dairy"]},
+{"name":"롯데웰푸드 제로 플레인 요거트","slug":"롯데웰푸드-제로-플레인-요거트","cats":["products-food-dairy"]},
+{"name":"롯데푸드","slug":"롯데푸드","cats":["products-food-dairy"]},
+{"name":"루나더커피","slug":"루나더커피","cats":["products-food-coffee"]},
+{"name":"루리커피","slug":"루리커피","cats":["places-cafes"]},
+{"name":"루베르 로스터리","slug":"루베르-로스터리","cats":["places-cafes"]},
+{"name":"루브레드","slug":"루브레드","cats":["places-cafes"]},
+{"name":"룩트 꾸덕한 그릭요거트 아이슬란딕 요거트 띠크","slug":"룩트-꾸덕한-그릭요거트-아이슬란딕-요거트-띠크","cats":["products-food-dairy"]},
+{"name":"룩트 띠크 그릭요거트","slug":"룩트-띠크-그릭요거트","cats":["products-food-dairy"]},
+{"name":"류센소 사직점","slug":"류센소-사직점","cats":["places-dining-japanese"]},
+{"name":"리북방","slug":"리북방","cats":["places-dining-korean"]},
+{"name":"리치몬드 과자점","slug":"리치몬드-과자점","cats":["places-cafes"]},
+{"name":"리치몬드 과자점 성산본점","slug":"리치몬드-과자점-성산본점","cats":["places-cafes"]},
+{"name":"리틀앤머치","slug":"리틀앤머치","cats":["places-cafes"]},
+{"name":"린흥라우","slug":"린흥라우","cats":["places-dining-chinese"]},
+{"name":"마가렛트","slug":"마가렛트","cats":["products-food-snacks"]},
+{"name":"마라공방","slug":"마라공방","cats":["places-dining-chinese","services-restaurant-brands"]},
+{"name":"마르켄 버터","slug":"마르켄-버터","cats":["products-food-dairy"]},
+{"name":"마왕족발","slug":"마왕족발","cats":["services-restaurant-brands"]},
+{"name":"마이노멀","slug":"마이노멀","cats":["products-food-snacks"]},
+{"name":"마쿠파스타","slug":"마쿠파스타","cats":["places-dining-western"]},
+{"name":"마포해장국","slug":"마포해장국","cats":["places-dining-korean"]},
+{"name":"만다복","slug":"만다복","cats":["places-dining-chinese"]},
+{"name":"만동제과","slug":"만동제과","cats":["places-cafes"]},
+{"name":"만족오향족발","slug":"만족오향족발","cats":["places-dining-korean","services-restaurant-brands"]},
+{"name":"맑은농장 어린이주스 시리즈","slug":"맑은농장-어린이주스-시리즈","cats":["products-food-softdrinks"]},
+{"name":"맘마밀 요미요미 유기농 주스","slug":"맘마밀-요미요미-유기농-주스","cats":["products-food-softdrinks"]},
+{"name":"맘모스베이커리","slug":"맘모스베이커리","cats":["places-cafes"]},
+{"name":"맘스터치","slug":"맘스터치","cats":["services-restaurant-brands","products-food-instant"]},
+{"name":"맛이차이나","slug":"맛이차이나","cats":["places-dining-chinese"]},
+{"name":"맛있는우유 GT 락토프리","slug":"맛있는우유-gt-락토프리","cats":["products-food-dairy"]},
+{"name":"맛찬들 왕소금구이","slug":"맛찬들-왕소금구이","cats":["places-dining-korean"]},
+{"name":"매드포갈릭","slug":"매드포갈릭","cats":["places-dining-western"]},
+{"name":"매머드익스프레스","slug":"매머드익스프레스","cats":["places-cafes"]},
+{"name":"매머드커피","slug":"매머드커피","cats":["places-cafes"]},
+{"name":"매운 새우깡","slug":"매운-새우깡","cats":["products-food-snacks"]},
+{"name":"매일 바이오","slug":"매일-바이오","cats":["products-food-dairy"]},
+{"name":"매일 바이오 그릭요거트 무가당 플레인","slug":"매일-바이오-그릭요거트-무가당-플레인","cats":["products-food-dairy"]},
+{"name":"매일두유","slug":"매일두유","cats":["products-food-dairy"]},
+{"name":"매일두유 99.9","slug":"매일두유-99-9","cats":["products-food-dairy"]},
+{"name":"매일바이오 그릭요거트","slug":"매일바이오-그릭요거트","cats":["products-food-dairy"]},
+{"name":"매일바이오 락토프리 그릭요거트","slug":"매일바이오-락토프리-그릭요거트","cats":["products-food-dairy"]},
+{"name":"매일우유","slug":"매일우유","cats":["products-food-dairy"]},
+{"name":"매일유업","slug":"매일유업","cats":["products-food-dairy"]},
+{"name":"매일유업 바리스타룰스 시리즈","slug":"매일유업-바리스타룰스-시리즈","cats":["products-food-coffee"]},
+{"name":"매일유업 소화가 잘되는 우유 저지방","slug":"매일유업-소화가-잘되는-우유-저지방","cats":["products-food-dairy"]},
+{"name":"매향","slug":"매향","cats":["places-dining-chinese"]},
+{"name":"맥널티","slug":"맥널티","cats":["products-food-coffee"]},
+{"name":"맥도날드","slug":"맥도날드","cats":["services-restaurant-brands","places-cafes"]},
+{"name":"맥심 모카골드","slug":"맥심-모카골드","cats":["products-food-coffee"]},
+{"name":"맥심 모카골드 마일드","slug":"맥심-모카골드-마일드","cats":["products-food-coffee"]},
+{"name":"맥심 모카골드 스테비아 커피믹스","slug":"맥심-모카골드-스테비아-커피믹스","cats":["products-food-coffee"]},
+{"name":"맥심 화이트골드","slug":"맥심-화이트골드","cats":["products-food-coffee"]},
+{"name":"맥카페","slug":"맥카페","cats":["places-cafes"]},
+{"name":"먹태깡","slug":"먹태깡","cats":["products-food-snacks"]},
+{"name":"메가엠지씨커피","slug":"메가엠지씨커피","cats":["places-cafes"]},
+{"name":"메가칩스","slug":"메가칩스","cats":["products-food-snacks"]},
+{"name":"메가커피","slug":"메가커피","cats":["services-restaurant-brands","places-cafes","products-food-coffee"]},
+{"name":"메종드커피 너츠블렌드","slug":"메종드커피-너츠블렌드","cats":["products-food-coffee"]},
+{"name":"멘도 하나모코시","slug":"멘도-하나모코시","cats":["places-dining-japanese"]},
+{"name":"멘도코로 혼다 아키하바라 본점","slug":"멘도코로-혼다-아키하바라-본점","cats":["places-dining-japanese"]},
+{"name":"멘야산다이메","slug":"멘야산다이메","cats":["places-dining-japanese"]},
+{"name":"멘야준","slug":"멘야준","cats":["places-dining-japanese"]},
+{"name":"멘츠루 마곡점","slug":"멘츠루-마곡점","cats":["places-dining-japanese"]},
+{"name":"멘츠루 성수","slug":"멘츠루-성수","cats":["places-dining-japanese"]},
+{"name":"멘츠루 을지로점","slug":"멘츠루-을지로점","cats":["places-dining-japanese"]},
+{"name":"멘타이쇼","slug":"멘타이쇼","cats":["places-dining-japanese"]},
+{"name":"멘텐","slug":"멘텐","cats":["places-dining-japanese"]},
+{"name":"멜로지오 디카페인","slug":"멜로지오-디카페인","cats":["products-food-coffee"]},
+{"name":"멜로치오","slug":"멜로치오","cats":["products-food-coffee"]},
+{"name":"면서울","slug":"면서울","cats":["places-dining-korean"]},
+{"name":"명동","slug":"명동","cats":["places-dining-chinese"]},
+{"name":"명동 교자","slug":"명동-교자","cats":["places-dining-korean"]},
+{"name":"명동교자 본점","slug":"명동교자-본점-명동","cats":["places-dining-korean"]},
+{"name":"명동채움한정식","slug":"명동채움한정식","cats":["places-dining-korean"]},
+{"name":"명륜진사갈비","slug":"명륜진사갈비","cats":["places-dining-korean"]},
+{"name":"모모스커피","slug":"모모스커피","cats":["places-cafes","products-food-coffee"]},
+{"name":"모모스커피 스페셜티 아메리카노 스틱","slug":"모모스커피-스페셜티-아메리카노-스틱","cats":["products-food-coffee"]},
+{"name":"모유유래유산균 일동 프로바이오틱스","slug":"모유유래유산균-일동-프로바이오틱스","cats":["products-food-dairy"]},
+{"name":"목구멍","slug":"목구멍","cats":["places-dining-korean"]},
+{"name":"목촌돼지국밥","slug":"목촌돼지국밥","cats":["places-dining-korean"]},
+{"name":"몽베스트 레몬+라임","slug":"몽베스트-레몬-라임","cats":["products-food-softdrinks"]},
+{"name":"몽베스트 플레인","slug":"몽베스트-플레인","cats":["products-food-softdrinks"]},
+{"name":"몽쉘","slug":"몽쉘","cats":["products-food-snacks"]},
+{"name":"몽탄","slug":"몽탄","cats":["places-dining-korean","places-dining-western"]},
+{"name":"무라사키","slug":"무라사키","cats":["places-dining-japanese"]},
+{"name":"무탄","slug":"무탄","cats":["places-dining-chinese"]},
+{"name":"문지리535","slug":"문지리535","cats":["places-cafes"]},
+{"name":"믈레코비타","slug":"믈레코비타","cats":["products-food-dairy"]},
+{"name":"미네마인 스파클링","slug":"미네마인-스파클링","cats":["products-food-softdrinks"]},
+{"name":"미네마인 스파클링 고밀도 강탄산","slug":"미네마인-스파클링-고밀도-강탄산","cats":["products-food-softdrinks"]},
+{"name":"미네마인 스파클링 고밀도 강탄산 플레인","slug":"미네마인-스파클링-고밀도-강탄산-플레인","cats":["products-food-softdrinks"]},
+{"name":"미도인","slug":"미도인","cats":["places-dining-western"]},
+{"name":"미도인 성수","slug":"미도인-성수","cats":["places-dining-western"]},
+{"name":"미란다키친","slug":"미란다키친","cats":["places-dining-western"]},
+{"name":"미미반점","slug":"미미반점","cats":["places-dining-chinese"]},
+{"name":"미소쿠치나","slug":"미소쿠치나","cats":["places-dining-western"]},
+{"name":"미스티브루","slug":"미스티브루","cats":["products-food-coffee"]},
+{"name":"미왕 쌀과자","slug":"미왕-쌀과자","cats":["products-food-snacks"]},
+{"name":"미카도스시","slug":"미카도스시","cats":["places-dining-japanese"]},
+{"name":"미태리 파스타","slug":"미태리-파스타","cats":["places-dining-western"]},
+{"name":"밀성돼지국밥","slug":"밀성돼지국밥","cats":["places-dining-korean"]},
+{"name":"밀키스","slug":"밀키스","cats":["products-food-softdrinks"]},
+{"name":"밀키스 제로","slug":"밀키스-제로","cats":["products-food-softdrinks"]},
+{"name":"바디랩 순수두유 99.9","slug":"바디랩-순수두유-99-9","cats":["products-food-dairy"]},
+{"name":"바로먹는 발효곤약 라면","slug":"바로먹는-발효곤약-라면","cats":["products-food-instant"]},
+{"name":"바리스타룰스","slug":"바리스타룰스","cats":["products-food-coffee"]},
+{"name":"바리스타룰스 에스프레소라떼","slug":"바리스타룰스-에스프레소라떼","cats":["products-food-coffee"]},
+{"name":"바리스타룰스 플란넬드립 라떼","slug":"바리스타룰스-플란넬드립-라떼","cats":["products-food-coffee"]},
+{"name":"바위파스타바","slug":"바위파스타바","cats":["places-dining-western"]},
+{"name":"반올림피자","slug":"반올림피자","cats":["services-restaurant-brands"]},
+{"name":"배떡","slug":"배떡","cats":["services-restaurant-brands"]},
+{"name":"백종원 편의점 도시락 시리즈","slug":"백종원-편의점-도시락-시리즈","cats":["products-food-instant"]},
+{"name":"백채","slug":"백채","cats":["places-dining-korean"]},
+{"name":"백채김치찌개","slug":"백채김치찌개","cats":["places-dining-korean"]},
+{"name":"밴건디 스테이크하우스","slug":"밴건디-스테이크하우스","cats":["places-dining-western"]},
+{"name":"버거킹","slug":"버거킹","cats":["services-restaurant-brands"]},
+{"name":"버츄오 스타벅스 파이크 플레이스 로스트","slug":"버츄오-스타벅스-파이크-플레이스-로스트","cats":["products-food-coffee"]},
+{"name":"버터와플","slug":"버터와플","cats":["products-food-snacks"]},
+{"name":"繁楼","slug":"繁楼-fanlou","cats":["places-dining-chinese"]},
+{"name":"베노프 핑거팝","slug":"베노프-핑거팝","cats":["products-food-snacks"]},
+{"name":"베지밀","slug":"베지밀","cats":["products-food-dairy"]},
+{"name":"베지밀 무첨가 국산콩 두유","slug":"베지밀-무첨가-국산콩-두유","cats":["products-food-dairy"]},
+{"name":"보승회관","slug":"보승회관","cats":["places-dining-korean"]},
+{"name":"본가스시","slug":"본가스시","cats":["places-dining-japanese"]},
+{"name":"본도시락","slug":"본도시락","cats":["places-dining-korean"]},
+{"name":"본죽&비빔밥","slug":"본죽-비빔밥","cats":["places-dining-korean","services-restaurant-brands"]},
+{"name":"볼레로 믹스36","slug":"볼레로-믹스36","cats":["products-food-softdrinks"]},
+{"name":"볼트 스테이크하우스","slug":"볼트-스테이크하우스","cats":["places-dining-western"]},
+{"name":"볼피노","slug":"볼피노","cats":["places-dining-western"]},
+{"name":"부르르 제로 사이다","slug":"부르르-제로-사이다","cats":["products-food-softdrinks"]},
+{"name":"부채표 소다활 제로 매실맛","slug":"부채표-소다활-제로-매실맛","cats":["products-food-softdrinks"]},
+{"name":"부처스컷","slug":"부처스컷","cats":["places-dining-western"]},
+{"name":"부첼리하우스","slug":"부첼리하우스","cats":["places-dining-western"]},
+{"name":"북창동순두부","slug":"북창동순두부","cats":["places-dining-korean"]},
+{"name":"북촌","slug":"북촌","cats":["places-dining-korean"]},
+{"name":"분식을품다","slug":"분식을품다","cats":["services-restaurant-brands"]},
+{"name":"분지로 한국본점","slug":"분지로-한국본점","cats":["places-dining-japanese"]},
+{"name":"불닭볶음면","slug":"불닭볶음면","cats":["products-food-instant"]},
+{"name":"불오징어집","slug":"불오징어집","cats":["products-food-snacks"]},
+{"name":"붓처스컷","slug":"붓처스컷","cats":["places-dining-western"]},
+{"name":"브라운체리","slug":"브라운체리","cats":["products-food-coffee"]},
+{"name":"브라운체리 꼬숩 하우스 블렌드","slug":"브라운체리-꼬숩-하우스-블렌드","cats":["products-food-coffee"]},
+{"name":"브라질","slug":"브라질","cats":["products-food-coffee"]},
+{"name":"브라질 산토스","slug":"브라질-산토스","cats":["products-food-coffee"]},
+{"name":"브리비트","slug":"브리비트-성동구","cats":["places-dining-western"]},
+{"name":"브리스토트","slug":"브리스토트","cats":["products-food-coffee"]},
+{"name":"블랙트러플하몽 포테이토스틱","slug":"블랙트러플하몽-포테이토스틱","cats":["products-food-snacks"]},
+{"name":"블루보틀","slug":"블루보틀","cats":["places-cafes","products-food-coffee"]},
+{"name":"비락 유기농 어린이 과일주스 바이올렛","slug":"비락-유기농-어린이-과일주스-바이올렛","cats":["products-food-softdrinks"]},
+{"name":"비범","slug":"비범","cats":["places-dining-korean"]},
+{"name":"비비고","slug":"비비고","cats":["products-food-instant"]},
+{"name":"비비고 한입 떡갈비","slug":"비비고-한입-떡갈비","cats":["products-food-instant"]},
+{"name":"비스트로보노 다산점","slug":"비스트로보노-다산점","cats":["places-dining-western"]},
+{"name":"비스트로주라","slug":"비스트로주라","cats":["places-dining-western"]},
+{"name":"비아톨레도 파스타바","slug":"비아톨레도-파스타바","cats":["places-dining-western"]},
+{"name":"빅토리아","slug":"빅토리아","cats":["products-food-softdrinks"]},
+{"name":"빅토리아 플레인 탄산수","slug":"빅토리아-플레인-탄산수","cats":["products-food-softdrinks"]},
+{"name":"빈브라더스","slug":"빈브라더스","cats":["products-food-coffee"]},
+{"name":"빈츠","slug":"빈츠","cats":["products-food-snacks"]},
+{"name":"빌리엔젤","slug":"빌리엔젤","cats":["places-cafes"]},
+{"name":"빕스","slug":"빕스","cats":["places-dining-western"]},
+{"name":"빙그레","slug":"빙그레","cats":["products-food-dairy"]},
+{"name":"빙그레 광화문라떼","slug":"빙그레-광화문라떼","cats":["products-food-coffee"]},
+{"name":"빙그레 따옴 오가닉","slug":"빙그레-따옴-오가닉","cats":["products-food-softdrinks"]},
+{"name":"빙그레 인테이크 99칼로리칩","slug":"빙그레-인테이크-99칼로리칩","cats":["products-food-snacks"]},
+{"name":"빙그레 제로 아이스티","slug":"빙그레-제로-아이스티-복숭아-샤인머스캣","cats":["products-food-softdrinks"]},
+{"name":"빙그레 플랫화이트","slug":"빙그레-플랫화이트","cats":["products-food-coffee"]},
+{"name":"빠르크","slug":"빠르크-parc-한남동","cats":["places-dining-korean"]},
+{"name":"빠새","slug":"빠새","cats":["products-food-snacks"]},
+{"name":"빵백화점 청라점","slug":"빵백화점-청라점","cats":["places-cafes"]},
+{"name":"빽다방","slug":"빽다방","cats":["places-cafes","products-food-coffee"]},
+{"name":"빽보이피자","slug":"빽보이피자","cats":["services-restaurant-brands"]},
+{"name":"뽐모도로 광화문지점","slug":"뽐모도로-광화문지점","cats":["places-dining-western"]},
+{"name":"사루카메","slug":"사루카메","cats":["places-dining-japanese"]},
+{"name":"사세","slug":"사세","cats":["products-food-instant"]},
+{"name":"사옹원","slug":"사옹원","cats":["products-food-instant"]},
+{"name":"산초","slug":"산초","cats":["places-dining-korean"]},
+{"name":"산펠레그리노","slug":"산펠레그리노","cats":["products-food-softdrinks"]},
+{"name":"삼미마라탕","slug":"삼미마라탕","cats":["places-dining-chinese"]},
+{"name":"삼산회관","slug":"삼산회관","cats":["places-dining-korean"]},
+{"name":"삼선","slug":"삼선","cats":["places-dining-chinese"]},
+{"name":"삼송빵집","slug":"삼송빵집","cats":["places-cafes"]},
+{"name":"삼양 불닭볶음면 시리즈","slug":"삼양-불닭볶음면-시리즈","cats":["products-food-instant"]},
+{"name":"삼양라면","slug":"삼양라면","cats":["products-food-instant"]},
+{"name":"삼양식품 삼양라면 매운맛","slug":"삼양식품-삼양라면-매운맛","cats":["products-food-instant"]},
+{"name":"삼육두유","slug":"삼육두유","cats":["products-food-dairy"]},
+{"name":"삼육두유 순수","slug":"삼육두유-순수","cats":["products-food-dairy"]},
+{"name":"삼창교자","slug":"삼창교자-가로수길","cats":["places-dining-chinese"]},
+{"name":"삼청동","slug":"삼청동","cats":["places-dining-korean"]},
+{"name":"상하목장","slug":"상하목장","cats":["products-food-dairy"]},
+{"name":"상하목장 유기농 요거트","slug":"상하목장-유기농-요거트","cats":["products-food-dairy"]},
+{"name":"상하목장 유기농 우유 락토프리","slug":"상하목장-유기농-우유-락토프리","cats":["products-food-dairy"]},
+{"name":"새우깡","slug":"새우깡","cats":["products-food-snacks"]},
+{"name":"샐러디","slug":"샐러디","cats":["services-restaurant-brands"]},
+{"name":"샐러리아","slug":"샐러리아","cats":["services-restaurant-brands"]},
+{"name":"생미쉘 쿠키","slug":"생미쉘-쿠키","cats":["products-food-snacks"]},
+{"name":"샤브20","slug":"샤브20","cats":["places-dining-korean","services-restaurant-brands"]},
+{"name":"샤브올데이","slug":"샤브올데이","cats":["places-dining-korean"]},
+{"name":"샹츠마라","slug":"샹츠마라","cats":["places-dining-chinese"]},
+{"name":"서가앤쿡","slug":"서가앤쿡","cats":["places-dining-western"]},
+{"name":"서령","slug":"서령","cats":["places-dining-korean"]},
+{"name":"서브웨이","slug":"서브웨이","cats":["services-restaurant-brands"]},
+{"name":"서울","slug":"서울","cats":["places-dining-chinese"]},
+{"name":"서울우유","slug":"서울우유","cats":["products-food-dairy"]},
+{"name":"서울우유 강릉커피 아인슈페너","slug":"서울우유-강릉커피-아인슈페너","cats":["products-food-coffee"]},
+{"name":"서울우유 내속이편안한","slug":"서울우유-내속이편안한","cats":["products-food-dairy"]},
+{"name":"서울우유 더 진한 플레인 요거트","slug":"서울우유-더-진한-플레인-요거트","cats":["products-food-dairy"]},
+{"name":"서울우유 더진한 그릭요거트","slug":"서울우유-더진한-그릭요거트","cats":["products-food-dairy"]},
+{"name":"서울우유 버터","slug":"서울우유-버터","cats":["products-food-dairy"]},
+{"name":"서울우유 브랜드","slug":"서울우유-브랜드","cats":["products-food-dairy"]},
+{"name":"서진섭돼지국밥","slug":"서진섭돼지국밥","cats":["places-dining-korean"]},
+{"name":"설동궁찜닭","slug":"설동궁찜닭","cats":["places-dining-korean"]},
+{"name":"설빙","slug":"설빙","cats":["places-cafes"]},
+{"name":"성심당","slug":"성심당","cats":["places-cafes"]},
+{"name":"세디치","slug":"세디치-성수동-레스토랑","cats":["places-dining-western"]},
+{"name":"세븐일레븐","slug":"세븐일레븐","cats":["products-food-instant"]},
+{"name":"세븐일레븐 한도초과 바싹불고기&함박 도시락","slug":"세븐일레븐-한도초과-바싹불고기-함박-도시락","cats":["products-food-instant"]},
+{"name":"세븐일레븐 SEVEN CAFE","slug":"세븐일레븐-seven-cafe","cats":["products-food-coffee"]},
+{"name":"세상끝의라멘","slug":"세상끝의라멘","cats":["places-dining-japanese"]},
+{"name":"센도 SENDO","slug":"센도-sendo","cats":["places-dining-japanese"]},
+{"name":"센비타","slug":"센비타","cats":["products-food-softdrinks"]},
+{"name":"센터커피","slug":"센터커피","cats":["places-cafes","products-food-coffee"]},
+{"name":"센터커피 서초","slug":"센터커피-서초","cats":["places-cafes"]},
+{"name":"셋짱 라멘","slug":"셋짱-라멘","cats":["places-dining-japanese"]},
+{"name":"셰이크쉑","slug":"셰이크쉑","cats":["services-restaurant-brands"]},
+{"name":"소담목장","slug":"소담목장","cats":["products-food-dairy"]},
+{"name":"소림마라","slug":"소림마라","cats":["places-dining-chinese","services-restaurant-brands"]},
+{"name":"소바하우스 멘야준","slug":"소바하우스-멘야준","cats":["places-dining-japanese"]},
+{"name":"소플러스","slug":"소플러스","cats":["places-dining-korean"]},
+{"name":"소화가 잘되는 우유","slug":"소화가-잘되는-우유","cats":["products-food-dairy"]},
+{"name":"송죽장","slug":"송죽장","cats":["places-dining-chinese"]},
+{"name":"수달리커피 고소한 너티초코 블렌드","slug":"수달리커피-고소한-너티초코-블렌드","cats":["products-food-coffee"]},
+{"name":"수변최고돼지국밥 민락본점","slug":"수변최고돼지국밥-민락본점","cats":["places-dining-korean"]},
+{"name":"수지앤파스타","slug":"수지앤파스타","cats":["places-dining-western"]},
+{"name":"숙성도","slug":"숙성도","cats":["places-dining-korean"]},
+{"name":"순대고집","slug":"순대고집","cats":["services-restaurant-brands"]},
+{"name":"순수덮밥","slug":"순수덮밥","cats":["places-dining-korean"]},
+{"name":"순흥골","slug":"순흥골","cats":["places-dining-western"]},
+{"name":"숭례도담","slug":"숭례도담","cats":["places-dining-korean"]},
+{"name":"쉐푸드","slug":"쉐푸드","cats":["products-food-instant"]},
+{"name":"슈퍼말차 하임","slug":"슈퍼말차-하임","cats":["products-food-snacks"]},
+{"name":"스시 쵸시마루","slug":"스시-쵸시마루","cats":["places-dining-japanese"]},
+{"name":"스시101","slug":"스시101","cats":["places-dining-japanese"]},
+{"name":"스시노미도리","slug":"스시노미도리","cats":["places-dining-japanese"]},
+{"name":"스시노칸도","slug":"스시노칸도","cats":["places-dining-japanese"]},
+{"name":"스시로","slug":"스시로","cats":["places-dining-japanese"]},
+{"name":"스시마이우","slug":"스시마이우","cats":["places-dining-japanese"]},
+{"name":"스시이안앤","slug":"스시이안앤","cats":["places-dining-japanese"]},
+{"name":"스윙칩","slug":"스윙칩","cats":["products-food-snacks"]},
+{"name":"스타벅스","slug":"스타벅스","cats":["places-cafes","products-food-coffee"]},
+{"name":"스타벅스 더블샷 돌체","slug":"스타벅스-더블샷-돌체","cats":["products-food-coffee"]},
+{"name":"스타벅스 리저브","slug":"스타벅스-리저브","cats":["places-cafes"]},
+{"name":"스타벅스 미디엄 로스트 아메리카노 스틱","slug":"스타벅스-미디엄-로스트-아메리카노-스틱","cats":["products-food-coffee"]},
+{"name":"스타벅스 스틱커피","slug":"스타벅스-스틱커피-다크-로스트","cats":["products-food-coffee"]},
+{"name":"스타벅스 카페라떼 컵커피","slug":"스타벅스-카페라떼-컵커피","cats":["products-food-coffee"]},
+{"name":"스타벅스 파이크 플레이스","slug":"스타벅스-파이크-플레이스","cats":["products-food-coffee"]},
+{"name":"스타벅스 편의점 라떼","slug":"스타벅스-편의점-라떼","cats":["products-food-coffee"]},
+{"name":"스타벅스 하우스 블렌드","slug":"스타벅스-하우스-블렌드","cats":["products-food-coffee"]},
+{"name":"스팅프리커피웍스","slug":"스팅프리커피웍스","cats":["places-cafes"]},
+{"name":"스프라이트","slug":"스프라이트","cats":["products-food-softdrinks"]},
+{"name":"스프라이트 제로","slug":"스프라이트-제로","cats":["products-food-softdrinks"]},
+{"name":"스핀스핀스시","slug":"스핀스핀스시","cats":["places-dining-japanese"]},
+{"name":"슬로우캘리","slug":"슬로우캘리","cats":["services-restaurant-brands"]},
+{"name":"시마스시","slug":"시마스시","cats":["places-dining-japanese"]},
+{"name":"시머","slug":"시머","cats":["places-dining-western"]},
+{"name":"신라면 더 레드","slug":"신라면-더-레드","cats":["products-food-instant"]},
+{"name":"신라면 툼바","slug":"신라면-툼바","cats":["products-food-instant"]},
+{"name":"신성각","slug":"신성각","cats":["places-dining-chinese"]},
+{"name":"신세계푸드","slug":"신세계푸드","cats":["products-food-instant"]},
+{"name":"신세카이 라멘","slug":"신세카이-라멘","cats":["places-dining-japanese"]},
+{"name":"신전떡볶이","slug":"신전떡볶이","cats":["services-restaurant-brands"]},
+{"name":"심플러스","slug":"심플러스","cats":["products-food-dairy"]},
+{"name":"싱하 레몬 소다워터","slug":"싱하-레몬-소다워터","cats":["products-food-softdrinks"]},
+{"name":"싱하 소다워터","slug":"싱하-소다워터","cats":["products-food-softdrinks"]},
+{"name":"싱하 소다워터 탄산수","slug":"싱하-소다워터-탄산수","cats":["products-food-softdrinks"]},
+{"name":"싸움의고수","slug":"싸움의고수","cats":["services-restaurant-brands"]},
+{"name":"쌤쌤쌤","slug":"쌤쌤쌤","cats":["places-dining-western"]},
+{"name":"써브웨이","slug":"써브웨이","cats":["services-restaurant-brands"]},
+{"name":"쎈쿡","slug":"쎈쿡","cats":["products-food-instant"]},
+{"name":"씨그램","slug":"씨그램","cats":["products-food-softdrinks"]},
+{"name":"씨그램 플레인","slug":"씨그램-플레인","cats":["products-food-softdrinks"]},
+{"name":"씨즌커피 파운데이션 캡슐","slug":"씨즌커피-파운데이션-캡슐","cats":["products-food-coffee"]},
+{"name":"아도르 성수","slug":"아도르-성수","cats":["places-dining-western"]},
+{"name":"아르페지오","slug":"아르페지오","cats":["products-food-coffee"]},
+{"name":"아름 염라대왕라면","slug":"아름-염라대왕라면","cats":["products-food-instant"]},
+{"name":"아몬드 브리즈","slug":"아몬드-브리즈","cats":["products-food-dairy"]},
+{"name":"아웃백","slug":"아웃백-패밀리-레스토랑","cats":["places-dining-western"]},
+{"name":"아웃백 스테이크하우스","slug":"아웃백-스테이크하우스","cats":["places-dining-western"]},
+{"name":"아임리얼 미니","slug":"아임리얼-미니","cats":["products-food-softdrinks"]},
+{"name":"아티제","slug":"아티제","cats":["places-cafes"]},
+{"name":"아후리라멘","slug":"아후리라멘","cats":["places-dining-japanese"]},
+{"name":"아후리라멘 미나미아오야마점","slug":"아후리라멘-미나미아오야마점","cats":["places-dining-japanese"]},
+{"name":"樂意點心","slug":"樂意點心-log-ye-dim-sum","cats":["places-dining-chinese"]},
+{"name":"안432","slug":"안432","cats":["places-dining-japanese"]},
+{"name":"안래홍","slug":"안래홍","cats":["places-dining-chinese"]},
+{"name":"안목","slug":"안목-부산역-국밥집","cats":["places-dining-korean"]},
+{"name":"안스베이커리","slug":"안스베이커리","cats":["places-cafes"]},
+{"name":"알프로","slug":"알프로","cats":["products-food-dairy"]},
+{"name":"암사동 대성반점","slug":"암사동-대성반점","cats":["places-dining-chinese"]},
+{"name":"애성회관","slug":"애성회관","cats":["places-dining-korean"]},
+{"name":"애소아소금빵","slug":"애소아소금빵","cats":["places-cafes"]},
+{"name":"애슐리","slug":"애슐리-패밀리-레스토랑","cats":["places-dining-western"]},
+{"name":"애슐리 볶음밥 10인분","slug":"애슐리-볶음밥-10인분","cats":["products-food-instant"]},
+{"name":"애슐리 볶음밥 5종 대용량","slug":"애슐리-볶음밥-5종-대용량","cats":["products-food-instant"]},
+{"name":"애슐리 퀸즈","slug":"애슐리-퀸즈","cats":["places-dining-western"]},
+{"name":"애슐리 홈밀","slug":"애슐리-홈밀","cats":["products-food-instant"]},
+{"name":"앤트러사이트 합정점","slug":"앤트러사이트-합정점","cats":["places-cafes"]},
+{"name":"앤티앤스","slug":"앤티앤스","cats":["places-cafes"]},
+{"name":"야바톤","slug":"야바톤","cats":["places-dining-japanese"]},
+{"name":"야쿠르트","slug":"야쿠르트","cats":["products-food-dairy"]},
+{"name":"양반 100밥","slug":"양반-100밥","cats":["products-food-instant"]},
+{"name":"양산집","slug":"양산집","cats":["places-dining-korean"]},
+{"name":"양키스그릴","slug":"양키스그릴","cats":["places-dining-western"]},
+{"name":"어니언 안국","slug":"어니언-안국","cats":["places-cafes"]},
+{"name":"어메이징 오트","slug":"어메이징-오트","cats":["products-food-dairy"]},
+{"name":"어반리st","slug":"어반리st","cats":["places-cafes"]},
+{"name":"어썸파스타&스테이크","slug":"어썸파스타-스테이크","cats":["places-dining-western"]},
+{"name":"얼티브","slug":"얼티브-cj제일제당-brand","cats":["products-food-dairy"]},
+{"name":"에그앤플라워","slug":"에그앤플라워","cats":["places-dining-western"]},
+{"name":"에센티아 팩토리","slug":"에센티아-팩토리","cats":["products-food-coffee"]},
+{"name":"에쉬레","slug":"에쉬레","cats":["products-food-dairy"]},
+{"name":"에이바우트커피","slug":"에이바우트커피","cats":["places-cafes"]},
+{"name":"에티오피아","slug":"에티오피아","cats":["products-food-coffee"]},
+{"name":"엔제리너스","slug":"엔제리너스","cats":["places-cafes"]},
+{"name":"엘리먼츠 바앤그릴","slug":"엘리먼츠-바앤그릴","cats":["places-dining-western"]},
+{"name":"엘카페 커피 로스터스","slug":"엘카페-커피-로스터스","cats":["places-cafes"]},
+{"name":"연경 본점","slug":"연경-본점","cats":["places-dining-chinese"]},
+{"name":"연교","slug":"연교","cats":["places-dining-chinese"]},
+{"name":"연교","slug":"연교-연남동","cats":["places-dining-chinese"]},
+{"name":"연세대학교 연세유업","slug":"연세대학교-연세유업","cats":["products-food-dairy"]},
+{"name":"연세두유 무가당 국산약콩","slug":"연세두유-무가당-국산약콩","cats":["products-food-dairy"]},
+{"name":"연세두유 무가당 두유","slug":"연세두유-무가당-두유-검은콩","cats":["products-food-dairy"]},
+{"name":"연세두유 무당","slug":"연세두유-무당","cats":["products-food-dairy"]},
+{"name":"연세우유","slug":"연세우유","cats":["products-food-dairy"]},
+{"name":"연세우유 소화가 잘 되는 멸균우유","slug":"연세우유-소화가-잘-되는-멸균우유","cats":["products-food-dairy"]},
+{"name":"열라면","slug":"열라면","cats":["products-food-instant"]},
+{"name":"열린지혜의맛 화곡점","slug":"열린지혜의맛-화곡점","cats":["places-dining-western"]},
+{"name":"열정국밥","slug":"열정국밥","cats":["places-dining-korean"]},
+{"name":"영화루","slug":"영화루","cats":["places-dining-chinese"]},
+{"name":"영화장","slug":"영화장","cats":["places-dining-chinese"]},
+{"name":"오가닉디노 과채주스","slug":"오가닉디노-과채주스","cats":["products-food-softdrinks"]},
+{"name":"오구피자","slug":"오구피자","cats":["services-restaurant-brands"]},
+{"name":"오꾸밥 구운 주먹밥 12봉","slug":"오꾸밥-구운-주먹밥-12봉-6가지-맛","cats":["products-food-instant"]},
+{"name":"오늘의 회전초밥","slug":"오늘의-회전초밥","cats":["places-dining-japanese"]},
+{"name":"오늘좋은","slug":"오늘좋은","cats":["products-food-dairy","products-food-softdrinks"]},
+{"name":"오늘파스타 마곡점","slug":"오늘파스타-마곡점","cats":["places-dining-western"]},
+{"name":"오떡","slug":"오떡","cats":["services-restaurant-brands"]},
+{"name":"오뚜기","slug":"오뚜기","cats":["products-food-instant"]},
+{"name":"오뚜기 3분 소스 10종","slug":"오뚜기-3분-소스-10종","cats":["products-food-instant"]},
+{"name":"오뚜기 3분 짜장","slug":"오뚜기-3분-짜장","cats":["products-food-instant"]},
+{"name":"오뚜기 3분 카레","slug":"오뚜기-3분-카레","cats":["products-food-instant"]},
+{"name":"오뚜기 가뿐한끼 곤누들 비빔국수","slug":"오뚜기-가뿐한끼-곤누들-비빔국수","cats":["products-food-instant"]},
+{"name":"오뚜기 열라면","slug":"오뚜기-열라면","cats":["products-food-instant"]},
+{"name":"오뚜기 진라면","slug":"오뚜기-진라면","cats":["products-food-instant"]},
+{"name":"오뚜기 컵누들","slug":"오뚜기-컵누들","cats":["products-food-instant"]},
+{"name":"오뚜기 컵누들 매콤한맛","slug":"오뚜기-컵누들-매콤한맛","cats":["products-food-instant"]},
+{"name":"오뚜기 컵누들 참깨라면","slug":"오뚜기-컵누들-참깨라면","cats":["products-food-instant"]},
+{"name":"오뚜기 컵밥 10종 세트","slug":"오뚜기-컵밥-10종-세트","cats":["products-food-instant"]},
+{"name":"오뚜기 컵밥 시리즈","slug":"오뚜기-컵밥-시리즈","cats":["products-food-instant"]},
+{"name":"오뚜기 흰밥","slug":"오뚜기-흰밥","cats":["products-food-instant"]},
+{"name":"오뚜기밥","slug":"오뚜기밥","cats":["products-food-instant"]},
+{"name":"오란씨 오렌지","slug":"오란씨-오렌지","cats":["products-food-softdrinks"]},
+{"name":"오레노라멘","slug":"오레노라멘","cats":["places-dining-japanese"]},
+{"name":"오레노라멘 본점","slug":"오레노라멘-본점","cats":["places-dining-japanese"]},
+{"name":"오르에르","slug":"오르에르","cats":["places-cafes"]},
+{"name":"오리온 마라뿌린 치킨팝","slug":"오리온-마라뿌린-치킨팝","cats":["products-food-snacks"]},
+{"name":"오리온 무뚝뚝감자칩","slug":"오리온-무뚝뚝감자칩","cats":["products-food-snacks"]},
+{"name":"오리온 무뚝뚝감자칩 통후추소금맛","slug":"오리온-무뚝뚝감자칩-통후추소금맛","cats":["products-food-snacks"]},
+{"name":"오리온 미쯔 황치즈","slug":"오리온-미쯔-황치즈","cats":["products-food-snacks"]},
+{"name":"오리온 비쵸비 딸기맛","slug":"오리온-비쵸비-딸기맛","cats":["products-food-snacks"]},
+{"name":"오리온 포카칩 치즈맛","slug":"오리온-포카칩-치즈맛","cats":["products-food-snacks"]},
+{"name":"오봉집","slug":"오봉집","cats":["places-dining-korean"]},
+{"name":"오스테리아 오르조","slug":"오스테리아-오르조","cats":["places-dining-western"]},
+{"name":"오스테리아514","slug":"오스테리아514","cats":["places-dining-western"]},
+{"name":"오아시드 어린이주스","slug":"오아시드-어린이주스","cats":["products-food-softdrinks"]},
+{"name":"오예스","slug":"오예스","cats":["products-food-snacks"]},
+{"name":"오예스 미니","slug":"오예스-미니","cats":["products-food-snacks"]},
+{"name":"오이시생라멘","slug":"오이시생라멘","cats":["places-dining-japanese"]},
+{"name":"오이지 대학로","slug":"오이지-대학로-혜화","cats":["places-dining-korean"]},
+{"name":"오제제","slug":"오제제","cats":["places-dining-japanese"]},
+{"name":"오징어땅콩","slug":"오징어땅콩","cats":["products-food-snacks"]},
+{"name":"오키오 젤리","slug":"오키오-젤리","cats":["products-food-snacks"]},
+{"name":"오트사이드","slug":"오트사이드","cats":["products-food-dairy"]},
+{"name":"오틀리","slug":"오틀리","cats":["products-food-dairy"]},
+{"name":"오프라이스 한촌 정통설렁탕","slug":"오프라이스-한촌-정통설렁탕","cats":["products-food-instant"]},
+{"name":"오형제 짜장","slug":"오형제-짜장","cats":["places-dining-chinese"]},
+{"name":"옥동식","slug":"옥동식","cats":["places-dining-korean"]},
+{"name":"옥동식 본점","slug":"옥동식-본점","cats":["places-dining-korean"]},
+{"name":"옥된장","slug":"옥된장","cats":["places-dining-korean"]},
+{"name":"올가홀푸드","slug":"올가홀푸드","cats":["products-food-snacks"]},
+{"name":"올덴버거","slug":"올덴버거","cats":["products-food-dairy"]},
+{"name":"올드나이브스","slug":"올드나이브스","cats":["places-dining-western"]},
+{"name":"옵스","slug":"옵스","cats":["places-cafes"]},
+{"name":"완뚝순두부","slug":"완뚝순두부","cats":["places-dining-korean"]},
+{"name":"완미족발","slug":"완미족발","cats":["services-restaurant-brands"]},
+{"name":"왓더파머스","slug":"왓더파머스","cats":["products-food-snacks"]},
+{"name":"요미요미 유기농주스 과일믹스","slug":"요미요미-유기농주스-과일믹스","cats":["products-food-softdrinks"]},
+{"name":"요즘 플레인 그릭요거트","slug":"요즘-플레인-그릭요거트","cats":["products-food-dairy"]},
+{"name":"요츠바유업","slug":"요츠바유업","cats":["products-food-dairy"]},
+{"name":"용문각","slug":"용문각","cats":["places-dining-chinese"]},
+{"name":"용사라면","slug":"용사라면","cats":["products-food-instant"]},
+{"name":"우리할매떡볶이","slug":"우리할매떡볶이","cats":["services-restaurant-brands"]},
+{"name":"우마스기","slug":"우마스기","cats":["places-dining-japanese"]},
+{"name":"우스블랑","slug":"우스블랑","cats":["places-cafes"]},
+{"name":"우아한밤","slug":"우아한밤","cats":["places-dining-western"]},
+{"name":"우오베이","slug":"우오베이","cats":["places-dining-japanese"]},
+{"name":"우오보 파스타 바","slug":"우오보-파스타-바","cats":["places-dining-western"]},
+{"name":"우와한 콩칩","slug":"우와한-콩칩","cats":["products-food-snacks"]},
+{"name":"울프강 스테이크하우스","slug":"울프강-스테이크하우스","cats":["places-dining-western"]},
+{"name":"웅진 빅토리아 플레인","slug":"웅진-빅토리아-플레인","cats":["products-food-softdrinks"]},
+{"name":"원딤섬","slug":"원딤섬","cats":["places-dining-chinese"]},
+{"name":"원할머니 보쌈족발","slug":"원할머니-보쌈족발","cats":["places-dining-korean","services-restaurant-brands"]},
+{"name":"월강부산돼지국밥","slug":"월강부산돼지국밥-서울-마포구","cats":["places-dining-korean"]},
+{"name":"웬디스","slug":"웬디스","cats":["services-restaurant-brands"]},
+{"name":"웰치스","slug":"웰치스","cats":["products-food-softdrinks"]},
+{"name":"웰치스 제로","slug":"웰치스-제로","cats":["products-food-softdrinks"]},
+{"name":"웰치스 제로","slug":"웰치스-제로-샤인머스캣","cats":["products-food-softdrinks"]},
+{"name":"웰치스 제로 애플망고맛","slug":"웰치스-제로-애플망고맛","cats":["products-food-softdrinks"]},
+{"name":"유어홈커피","slug":"유어홈커피","cats":["places-cafes"]},
+{"name":"유즈라멘","slug":"유즈라멘","cats":["places-dining-japanese"]},
+{"name":"유즈라멘 본점","slug":"유즈라멘-본점","cats":["places-dining-japanese"]},
+{"name":"육수당","slug":"육수당","cats":["places-dining-korean"]},
+{"name":"윤씨밀방","slug":"윤씨밀방","cats":["places-dining-western"]},
+{"name":"의정부 아나키아","slug":"의정부-아나키아-anatkh","cats":["places-cafes"]},
+{"name":"의천각","slug":"의천각","cats":["places-dining-chinese"]},
+{"name":"이노센트 저당 프로틴 크런치볼","slug":"이노센트-저당-프로틴-크런치볼","cats":["products-food-snacks"]},
+{"name":"이노센트 프로틴 크런치볼 바베큐맛","slug":"이노센트-프로틴-크런치볼-바베큐맛","cats":["products-food-snacks"]},
+{"name":"이디야","slug":"이디야","cats":["places-cafes","products-food-coffee"]},
+{"name":"이디야 비니스트","slug":"이디야-비니스트","cats":["products-food-coffee"]},
+{"name":"이디야 비니스트 오리지널 아메리카노","slug":"이디야-비니스트-오리지널-아메리카노","cats":["products-food-coffee"]},
+{"name":"이디야 토피넛 시그니처 라떼","slug":"이디야-토피넛-시그니처-라떼","cats":["products-food-coffee"]},
+{"name":"이롬 황성주 박사의 국산콩두유 무가당","slug":"이롬-황성주-박사의-국산콩두유-무가당","cats":["products-food-dairy"]},
+{"name":"이리에라멘","slug":"이리에라멘","cats":["places-dining-japanese"]},
+{"name":"이마트","slug":"이마트","cats":["products-food-dairy"]},
+{"name":"이마트24","slug":"이마트24","cats":["products-food-instant"]},
+{"name":"이마트트레이더스","slug":"이마트트레이더스","cats":["products-food-instant"]},
+{"name":"이삭토스트","slug":"이삭토스트","cats":["services-restaurant-brands"]},
+{"name":"이성당","slug":"이성당","cats":["places-cafes"]},
+{"name":"이스피라치오네 리스트레토","slug":"이스피라치오네-리스트레토","cats":["products-food-coffee"]},
+{"name":"이즈니","slug":"이즈니","cats":["products-food-dairy"]},
+{"name":"이천 사거리족발집","slug":"이천-사거리족발집","cats":["services-restaurant-brands"]},
+{"name":"이츠야","slug":"이츠야","cats":["places-dining-japanese"]},
+{"name":"이태리재","slug":"이태리재","cats":["places-dining-western"]},
+{"name":"이화수 전통육개장","slug":"이화수-전통육개장","cats":["places-dining-korean"]},
+{"name":"이흥용과자점","slug":"이흥용과자점","cats":["places-cafes"]},
+{"name":"인도네시아 만델링","slug":"인도네시아-만델링","cats":["products-food-coffee"]},
+{"name":"인생아구찜","slug":"인생아구찜","cats":["places-dining-korean"]},
+{"name":"인텐소","slug":"인텐소-일리-캡슐","cats":["products-food-coffee"]},
+{"name":"일동후디스 그릭요거트","slug":"일동후디스-그릭요거트","cats":["products-food-dairy"]},
+{"name":"일리 디카페인","slug":"일리-디카페인","cats":["products-food-coffee"]},
+{"name":"일리 클래식 로스트 스틱","slug":"일리-클래식-로스트-스틱","cats":["products-food-coffee"]},
+{"name":"일월카츠","slug":"일월카츠","cats":["places-dining-japanese"]},
+{"name":"일킬로커피","slug":"일킬로커피","cats":["products-food-coffee"]},
+{"name":"일화 부르르 제로 콜라","slug":"일화-부르르-제로-콜라","cats":["products-food-softdrinks"]},
+{"name":"잇쇼니라멘","slug":"잇쇼니라멘","cats":["places-dining-japanese"]},
+{"name":"잇텐고","slug":"잇텐고","cats":["places-dining-japanese"]},
+{"name":"잇푸도","slug":"잇푸도","cats":["places-dining-japanese"]},
+{"name":"자가리코 사라다맛","slug":"자가리코-사라다맛","cats":["products-food-snacks"]},
+{"name":"자가비","slug":"자가비","cats":["products-food-snacks"]},
+{"name":"자담치킨","slug":"자담치킨","cats":["services-restaurant-brands"]},
+{"name":"자연은 1.5L 음료수 세트","slug":"자연은-1-5l-음료수-세트","cats":["products-food-softdrinks"]},
+{"name":"장수한방족발보쌈","slug":"장수한방족발보쌈","cats":["services-restaurant-brands"]},
+{"name":"장충동왕족발보쌈","slug":"장충동왕족발보쌈","cats":["services-restaurant-brands"]},
+{"name":"잭슨피자","slug":"잭슨피자","cats":["services-restaurant-brands"]},
+{"name":"쟝블랑제리","slug":"쟝블랑제리","cats":["places-cafes"]},
+{"name":"저스트 스테이크","slug":"저스트-스테이크","cats":["places-dining-western"]},
+{"name":"점도덕","slug":"점도덕","cats":["places-dining-chinese"]},
+{"name":"점도덕 정대광장점","slug":"점도덕-정대광장점","cats":["places-dining-chinese"]},
+{"name":"點水樓","slug":"點水樓-dian-shui-lou","cats":["places-dining-chinese"]},
+{"name":"정갈한상","slug":"정갈한상","cats":["places-dining-korean"]},
+{"name":"정돈","slug":"정돈","cats":["places-dining-japanese"]},
+{"name":"정식품","slug":"정식품","cats":["products-food-dairy"]},
+{"name":"정원","slug":"정원-중국집","cats":["places-dining-chinese"]},
+{"name":"정짓간","slug":"정짓간","cats":["places-dining-korean"]},
+{"name":"제일식당","slug":"제일식당-순천","cats":["places-dining-korean"]},
+{"name":"제크","slug":"제크","cats":["products-food-snacks"]},
+{"name":"조니스테이크","slug":"조니스테이크","cats":["places-dining-western"]},
+{"name":"조리퐁","slug":"조리퐁","cats":["products-food-snacks"]},
+{"name":"조선돼지국밥","slug":"조선돼지국밥","cats":["places-dining-korean"]},
+{"name":"조양관","slug":"조양관","cats":["places-dining-korean"]},
+{"name":"족발신선생","slug":"족발신선생","cats":["services-restaurant-brands"]},
+{"name":"족발야시장","slug":"족발야시장","cats":["services-restaurant-brands"]},
+{"name":"죠스떡볶이","slug":"죠스떡볶이","cats":["services-restaurant-brands"]},
+{"name":"죽산분식","slug":"죽산분식","cats":["places-dining-chinese"]},
+{"name":"중국성","slug":"중국성","cats":["places-dining-chinese"]},
+{"name":"중화요리 우하","slug":"중화요리-우하","cats":["places-dining-chinese"]},
+{"name":"중화요리 팔공","slug":"중화요리-팔공","cats":["places-dining-chinese"]},
+{"name":"지린성","slug":"지린성","cats":["places-dining-chinese"]},
+{"name":"지코바양념치킨","slug":"지코바양념치킨","cats":["services-restaurant-brands"]},
+{"name":"진라면 매운맛","slug":"진라면-매운맛","cats":["products-food-instant"]},
+{"name":"진라면 순한맛","slug":"진라면-순한맛","cats":["products-food-instant"]},
+{"name":"진심설렁탕","slug":"진심설렁탕","cats":["places-dining-korean"]},
+{"name":"진짬뽕","slug":"진짬뽕","cats":["products-food-instant"]},
+{"name":"짜파게티","slug":"짜파게티","cats":["products-food-instant"]},
+{"name":"짬뽕관","slug":"짬뽕관-부산-해운대","cats":["places-dining-chinese"]},
+{"name":"쮸즈","slug":"쮸즈","cats":["places-dining-chinese"]},
+{"name":"쮸즈","slug":"쮸즈-신사-가로수길","cats":["places-dining-chinese"]},
+{"name":"착즙하는남자","slug":"착즙하는남자","cats":["products-food-softdrinks"]},
+{"name":"참크래커","slug":"참크래커","cats":["products-food-snacks"]},
+{"name":"참프레","slug":"참프레","cats":["products-food-instant"]},
+{"name":"창 소다워터","slug":"창-소다워터","cats":["products-food-softdrinks"]},
+{"name":"처갓집양념치킨","slug":"처갓집양념치킨","cats":["services-restaurant-brands"]},
+{"name":"천안문","slug":"천안문","cats":["places-dining-chinese"]},
+{"name":"천일","slug":"천일","cats":["products-food-instant"]},
+{"name":"청년다방","slug":"청년다방-떡볶이-프랜차이즈","cats":["services-restaurant-brands"]},
+{"name":"청년피자","slug":"청년피자","cats":["services-restaurant-brands"]},
+{"name":"청담 리알토","slug":"청담-리알토","cats":["places-dining-western"]},
+{"name":"청담족발","slug":"청담족발","cats":["places-dining-korean"]},
+{"name":"청라반점","slug":"청라반점","cats":["places-dining-chinese"]},
+{"name":"청정원","slug":"청정원","cats":["products-food-instant"]},
+{"name":"청진옥","slug":"청진옥","cats":["places-dining-korean"]},
+{"name":"청춘미나리식당","slug":"청춘미나리식당","cats":["places-dining-korean"]},
+{"name":"초록매실 스파클링 제로","slug":"초록매실-스파클링-제로","cats":["products-food-softdrinks"]},
+{"name":"초정탄산수","slug":"초정탄산수","cats":["products-food-softdrinks"]},
+{"name":"초코하임","slug":"초코하임","cats":["products-food-snacks"]},
+{"name":"촛불 1978","slug":"촛불-1978","cats":["places-dining-western"]},
+{"name":"최강금돈까스","slug":"최강금돈까스","cats":["places-dining-japanese"]},
+{"name":"춘리마라탕","slug":"춘리마라탕","cats":["places-dining-chinese","services-restaurant-brands"]},
+{"name":"칙 스테이크","slug":"칙-스테이크","cats":["places-dining-western"]},
+{"name":"칙촉","slug":"칙촉","cats":["products-food-snacks"]},
+{"name":"칙피스","slug":"칙피스","cats":["services-restaurant-brands"]},
+{"name":"칠성사이다","slug":"칠성사이다","cats":["products-food-softdrinks"]},
+{"name":"칠성사이다 제로","slug":"칠성사이다-제로","cats":["products-food-softdrinks"]},
+{"name":"칠성사이다 제로 유자","slug":"칠성사이다-제로-유자","cats":["products-food-softdrinks"]},
+{"name":"카누 다크 로스트","slug":"카누-다크-로스트","cats":["products-food-coffee"]},
+{"name":"카누 마일드 로스트 아메리카노","slug":"카누-마일드-로스트-아메리카노","cats":["products-food-coffee"]},
+{"name":"카누 미니 마일드 로스트","slug":"카누-미니-마일드-로스트","cats":["products-food-coffee"]},
+{"name":"카누 에스프레소","slug":"카누-에스프레소","cats":["products-food-coffee"]},
+{"name":"카스타드","slug":"카스타드","cats":["products-food-snacks"]},
+{"name":"카츠바이콘반","slug":"카츠바이콘반","cats":["places-dining-japanese"]},
+{"name":"카츠쇼신 서울역그랜드센트럴점","slug":"카츠쇼신-서울역그랜드센트럴점","cats":["places-dining-japanese"]},
+{"name":"카페이마","slug":"카페이마","cats":["places-dining-western"]},
+{"name":"칸 스테이크","slug":"칸-스테이크","cats":["places-dining-western"]},
+{"name":"칸타로","slug":"칸타로","cats":["places-dining-japanese"]},
+{"name":"칼리오페","slug":"칼리오페","cats":["places-cafes"]},
+{"name":"캐치테이블","slug":"캐치테이블","cats":["places-dining-japanese"]},
+{"name":"커피리브레","slug":"커피리브레","cats":["places-cafes","products-food-coffee"]},
+{"name":"커피비 오리지널 50캡슐","slug":"커피비-오리지널-50캡슐","cats":["products-food-coffee"]},
+{"name":"커피빈 콜롬비아 아메리카노","slug":"커피빈-콜롬비아-아메리카노","cats":["products-food-coffee"]},
+{"name":"커피선생로스터리","slug":"커피선생로스터리","cats":["places-cafes"]},
+{"name":"커피타운 딥브라운 모카","slug":"커피타운-딥브라운-모카","cats":["products-food-coffee"]},
+{"name":"컴포즈커피","slug":"컴포즈커피","cats":["services-restaurant-brands","places-cafes","products-food-coffee"]},
+{"name":"컵누들","slug":"컵누들","cats":["products-food-instant"]},
+{"name":"컵누들 열라면","slug":"컵누들-열라면","cats":["products-food-instant"]},
+{"name":"코롬방제과","slug":"코롬방제과","cats":["places-cafes"]},
+{"name":"코스트코 커클랜드","slug":"코스트코-커클랜드","cats":["products-food-dairy"]},
+{"name":"코엔","slug":"코엔","cats":["places-dining-japanese"]},
+{"name":"코지하우스","slug":"코지하우스","cats":["places-dining-western"]},
+{"name":"코카콜라","slug":"코카콜라-오리지널","cats":["products-food-softdrinks"]},
+{"name":"코카콜라 미닛메이드","slug":"코카콜라-미닛메이드","cats":["products-food-softdrinks"]},
+{"name":"코카콜라 제로 레몬","slug":"코카콜라-제로-레몬","cats":["products-food-softdrinks"]},
+{"name":"코카콜라 제로슈거","slug":"코카콜라-제로슈거","cats":["products-food-softdrinks"]},
+{"name":"콜롬비아","slug":"콜롬비아","cats":["products-food-coffee"]},
+{"name":"콜롬비아 수프리모","slug":"콜롬비아-수프리모","cats":["products-food-coffee"]},
+{"name":"쿄라멘","slug":"쿄라멘","cats":["places-dining-japanese"]},
+{"name":"쿠라스시","slug":"쿠라스시","cats":["places-dining-japanese"]},
+{"name":"쿠우쿠우","slug":"쿠우쿠우","cats":["places-dining-western"]},
+{"name":"쿠우쿠우 블루레일","slug":"쿠우쿠우-블루레일","cats":["places-dining-japanese"]},
+{"name":"쿠크다스","slug":"쿠크다스","cats":["products-food-snacks"]},
+{"name":"쿠팡","slug":"쿠팡","cats":["products-food-instant","products-food-softdrinks"]},
+{"name":"쿠팡 곰곰","slug":"쿠팡-곰곰","cats":["products-food-instant","products-food-coffee"]},
+{"name":"큐슈장가라","slug":"큐슈장가라","cats":["places-dining-japanese"]},
+{"name":"크레이지카츠","slug":"크레이지카츠","cats":["places-dining-japanese"]},
+{"name":"크리스탈 제이드","slug":"크리스탈-제이드","cats":["places-dining-chinese"]},
+{"name":"크리스피크림","slug":"크리스피크림","cats":["places-cafes"]},
+{"name":"클룹 오솔레 리얼 자몽","slug":"클룹-오솔레-리얼-자몽","cats":["products-food-softdrinks"]},
+{"name":"키무칸","slug":"키무칸","cats":["places-dining-japanese"]},
+{"name":"키스톤스피시즈","slug":"키스톤스피시즈-남양주","cats":["places-cafes"]},
+{"name":"타오 마라탕","slug":"타오-마라탕","cats":["places-dining-chinese","services-restaurant-brands"]},
+{"name":"탐스제로","slug":"탐스제로","cats":["products-food-softdrinks"]},
+{"name":"탐앤탐스","slug":"탐앤탐스","cats":["places-cafes"]},
+{"name":"탑씨","slug":"탑씨","cats":["products-food-softdrinks"]},
+{"name":"탑씨 제로","slug":"탑씨-제로","cats":["products-food-softdrinks"]},
+{"name":"탕화쿵푸마라탕","slug":"탕화쿵푸마라탕","cats":["places-dining-chinese","services-restaurant-brands"]},
+{"name":"태극당","slug":"태극당","cats":["places-cafes"]},
+{"name":"태리식당","slug":"태리식당","cats":["places-dining-western"]},
+{"name":"테라로사","slug":"테라로사","cats":["places-cafes","products-food-coffee"]},
+{"name":"테라로사 강남점","slug":"테라로사-강남점","cats":["places-cafes"]},
+{"name":"테라로사 오리진 블렌드","slug":"테라로사-오리진-블렌드","cats":["products-food-coffee"]},
+{"name":"테루파","slug":"테루파","cats":["products-food-coffee"]},
+{"name":"텍사스로드하우스","slug":"텍사스로드하우스","cats":["places-dining-western"]},
+{"name":"텐퍼센트스페셜티커피","slug":"텐퍼센트스페셜티커피","cats":["services-restaurant-brands","places-cafes"]},
+{"name":"토다제면소","slug":"토다제면소","cats":["places-dining-japanese"]},
+{"name":"토레스 블랙 트러플 감자칩","slug":"토레스-블랙-트러플-감자칩","cats":["products-food-snacks"]},
+{"name":"토브가츠","slug":"토브가츠","cats":["places-dining-japanese"]},
+{"name":"토속촌삼계탕","slug":"토속촌삼계탕","cats":["places-dining-korean"]},
+{"name":"톤쇼우","slug":"톤쇼우","cats":["places-dining-japanese"]},
+{"name":"톤쇼우 광안점","slug":"톤쇼우-광안점","cats":["places-dining-japanese"]},
+{"name":"톤쇼우 금정구점","slug":"톤쇼우-금정구점","cats":["places-dining-japanese"]},
+{"name":"통의동 국빈관","slug":"통의동-국빈관","cats":["places-dining-korean"]},
+{"name":"투썸","slug":"투썸","cats":["places-cafes","products-food-coffee"]},
+{"name":"투파인드피터","slug":"투파인드피터","cats":["places-dining-western"]},
+{"name":"트레비","slug":"트레비","cats":["products-food-softdrinks"]},
+{"name":"트레비 라임 탄산수","slug":"트레비-라임-탄산수","cats":["products-food-softdrinks"]},
+{"name":"트레비 레몬","slug":"트레비-레몬","cats":["products-food-softdrinks"]},
+{"name":"트레비 무라벨 레몬","slug":"트레비-무라벨-레몬","cats":["products-food-softdrinks"]},
+{"name":"트로피카나","slug":"트로피카나","cats":["products-food-softdrinks"]},
+{"name":"틈새라면","slug":"틈새라면","cats":["products-food-instant"]},
+{"name":"티로그 스파클링 레몬라임 아이스티","slug":"티로그-스파클링-레몬라임-아이스티","cats":["products-food-softdrinks"]},
+{"name":"티로그 제로 아이스티 납작복숭아","slug":"티로그-제로-아이스티-납작복숭아","cats":["products-food-softdrinks"]},
+{"name":"티엔미미","slug":"티엔미미-딤섬-레스토랑-브랜드","cats":["places-dining-chinese"]},
+{"name":"티엔미미","slug":"티엔미미-서초","cats":["places-dining-chinese"]},
+{"name":"티엔미미 홍대점","slug":"티엔미미-홍대점","cats":["places-dining-chinese"]},
+{"name":"팀호완","slug":"팀호완","cats":["places-dining-chinese"]},
+{"name":"팀호완","slug":"팀호완-삼성점","cats":["places-dining-chinese"]},
+{"name":"팀호완","slug":"팀호완-tim-ho-wan","cats":["places-dining-chinese"]},
+{"name":"팀호완","slug":"팀호완-삼성점-고속터미널점-등","cats":["places-dining-chinese"]},
+{"name":"팀호완","slug":"팀호완-k11-아트몰-지점","cats":["places-dining-chinese"]},
+{"name":"팀호완(Tim Ho Wan) 삼성점","slug":"팀호완-tim-ho-wan-삼성점","cats":["places-dining-chinese"]},
+{"name":"팁코","slug":"팁코","cats":["products-food-softdrinks"]},
+{"name":"파르코","slug":"파르코","cats":["places-dining-western"]},
+{"name":"파리바게뜨","slug":"파리바게뜨","cats":["places-cafes"]},
+{"name":"파리크라상","slug":"파리크라상-베이커리-브랜드","cats":["places-cafes"]},
+{"name":"파스쿠찌","slug":"파스쿠찌","cats":["places-cafes"]},
+{"name":"파스타1번지","slug":"파스타1번지","cats":["places-dining-western"]},
+{"name":"파스퇴르","slug":"파스퇴르-유제품-브랜드","cats":["products-food-dairy"]},
+{"name":"파이브가이즈","slug":"파이브가이즈","cats":["services-restaurant-brands"]},
+{"name":"파파아이 프레쉬벨","slug":"파파아이-프레쉬벨","cats":["products-food-softdrinks"]},
+{"name":"파파존스","slug":"파파존스","cats":["services-restaurant-brands"]},
+{"name":"판다딤섬","slug":"판다딤섬-연남동","cats":["places-dining-chinese"]},
+{"name":"팔도 틈새라면 극한체험","slug":"팔도-틈새라면-극한체험","cats":["products-food-instant"]},
+{"name":"팔도 틈새라면 빨계떡","slug":"팔도-틈새라면-빨계떡","cats":["products-food-instant"]},
+{"name":"팔도 팔도비빔면","slug":"팔도-팔도비빔면","cats":["products-food-instant"]},
+{"name":"페리에","slug":"페리에","cats":["products-food-softdrinks"]},
+{"name":"페리지","slug":"페리지","cats":["places-dining-western"]},
+{"name":"페리카나","slug":"페리카나","cats":["services-restaurant-brands"]},
+{"name":"펩시 제로","slug":"펩시-제로","cats":["products-food-softdrinks"]},
+{"name":"펩시 제로슈거 라임향","slug":"펩시-제로슈거-라임향","cats":["products-food-softdrinks"]},
+{"name":"펩시 제로슈거 요거트향","slug":"펩시-제로슈거-요거트향-프리바이오틱-함유","cats":["products-food-softdrinks"]},
+{"name":"펩시 제로슈거 피치향","slug":"펩시-제로슈거-피치향","cats":["products-food-softdrinks"]},
+{"name":"포담","slug":"포담-서촌","cats":["places-dining-chinese"]},
+{"name":"포레스트 아웃팅스","slug":"포레스트-아웃팅스-인천-송도점","cats":["places-cafes"]},
+{"name":"포레스트아웃팅스","slug":"포레스트아웃팅스","cats":["places-cafes"]},
+{"name":"포빈즈 로스터리카페","slug":"포빈즈-로스터리카페","cats":["places-cafes"]},
+{"name":"포지티브 스페이스566","slug":"포지티브-스페이스566","cats":["places-cafes"]},
+{"name":"포카칩","slug":"포카칩","cats":["products-food-snacks"]},
+{"name":"포카칩","slug":"포카칩-어니언","cats":["products-food-snacks"]},
+{"name":"포카칩 황치즈맛","slug":"포카칩-황치즈맛","cats":["products-food-snacks"]},
+{"name":"포케올데이","slug":"포케올데이","cats":["services-restaurant-brands"]},
+{"name":"포켓샐러드","slug":"포켓샐러드","cats":["services-restaurant-brands"]},
+{"name":"포테이토 크리스프","slug":"포테이토-크리스프","cats":["products-food-snacks"]},
+{"name":"포테토칩 교촌간장치킨맛","slug":"포테토칩-교촌간장치킨맛","cats":["products-food-snacks"]},
+{"name":"폴바셋","slug":"폴바셋","cats":["places-cafes","products-food-coffee"]},
+{"name":"폴앤폴리나","slug":"폴앤폴리나","cats":["places-cafes"]},
+{"name":"푸라닭","slug":"푸라닭","cats":["services-restaurant-brands"]},
+{"name":"풀무원","slug":"풀무원","cats":["products-food-instant"]},
+{"name":"풀무원 납작군만두","slug":"풀무원-납작군만두","cats":["products-food-instant"]},
+{"name":"풀무원 브리지톡","slug":"풀무원-브리지톡","cats":["products-food-softdrinks"]},
+{"name":"풀무원 생면식감 매운맛","slug":"풀무원-생면식감-매운맛","cats":["products-food-instant"]},
+{"name":"풀무원 생면식감 순한맛","slug":"풀무원-생면식감-순한맛","cats":["products-food-instant"]},
+{"name":"풀무원 아임리얼","slug":"풀무원-아임리얼","cats":["products-food-softdrinks"]},
+{"name":"품서울","slug":"품서울","cats":["places-dining-korean"]},
+{"name":"풍년제과","slug":"풍년제과","cats":["places-cafes"]},
+{"name":"프랭크버거","slug":"프랭크버거","cats":["services-restaurant-brands"]},
+{"name":"프레퍼스 다이어트 푸드","slug":"프레퍼스-다이어트-푸드","cats":["services-restaurant-brands"]},
+{"name":"프렌치카페 로스터리 돌체 연유 라떼","slug":"프렌치카페-로스터리-돌체-연유-라떼","cats":["products-food-coffee"]},
+{"name":"프로티너","slug":"프로티너","cats":["services-restaurant-brands"]},
+{"name":"프롬더도우","slug":"프롬더도우","cats":["places-cafes"]},
+{"name":"프롬잇 프로틴칩","slug":"프롬잇-프로틴칩","cats":["products-food-snacks"]},
+{"name":"프릳츠","slug":"프릳츠","cats":["products-food-coffee"]},
+{"name":"프릳츠 도화점","slug":"프릳츠-도화점","cats":["places-cafes"]},
+{"name":"프릳츠 올드독","slug":"프릳츠-올드독","cats":["products-food-coffee"]},
+{"name":"프릳츠 커피","slug":"프릳츠-커피","cats":["places-cafes"]},
+{"name":"프링글스","slug":"프링글스","cats":["products-food-snacks"]},
+{"name":"프링글스 사워크림 & 어니언","slug":"프링글스-사워크림-어니언","cats":["products-food-snacks"]},
+{"name":"프링글스 오리지널","slug":"프링글스-오리지널","cats":["products-food-snacks"]},
+{"name":"플라이밀 단백질바","slug":"플라이밀-단백질바","cats":["products-food-snacks"]},
+{"name":"플랜테이션 베이커리 카페","slug":"플랜테이션-베이커리-카페-고양","cats":["places-cafes"]},
+{"name":"플랫아이언","slug":"플랫아이언","cats":["places-dining-western"]},
+{"name":"플러스82","slug":"플러스82","cats":["places-cafes"]},
+{"name":"플레인 베이크샵","slug":"플레인-베이크샵","cats":["places-cafes"]},
+{"name":"플리퍼","slug":"플리퍼","cats":["places-dining-western"]},
+{"name":"플리퍼 스테이크","slug":"플리퍼-스테이크","cats":["places-dining-western"]},
+{"name":"피자나라치킨공주","slug":"피자나라치킨공주","cats":["services-restaurant-brands"]},
+{"name":"피자마루","slug":"피자마루","cats":["services-restaurant-brands"]},
+{"name":"피자스쿨","slug":"피자스쿨","cats":["services-restaurant-brands"]},
+{"name":"피자알볼로","slug":"피자알볼로","cats":["services-restaurant-brands"]},
+{"name":"피자헛","slug":"피자헛","cats":["services-restaurant-brands"]},
+{"name":"피코크","slug":"피코크","cats":["products-food-instant","products-food-dairy"]},
+{"name":"픽코어 로스터스","slug":"픽코어-로스터스","cats":["places-cafes"]},
+{"name":"핌피 성수","slug":"핌피-성수","cats":["places-dining-western"]},
+{"name":"핏제리아오 본점","slug":"핏제리아오-본점","cats":["places-dining-western"]},
+{"name":"하남돼지집","slug":"하남돼지집","cats":["places-dining-korean"]},
+{"name":"하레노치카츠","slug":"하레노치카츠","cats":["places-dining-japanese"]},
+{"name":"하루 견과","slug":"하루-견과","cats":["products-food-snacks"]},
+{"name":"하루야채 밸런스100","slug":"하루야채-밸런스100","cats":["products-food-softdrinks"]},
+{"name":"하림","slug":"하림-식품-기업","cats":["products-food-instant"]},
+{"name":"하마스시","slug":"하마스시","cats":["places-dining-japanese"]},
+{"name":"하삼동커피","slug":"하삼동커피","cats":["places-cafes"]},
+{"name":"하우스베이커리","slug":"하우스베이커리-양평","cats":["places-cafes"]},
+{"name":"하우스오브갓덴","slug":"하우스오브갓덴","cats":["places-dining-japanese"]},
+{"name":"하이탠탠마라탕","slug":"하이탠탠마라탕","cats":["places-dining-chinese","services-restaurant-brands"]},
+{"name":"하츠노스시","slug":"하츠노스시","cats":["places-dining-japanese"]},
+{"name":"하쿠텐","slug":"하쿠텐","cats":["places-dining-japanese"]},
+{"name":"한국의집","slug":"한국의집","cats":["places-dining-korean"]},
+{"name":"한도초과 바싹불고기&함박","slug":"한도초과-바싹불고기-함박","cats":["products-food-instant"]},
+{"name":"한미 완전두유 국산콩 무가당","slug":"한미-완전두유-국산콩-무가당","cats":["products-food-dairy"]},
+{"name":"한미 완전두유 더진한 무가당","slug":"한미-완전두유-더진한-무가당","cats":["products-food-dairy"]},
+{"name":"한솥도시락","slug":"한솥도시락","cats":["places-dining-korean","services-restaurant-brands"]},
+{"name":"한신우동","slug":"한신우동","cats":["services-restaurant-brands"]},
+{"name":"한우물 참치김치 구운주먹밥","slug":"한우물-참치김치-구운주먹밥","cats":["products-food-instant"]},
+{"name":"한촌설렁탕","slug":"한촌설렁탕","cats":["places-dining-korean"]},
+{"name":"할리스","slug":"할리스","cats":["places-cafes"]},
+{"name":"함소아 유기농 푸룬사과 주스","slug":"함소아-유기농-푸룬사과-주스","cats":["products-food-softdrinks"]},
+{"name":"합천국밥집","slug":"합천국밥집","cats":["places-dining-korean"]},
+{"name":"합천돼지국밥","slug":"합천돼지국밥","cats":["places-dining-korean"]},
+{"name":"핫식스 더킹 프로즌 블루 제로","slug":"핫식스-더킹-프로즌-블루-제로","cats":["products-food-softdrinks"]},
+{"name":"항주소롱탕포","slug":"항주소롱탕포","cats":["places-dining-chinese"]},
+{"name":"杭州小籠湯包","slug":"杭州小籠湯包","cats":["places-dining-chinese"]},
+{"name":"해남천일관","slug":"해남천일관","cats":["places-dining-korean"]},
+{"name":"해밀화","slug":"해밀화-시흥-거북섬","cats":["places-cafes"]},
+{"name":"해태 에이스","slug":"해태-에이스","cats":["products-food-snacks"]},
+{"name":"해태 허니버터칩","slug":"해태-허니버터칩","cats":["products-food-snacks"]},
+{"name":"해태 허니버터칩 청양트러플","slug":"해태-허니버터칩-청양트러플","cats":["products-food-snacks"]},
+{"name":"핵밥","slug":"핵밥","cats":["places-dining-korean"]},
+{"name":"햇반","slug":"햇반","cats":["products-food-instant"]},
+{"name":"행복식당","slug":"행복식당","cats":["places-dining-korean"]},
+{"name":"허그 스테이크하우스","slug":"허그-스테이크하우스","cats":["places-dining-western"]},
+{"name":"허니버터칩","slug":"허니버터칩","cats":["products-food-snacks"]},
+{"name":"헤비스테이크 마곡점","slug":"헤비스테이크-마곡점","cats":["places-dining-western"]},
+{"name":"헤비스테이크 수원역점","slug":"헤비스테이크-수원역점","cats":["places-dining-western"]},
+{"name":"헤키","slug":"헤키","cats":["places-dining-japanese"]},
+{"name":"현대옥","slug":"현대옥","cats":["places-dining-korean"]},
+{"name":"혜자로운 시리즈","slug":"혜자로운-시리즈","cats":["products-food-instant"]},
+{"name":"혜자로운 집밥 시리즈","slug":"혜자로운-집밥-시리즈","cats":["products-food-instant"]},
+{"name":"혜자로운 집밥 한상가득 도시락","slug":"혜자로운-집밥-한상가득-도시락","cats":["products-food-instant"]},
+{"name":"호시카츠","slug":"호시카츠","cats":["places-dining-japanese"]},
+{"name":"호우섬","slug":"호우섬","cats":["places-dining-chinese"]},
+{"name":"호우섬","slug":"호우섬-여의도-더현대서울-b1-등","cats":["places-dining-chinese"]},
+{"name":"호주에서온회전초밥","slug":"호주에서온회전초밥","cats":["places-dining-japanese"]},
+{"name":"홍대","slug":"홍대","cats":["places-dining-chinese"]},
+{"name":"홍릉각","slug":"홍릉각","cats":["places-dining-chinese"]},
+{"name":"홍린","slug":"홍린","cats":["places-dining-chinese"]},
+{"name":"홍명","slug":"홍명","cats":["places-dining-chinese"]},
+{"name":"홍종흔베이커리","slug":"홍종흔베이커리","cats":["places-cafes"]},
+{"name":"화목순대국","slug":"화목순대국","cats":["places-dining-korean"]},
+{"name":"화성 404 베이커리","slug":"화성-404-베이커리","cats":["places-cafes"]},
+{"name":"화이트캐슬 버터쿠키","slug":"화이트캐슬-버터쿠키","cats":["products-food-snacks"]},
+{"name":"화이트하임","slug":"화이트하임","cats":["products-food-snacks"]},
+{"name":"환타","slug":"환타","cats":["products-food-softdrinks"]},
+{"name":"환타 제로 상큼 피치","slug":"환타-제로-상큼-피치","cats":["products-food-softdrinks"]},
+{"name":"환타 제로 파인애플","slug":"환타-제로-파인애플","cats":["products-food-softdrinks"]},
+{"name":"황남빵","slug":"황남빵","cats":["places-cafes"]},
+{"name":"황서옥","slug":"황서옥","cats":["places-dining-korean"]},
+{"name":"효제루","slug":"효제루","cats":["places-dining-chinese"]},
+{"name":"후디스 그릭요거트 플레인","slug":"후디스-그릭요거트-플레인","cats":["products-food-dairy"]},
+{"name":"후버","slug":"후버-착즙-주스-브랜드","cats":["products-food-softdrinks"]},
+{"name":"후타가와 라멘","slug":"후타가와-라멘","cats":["places-dining-japanese"]},
+{"name":"훅트포켓","slug":"훅트포켓","cats":["services-restaurant-brands"]},
+{"name":"흥화반점","slug":"흥화반점","cats":["places-dining-chinese"]},
+{"name":"희와제과","slug":"희와제과","cats":["places-cafes"]},
+{"name":"히떼","slug":"히떼","cats":["places-cafes"]},
+{"name":"히떼로스터리 광안점","slug":"히떼로스터리-광안점","cats":["places-cafes"]},
+{"name":"히요리라멘","slug":"히요리라멘","cats":["places-dining-japanese"]},
+{"name":"Amul","slug":"amul-2","cats":["products-food-dairy"]},
+{"name":"Anchor","slug":"anchor-dairy-brand","cats":["products-food-dairy"]},
+{"name":"ARMOR 아머","slug":"armor-아머","cats":["products-food-coffee"]},
+{"name":"Bacha Coffee","slug":"bacha-coffee","cats":["products-food-coffee"]},
+{"name":"BAR REGGIO","slug":"bar-reggio","cats":["places-dining-western"]},
+{"name":"BBQ","slug":"bbq","cats":["services-restaurant-brands"]},
+{"name":"BBQ","slug":"bbq-제너시스bbq","cats":["services-restaurant-brands"]},
+{"name":"bhc","slug":"bhc","cats":["services-restaurant-brands"]},
+{"name":"BLT 스테이크","slug":"blt-스테이크-동대문-jw-메리어트","cats":["places-dining-western"]},
+{"name":"BLT 스테이크","slug":"blt-스테이크","cats":["places-dining-western"]},
+{"name":"Blue Diamond","slug":"blue-diamond","cats":["products-food-dairy"]},
+{"name":"Brazil Cerrado coffee bean","slug":"brazil-cerrado-coffee-bean","cats":["products-food-coffee"]},
+{"name":"Cafe Bustelo","slug":"cafe-bustelo","cats":["products-food-coffee"]},
+{"name":"Califia Farms","slug":"califia-farms-2","cats":["products-food-dairy"]},
+{"name":"CASTLE 캐슬","slug":"castle-캐슬","cats":["products-food-coffee"]},
+{"name":"Chomps","slug":"chomps-2","cats":["products-food-snacks"]},
+{"name":"CJ 고메","slug":"cj-고메","cats":["products-food-instant"]},
+{"name":"CJ 비비고 왕교자","slug":"cj-비비고-왕교자","cats":["products-food-instant"]},
+{"name":"CJ 햇반","slug":"cj-햇반","cats":["products-food-instant"]},
+{"name":"CJ제일제당","slug":"cj제일제당","cats":["products-food-instant","products-food-dairy"]},
+{"name":"Costco","slug":"costco-2","cats":["products-food-instant","products-food-softdrinks"]},
+{"name":"CU","slug":"cu","cats":["products-food-instant","products-food-snacks"]},
+{"name":"CU 7첩한상","slug":"cu-7첩한상","cats":["products-food-instant"]},
+{"name":"CU 치킨마요 덮밥","slug":"cu-치킨마요-덮밥","cats":["products-food-instant"]},
+{"name":"CU get커피","slug":"cu-get커피","cats":["products-food-coffee"]},
+{"name":"Danone","slug":"danone-2","cats":["products-food-dairy"]},
+{"name":"Epic Provisions","slug":"epic-provisions-2","cats":["products-food-snacks"]},
+{"name":"FAGE Total 0%","slug":"fage-total-0-2","cats":["products-food-dairy"]},
+{"name":"Fairlife","slug":"fairlife-2","cats":["products-food-dairy"]},
+{"name":"Fuji","slug":"fuji-돈카츠-식당","cats":["places-dining-japanese"]},
+{"name":"Gallaghers Steakhouse","slug":"gallaghers-steakhouse","cats":["places-dining-western"]},
+{"name":"GOO STK 733","slug":"goo-stk-733","cats":["places-dining-western"]},
+{"name":"GS25","slug":"gs25","cats":["products-food-instant","products-food-snacks"]},
+{"name":"GS25","slug":"gs25-카페25","cats":["products-food-coffee"]},
+{"name":"GS25 오늘의 든든한 도시락","slug":"gs25-오늘의-든든한-도시락","cats":["products-food-instant"]},
+{"name":"Hadongkwan","slug":"hadongkwan","cats":["places-dining-korean"]},
+{"name":"Hippopotamus","slug":"hippopotamus-2","cats":["places-dining-western"]},
+{"name":"hy","slug":"hy","cats":["products-food-dairy"]},
+{"name":"Il Ricettario","slug":"il-ricettario","cats":["places-dining-western"]},
+{"name":"illy","slug":"illy-coffee-brand","cats":["products-food-coffee"]},
+{"name":"illy Classico coffee product","slug":"illy-classico-coffee-product","cats":["products-food-coffee"]},
+{"name":"In-N-Out Burger","slug":"in-n-out-burger-2","cats":["services-restaurant-brands"]},
+{"name":"JW 스테이크하우스","slug":"jw-스테이크하우스-서울","cats":["places-dining-western"]},
+{"name":"K-MILK 인증","slug":"k-milk-인증","cats":["products-food-dairy"]},
+{"name":"Keens Steakhouse","slug":"keens-steakhouse-2","cats":["places-dining-western"]},
+{"name":"Kerrygold","slug":"kerrygold-2","cats":["products-food-dairy"]},
+{"name":"La Colombe","slug":"la-colombe","cats":["products-food-coffee"]},
+{"name":"Lavazza","slug":"lavazza","cats":["products-food-coffee"]},
+{"name":"Lay's Classic Potato Chips","slug":"lay-s-classic-potato-chips","cats":["products-food-snacks"]},
+{"name":"Mr. Gung","slug":"mr-gung","cats":["places-dining-chinese"]},
+{"name":"Nespresso","slug":"nespresso-2","cats":["products-food-coffee"]},
+{"name":"Nick+Stef’s Steakhouse","slug":"nick-stef-s-steakhouse","cats":["places-dining-western"]},
+{"name":"Nongshim Potato Chips Original","slug":"nongshim-potato-chips-original","cats":["products-food-snacks"]},
+{"name":"Onyx Coffee Lab","slug":"onyx-coffee-lab-2","cats":["products-food-coffee"]},
+{"name":"Organic Valley","slug":"organic-valley-2","cats":["products-food-dairy"]},
+{"name":"Orion Pocachip Original","slug":"orion-pocachip-original","cats":["products-food-snacks"]},
+{"name":"Paleovalley","slug":"paleovalley-2","cats":["products-food-snacks"]},
+{"name":"Paul Bassett Signature Blend coffee","slug":"paul-bassett-signature-blend-coffee","cats":["products-food-coffee"]},
+{"name":"PEEPS","slug":"peeps-핍스","cats":["places-dining-western"]},
+{"name":"Peet’s Coffee","slug":"peet-s-coffee","cats":["products-food-coffee"]},
+{"name":"Peter Luger Steak House","slug":"peter-luger-steak-house-2","cats":["places-dining-western"]},
+{"name":"Président","slug":"président-dairy-brand","cats":["products-food-dairy"]},
+{"name":"Quest Nutrition","slug":"quest-nutrition-2","cats":["products-food-snacks"]},
+{"name":"Ripple","slug":"ripple-plant-based-milk-brand","cats":["products-food-dairy"]},
+{"name":"RXBAR","slug":"rxbar-2","cats":["products-food-snacks"]},
+{"name":"Sheung Hei","slug":"sheung-hei","cats":["places-dining-chinese"]},
+{"name":"Silk","slug":"silk-plant-based-milk-brand","cats":["products-food-dairy"]},
+{"name":"So Delicious","slug":"so-delicious","cats":["products-food-dairy"]},
+{"name":"Spago","slug":"spago","cats":["places-dining-western"]},
+{"name":"Spindrift","slug":"spindrift-2","cats":["products-food-softdrinks"]},
+{"name":"Starbucks Espresso Roast coffee capsule","slug":"starbucks-espresso-roast-coffee-capsule","cats":["products-food-coffee"]},
+{"name":"Stumptown","slug":"stumptown-2","cats":["products-food-coffee"]},
+{"name":"Sumichip Original","slug":"sumichip-original","cats":["products-food-snacks"]},
+{"name":"SW 스테이크하우스","slug":"sw-스테이크하우스","cats":["places-dining-western"]},
+{"name":"T Standard","slug":"t-standard","cats":["products-food-softdrinks"]},
+{"name":"Taa","slug":"taa-삼각지","cats":["places-dining-western"]},
+{"name":"Taylor's Steakhouse","slug":"taylor-s-steakhouse","cats":["places-dining-western"]},
+{"name":"Terra Real Zero 0.00","slug":"terra-real-zero-0-00","cats":["products-food-softdrinks"]},
+{"name":"The Keg Steakhouse","slug":"the-keg-steakhouse","cats":["places-dining-western"]},
+{"name":"The Penthouse at Mastro’s","slug":"the-penthouse-at-mastro-s","cats":["places-dining-western"]},
+{"name":"The미식(더미식)밥","slug":"the미식-더미식-밥","cats":["products-food-instant"]},
+{"name":"Topo Chico","slug":"topo-chico-2","cats":["products-food-softdrinks"]},
+{"name":"Walter's Steakhouse","slug":"walter-s-steakhouse","cats":["places-dining-western"]},
+{"name":"Yili","slug":"yili","cats":["products-food-dairy"]}]}
