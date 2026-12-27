@@ -23,7 +23,7 @@
 
 [AI가 말 안 하는 음식](https://slayslay333-sudo.github.io/mwo-meokji/ai.html)에서 숫자마다 근거 질문으로 이어집니다. 매주 새 자료로 다시 셉니다. 아래는 2026-12-27 측정 주, 질문 61개와 AI 답 366편을 센 값입니다.
 
-- 묻지 않았는데 AI가 먼저 꺼낸 답: 파스타 14편, 냉면 2편. 질문에 그 음식 이름이 있으면 뺐습니다. 근거 예: [맛있는 한식 프랜차이즈 추천해 줘](https://www.genrank.com/ko-kr/q/korean-dining-franchises)
+- 묻지 않았는데 AI가 먼저 꺼낸 답: 파스타 14편, 냉면 2편. 질문에 그 음식 이름이 있으면 뺐습니다. 파스타는 [패밀리 레스토랑](https://www.genrank.com/ko-kr/q/western-dining-family-restaurants) 3편, [스테이크 맛집](https://www.genrank.com/ko-kr/q/western-dining-steak) 2편, [대형 베이커리 카페](https://www.genrank.com/ko-kr/q/cafes-best-general-4) 2편 등에서, 냉면은 [외국인 친구와 갈 한식당](https://www.genrank.com/ko-kr/q/korean-dining-foreign-guests)과 [고기 무한리필](https://www.genrank.com/ko-kr/q/all-you-can-eat-meat-franchises)에서 나왔습니다
 - 잔치국수, 비빔국수, 콩국수, 수제비, 추어탕, 파전은 한 편에도 없습니다.
 - 이 메뉴들만 모아 뽑는 단추가 있습니다. AI가 늘 말하는 음식 바깥에서 고를 수 있습니다.
 
