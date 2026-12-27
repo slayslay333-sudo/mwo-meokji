@@ -56,7 +56,7 @@ const menus = readFileSync('menu/menus.js', 'utf8').replace(/\nif \(typeof modul
 rmSync('site', { recursive: true, force: true }); mkdirSync('site/k', { recursive: true });
 // AI 답에 메뉴 이름이 나온 편수. 질문을 20개 넘게 받은 주에만 싣는다
 const SD = JSON.parse(readFileSync('data/said.json')), nk = same;
-if (SD.answers) { const by = new Map(Object.entries(SD.said).map(([n, v]) => [nk(n), v])); GR.said = { week: SD.week, answers: SD.answers, q: SD.questions.map(x => x.slice(0, 2)), m: Object.fromEntries(MENUS.map(m => [m[0], by.get(nk(m[0]))]).filter(x => x[1]).map(([n, v]) => [n, [v.n, v.q.slice(0, 3)]])) }; }
+if (SD.answers) { const by = new Map(Object.entries(SD.said).map(([n, v]) => [nk(n), v])); const LO = new Set((SD.loose || []).map(nk)); GR.said = { lo: MENUS.filter(m => m[6] <= 1 && !by.get(nk(m[0])) && LO.has(nk(m[0]))).map(m => m[0]), week: SD.week, answers: SD.answers, q: SD.questions.map(x => x.slice(0, 2)), m: Object.fromEntries(MENUS.map(m => [m[0], by.get(nk(m[0]))]).filter(x => x[1]).map(([n, v]) => [n, [v.n, v.q.slice(0, 3)]])) }; }
 writeFileSync('site/menus.js', menus.replace('const MENUS', 'var MENUS') + '\nvar GR = ' + JSON.stringify(GR) + ';\n');
 const live = kinds.filter(k => k.shops.length);
 // 자료 상태: 받은 것과 못 받은 것을 화면에 적는다

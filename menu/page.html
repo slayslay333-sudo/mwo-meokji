@@ -959,7 +959,7 @@ function matches(m, skip) {
     const v = state.answers[j];
     if (v !== null && v !== ANY && !QUESTIONS[j].test(m, v)) return false;
   }
-  if (state.unsaid && !(m[6] <= 1 && GR.said && !GR.said.m[m[0]])) return false;
+  if (state.unsaid && !(m[6] <= 1 && GR.said && !GR.said.m[m[0]] && !GR.said.lo.includes(m[0]))) return false;
   return TALK.pass(m);
 }
 function score(menu) {
@@ -1144,6 +1144,7 @@ function renderAi(menu) {
   p.hidden = !S;
   if (!S) return;
   const e = S.m[menu[0]];
+  if (!e && S.lo.includes(menu[0])) { p.hidden = true; return; } // 다른 말에 섞여 나온 이름은 나왔다고도 안 나왔다고도 하지 않는다
   p.textContent = e ? "AI 답 " + S.answers.toLocaleString() + "편 가운데 " + e[0].toLocaleString() + "편에 이 메뉴 이름이 나왔어요. 나온 질문: " : "AI 답 " + S.answers.toLocaleString() + "편을 살폈는데 이 메뉴 이름은 한 번도 안 나왔어요. (" + S.week + " 측정 주)";
   (e ? e[1] : []).forEach((i, n) => {
     const a = document.createElement("a"); a.textContent = S.q[i][1]; a.href = "https://www.genrank.com/ko-kr/q/" + encodeURIComponent(S.q[i][0]); a.target = "_blank"; a.rel = "noopener";
