@@ -18,7 +18,7 @@ jobs:
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[자료]')
         env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
         run: node scripts/said.mjs && node scripts/fetch.mjs
-      - run: node scripts/build.mjs && node test/check.mjs
+      - run: node scripts/build.mjs && node test/check.mjs && node test/talk.mjs
       - name: 바뀐 자료 남기기
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>오늘 뭐 먹지: 이번 달에 먹은 건 다시 안 나와요</title>
-<meta name="description" content="메뉴 %개수%개에서 오늘 먹을 것 하나를 뽑아요. 먹었다고 누르면 그달에는 다시 안 나오고, AI가 이름을 댄 가게까지 이어 드려요.">
-<meta property="og:title" content="오늘 뭐 먹지"><meta property="og:description" content="한 달 60끼, 같은 거 두 번 안 먹기"><meta property="og:image" content="%주소%og.png">
+<title>오늘 뭐 먹지: “아무거나” 하면 정해 주는 주문서</title>
+<meta name="description" content="휴대폰을 식탁에 놓고 이야기하면 싫다는 메뉴를 지우고, 누가 아무거나 하면 그 자리에서 정해 줍니다. 메뉴 6,875개, 먹은 것은 그달에 다시 안 나와요.">
+<meta property="og:title" content="오늘 뭐 먹지"><meta property="og:description" content="식탁에서 하는 말을 듣고 싫은 메뉴를 지워요. 아무거나 하면 바로 결정"><meta property="og:image" content="%주소%og.png">
 <link rel="canonical" href="%주소%">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Nanum+Pen+Script&display=swap">
 <style>
@@ -343,6 +343,27 @@
   .hiddenbox { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px dashed var(--line); }
   .hiddenbox summary { min-height: 2.5rem; font-size: 0.9375rem; cursor: pointer; }
   .hiddenbox .chips { margin-top: 0.5rem; }
+  .talk { margin: 0 0 1rem; }
+  .talk .opt.solid { width: 100%; }
+  .talk #earBtn.on { background: var(--stamp); border-color: var(--stamp); color: #fff; }
+  .talk-now { min-height: 1.75rem; margin: 0.5rem 0; color: var(--on-bg); font-family: var(--font-pen); font-size: 1.5rem; line-height: 1.75rem; }
+  .talk-type { display: flex; gap: 0.5rem; }
+  .talk-type input { flex: 1; min-width: 0; min-height: 3rem; padding: 0 0.75rem; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; }
+  .talk-type .opt { flex: none; min-height: 3rem; padding: 0 1rem; }
+  .wall { list-style: none; margin: 0; padding: 0.75rem 0.375rem; display: flex; flex-wrap: wrap; gap: 0.125rem 0.875rem; height: 13.5rem; overflow: hidden; align-content: flex-start; border-bottom: 2px solid var(--ink); }
+  .wall[hidden] { display: none; }
+  .wall li { position: relative; font-family: var(--font-pen); font-size: 1.625rem; line-height: 2rem; color: var(--pen); white-space: nowrap; }
+  .wall li::after { content: ""; position: absolute; left: -3px; right: -3px; top: 52%; height: 3px; background: var(--stamp); transform: scaleX(0) rotate(-2deg); transform-origin: left; }
+  .wall li.out { color: var(--muted); } .wall li.out::after { transform: scaleX(1) rotate(-2deg); transition: transform 0.28s ease-out; transition-delay: var(--d, 0s); }
+  .heard { list-style: none; margin: 0; padding: 0; } .heard:empty { display: none; }
+  .heard li { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.375rem; border-bottom: 1px dashed var(--line); }
+  .heard b { font-family: var(--font-pen); font-weight: 400; font-size: 1.5rem; color: var(--pen); } .heard .no b { color: var(--stamp); text-decoration: line-through; }
+  .heard span { flex: 1; color: var(--muted); font-size: 0.875rem; } .heard .link { flex: none; }
+  @media (prefers-reduced-motion: reduce) { .wall li.out::after { transition: none; } }
+  .bill { margin: 1rem 0; padding-top: 1rem; border-top: 2px solid var(--ink); }
+  .bill-list { list-style: none; margin: 0; padding: 0; } .bill-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.375rem 0; border-bottom: 1px dashed var(--line); font-variant-numeric: tabular-nums; }
+  .bill-list span { color: var(--muted); } .bill-list .none span { color: var(--stamp); }
+  .bill-sum { margin: 0.75rem 0 0; font-family: var(--font-pen); font-size: 1.75rem; line-height: 1.2; color: var(--pen); }
   .more { margin-top: 2rem; }
   #aiCount { color: #fff; } #aiCount a { color: inherit; }
   .shops.eg li { display: block; padding: 0.5rem 0; } .eg b { font-family: var(--font-pen); font-weight: 400; font-size: 1.5rem; color: var(--pen); margin-right: 0.375rem; }
@@ -368,8 +389,15 @@
 <body>
 <main>
   <h1>오늘 뭐 먹지</h1>
-  <p class="lead">메뉴 %개수%개에서 하나 뽑아 드려요. 먹었다고 누르면 이번 달에는 다시 안 나와요.</p>
+  <p class="lead">휴대폰을 식탁에 놓고 이야기하세요. 싫다는 메뉴는 지우고, 누가 “아무거나” 하면 그 자리에서 정해 드려요.</p>
   <p class="warn" id="warn" role="status" hidden></p>
+
+  <section class="talk" aria-label="이야기 듣기">
+    <button class="opt solid wide" id="earBtn" type="button">이야기 듣기 시작</button>
+    <p class="talk-now" id="earNow" role="status"></p>
+    <form class="talk-type" id="earForm"><input id="earText" type="text" autocomplete="off" placeholder="말 대신 적기: 매운 건 싫어" aria-label="말 대신 적기"><button class="opt" type="submit">말하기</button></form>
+    <button class="link on-bg" id="earDemo" type="button">보기 대화로 해 보기</button>
+  </section>
 
   <section class="slip" aria-label="주문서">
     <div class="slip-head">
@@ -382,6 +410,8 @@
       <span class="stamp" id="stamp" aria-hidden="true">결정</span>
       <p class="note" id="note" hidden></p>
     </div>
+    <ul class="wall" id="wall" aria-hidden="true" hidden></ul>
+    <ul class="heard" id="heard" aria-label="들은 말"></ul>
     <ul class="rows" id="rows"></ul>
   </section>
   <p class="hint">주문서의 줄을 누르면 그 답을 바꿀 수 있어요.</p>
@@ -399,6 +429,7 @@
       <button class="opt" id="nextBtn" type="button">다른 메뉴 보기</button>
       <button class="opt any" id="resetBtn" type="button">골라서 뽑기</button>
       <button class="opt any wide random" id="randomBtn2" type="button">아무거나 하나 더</button>
+      <button class="opt any wide" id="unsaidBtn" type="button" hidden>AI가 한 번도 말 안 한 메뉴 뽑기</button>
     </div>
     <p class="note on-bg" id="aiCount" hidden></p>
     <section class="said" id="said" aria-labelledby="saidTitle">
@@ -461,6 +492,14 @@
     <label class="check"><input type="checkbox" id="famChk"> 비슷한 메뉴도 같이 빼기 <span>(김치찌개를 먹으면 차돌 김치찌개도 빠져요. 치킨이나 피자처럼 큰 갈래는 사흘 동안 덜 나와요)</span></label>
     <div id="logList"></div>
 
+    <div class="bill" id="bill" hidden>
+      <h3>AI 입맛과 내 입맛</h3>
+      <p class="note" id="billNote"></p>
+      <ul class="bill-list" id="billList"></ul>
+      <p class="bill-sum" id="billSum"></p>
+      <button class="link" id="billShare" type="button">글로 복사하기</button>
+    </div>
+
     <div class="add">
       <h3>먹은 것 직접 추가</h3>
       <div class="add-row">
@@ -506,6 +545,7 @@ if (typeof MENUS === "undefined" || typeof GR === "undefined") {
 }
 /*여기에 메뉴*/
 
+/*여기에 듣기*/
 const ANY = "any";
 const QUESTIONS = [
   { label: "맵기", q: "매운 거 먹을래요?",
@@ -854,6 +894,7 @@ function resting() {
   restCache = { ver: ver, day: day, set: set };
   return set;
 }
+const TALK = makeTalker(MENUS, GROUPS, groupOf, (m) => WXK.get(m[0])[0]);
 function drawWeight(m) { return (TIER_WEIGHT[m[6]]) * wxFactor(m) * (resting().has(GROUP.get(m[0])) ? REST : 1); }
 // 첫 추천으로 뽑힐 확률 = 그 메뉴 가중치 / 후보 전체 가중치. 뜨거운·시원한 메뉴별로 합친다.
 function wxOdds(list) {
@@ -918,7 +959,8 @@ function matches(m, skip) {
     const v = state.answers[j];
     if (v !== null && v !== ANY && !QUESTIONS[j].test(m, v)) return false;
   }
-  return true;
+  if (state.unsaid && !(m[6] <= 1 && GR.said && !GR.said.m[m[0]])) return false;
+  return TALK.pass(m);
 }
 function score(menu) {
   let s = 0;
@@ -1288,10 +1330,11 @@ function render(stampIt) {
   renderCount();
   $("ask").hidden = done;
   $("result").hidden = !done;
-  $("pick").hidden = !done;
+  $("pick").hidden = !done || ear.open;
+  renderHeard();
   if (done) renderPick(stampIt);
   else renderAsk();
-  renderLog();
+  renderLog(); renderBill();
 }
 
 $("scope").addEventListener("click", (ev) => {
@@ -1348,7 +1391,30 @@ $("hideBtn").addEventListener("click", () => {
   if (others.length) { state.idx = others[0]; state.shown = CHIP_FIRST; render(true); }
   else { restart(); render(false); }
 });
+// 이번 달 먹은 것이 AI 답에는 몇 편이나 나왔는지 나란히 적는다
+const saidKey = GR.said ? new Map(Object.entries(GR.said.m).map((x) => [normKey(x[0]), x[1][0]])) : new Map();
+function renderBill() {
+  const S = GR.said, items = S ? monthItems(log.viewYm) : [];
+  $("bill").hidden = !items.length;
+  if (!items.length) return "";
+  const rows = items.map((x) => [x.n, META.has(x.n) || saidKey.has(normKey(x.n)) ? saidKey.get(normKey(x.n)) || 0 : -1]).sort((a, b) => b[1] - a[1]);
+  const known = rows.filter((r) => r[1] >= 0), zero = known.filter((r) => r[1] === 0).length;
+  $("billNote").textContent = "먹는 것을 물은 AI 답 " + S.answers.toLocaleString() + "편에 그 메뉴 이름이 나온 편수예요. " + S.week + " 측정 주";
+  const box = $("billList"); box.textContent = "";
+  rows.forEach((r) => { const li = document.createElement("li"), a = document.createElement("b"), c = document.createElement("span"); a.textContent = r[0]; c.textContent = r[1] < 0 ? "메뉴판에 없음" : r[1] ? r[1].toLocaleString() + "편" : "한 번도 안 나옴"; if (r[1] === 0) li.className = "none"; li.append(a, c); box.append(li); });
+  const sum = !known.length ? "아직 견줄 메뉴가 없어요." : known.length + "끼 가운데 " + zero + "끼는 AI가 한 번도 말하지 않은 메뉴예요.";
+  $("billSum").textContent = sum;
+  return "오늘 뭐 먹지, " + $("logTitle").textContent + "\n" + rows.map((r) => r[0] + " " + (r[1] < 0 ? "메뉴판에 없음" : r[1] ? "AI 답 " + r[1] + "편" : "AI가 한 번도 안 말함")).join("\n") + "\n" + sum + "\n출처: GenRank.com\nhttps://slayslay333-sudo.github.io/mwo-meokji/";
+}
+$("billShare").addEventListener("click", () => {
+  const t = renderBill(), b = $("billShare"), say = (x) => { b.textContent = x; setTimeout(() => { b.textContent = "글로 복사하기"; }, 2500); };
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => say("복사했어요"), () => say("복사하지 못했어요"));
+});
+$("unsaidBtn").hidden = !GR.said;
+$("unsaidBtn").addEventListener("click", () => { pickRandom(); state.unsaid = true; if (!exactMatches().length) TALK.clear(); buildResult(); render(true); });
 function pickRandom() {
+  state.unsaid = false;
+  stopEar(); ear.open = false;
   state.answers = QUESTIONS.map(() => ANY);
   buildResult();
   state.step = "result";
@@ -1358,15 +1424,117 @@ function pickRandom() {
 $("randomBtn").addEventListener("click", pickRandom);
 $("randomBtn2").addEventListener("click", pickRandom);
 $("resetBtn").addEventListener("click", () => {
+  state.unsaid = false; stopEar(); ear.open = false; TALK.clear(); now("");
   restart();
   render(false);
   window.scrollTo({ top: 0 });
 });
+/* ---------- 식탁 이야기 듣기 ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const ear = { open: false, rec: null, on: false, busy: false, ends: 0, wall: [], done: 0, demo: 0, tries: 0 };
+const MODE_NOTE = "말소리는 이 브라우저가 글로 바꿔요. 이 페이지는 소리도 글도 저장하지 않아요.";
+function now(t) { $("earNow").textContent = t; }
+function talkAlive() { return exactMatches(); }
+function openTalk() {
+  if (ear.open) return;
+  ear.open = true; ear.wall = []; state.unsaid = false;
+  state.answers = QUESTIONS.map(() => ANY); state.step = "result";
+  if (!talkAlive().length) TALK.clear();
+  buildResult(); fillWall(); render(false);
+}
+// 벽에 후보 이름을 적는다. 지워진 이름은 줄을 긋고 잠시 뒤 새 이름으로 바꾼다
+function fillWall() {
+  const box = $("wall"), used = new Set(ear.wall);
+  const fresh = state.list.filter((m) => !used.has(m[0]) && m[0].length < 10).slice(0, 40);
+  while (ear.wall.length < 30 && fresh.length) ear.wall.push(fresh.shift()[0]);
+  box.textContent = "";
+  ear.wall.forEach((n) => { const li = document.createElement("li"); li.textContent = n; box.append(li); });
+}
+const BY = new Map(MENUS.map((m) => [m[0], m]));
+function strikeWall() {
+  let k = 0;
+  Array.prototype.forEach.call($("wall").children, (li) => { const m = BY.get(li.textContent); if (m && !matches(m, -1)) { li.style.setProperty("--d", Math.min(k++ * 0.05, 0.9) + "s"); void li.offsetWidth; li.classList.add("out"); } });
+  clearTimeout(ear.wallTimer);
+  ear.wallTimer = setTimeout(() => { if (!ear.open) return; ear.wall = ear.wall.filter((n) => matches(BY.get(n), -1)); fillWall(); }, 1900);
+}
+function renderHeard() {
+  $("wall").hidden = !ear.open;
+  const box = $("heard"); box.textContent = "";
+  TALK.rules.forEach((r) => {
+    const li = document.createElement("li"); li.className = r.kind;
+    const b = document.createElement("b"), s = document.createElement("span"), x = document.createElement("button");
+    b.textContent = r.label;
+    s.textContent = (r.said === "ate" ? "먹었대요" : r.kind === "no" ? "싫대요" : "먹고 싶대요") + (r.cut ? ", " + r.cut.toLocaleString() + "개 지움" : "");
+    x.type = "button"; x.className = "link"; x.textContent = "취소"; x.setAttribute("aria-label", r.label + " 취소");
+    x.addEventListener("click", () => { TALK.drop(r); buildResult(); if (ear.open) { ear.wall = []; fillWall(); } render(false); });
+    li.append(b, s, x); box.append(li);
+  });
+}
+function decide() {
+  if (Date.now() - ear.done < 2500) return;
+  ear.done = Date.now();
+  stopEar(); ear.open = false; clearTimeout(ear.wallTimer);
+  buildResult(); state.step = "result"; render(true);
+  now("“아무거나” 들었어요. 정했어요.");
+  $("earBtn").textContent = TALK.rules.length ? "이어서 더 듣기" : "이야기 듣기 시작";
+}
+function hear(text, final) {
+  text = String(text || "").trim();
+  if (!text) return;
+  openTalk(); now("“" + text + "”");
+  const p = TALK.parse(text);
+  if (!final && !p.decide) return;
+  let changed = false, refused = "";
+  p.rules.forEach((r) => { const a = TALK.add(r, talkAlive); if (!a) return; if (a.refused) refused = r.label; else changed = true; });
+  if (changed) { buildResult(); render(false); strikeWall(); }
+  if (refused) now("“" + refused + "”까지 들으면 남는 메뉴가 없어서 그 말은 뺐어요.");
+  if (p.decide) setTimeout(decide, changed ? 1300 : 250);
+  else if (p.again) { buildResult(); ear.wall = []; fillWall(); render(false); }
+  else if (final && !changed && !refused && p.heard.length) now("“" + text + "” " + p.heard[0] + ", 먹을까요 말까요?");
+}
+const EAR_ERR = { "not-allowed": "마이크를 쓸 수 없게 되어 있어요. 브라우저에서 마이크를 허용하거나, 아래 칸에 적어 주세요.", "service-not-allowed": "이 브라우저는 말을 글로 바꾸지 못해요. 아래 칸에 적어 주세요.", "audio-capture": "마이크를 찾지 못했어요. 아래 칸에 적어 주세요.", "network": "인터넷이 불안해서 말을 알아듣지 못했어요. 다시 누르거나 아래 칸에 적어 주세요.", "language-not-supported": "이 브라우저는 한국말을 알아듣지 못해요. 아래 칸에 적어 주세요." };
+function stopEar() {
+  ear.on = false; clearTimeout(ear.demo);
+  $("earBtn").classList.remove("on"); $("earBtn").textContent = ear.open || TALK.rules.length ? "이어서 더 듣기" : "이야기 듣기 시작";
+  if (ear.rec) { const r = ear.rec; ear.rec = null; try { r.abort(); } catch (e) { /* 이미 멈춤 */ } }
+}
+function startEar() {
+  clearTimeout(ear.demo); openTalk();
+  if (!SR) { now("이 브라우저는 말을 알아듣지 못해요. 크롬이나 사파리로 열거나, 아래 칸에 적어 주세요."); $("earText").focus(); return; }
+  ear.on = true; ear.until = Date.now() + 5 * 60000; ear.tries = 0;
+  $("earBtn").classList.add("on"); $("earBtn").textContent = "듣는 중, 그만 듣기";
+  now(MODE_NOTE); listen();
+}
+function listen() {
+  const r = new SR(); ear.rec = r;
+  r.lang = "ko-KR"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+  const began = Date.now();
+  r.onresult = (ev) => { if (ear.rec !== r) return; for (let i = ev.resultIndex; i < ev.results.length; i++) { if (!ear.on) return; hear(ev.results[i][0].transcript, ev.results[i].isFinal); } };
+  r.onerror = (ev) => { if (ear.rec !== r || ev.error === "no-speech" || ev.error === "aborted") return; stopEar(); now(EAR_ERR[ev.error] || "말을 알아듣지 못했어요. 아래 칸에 적어 주세요."); };
+  r.onend = () => {                                   // 조용하면 브라우저가 스스로 멈춘다. 다시 켠다
+    if (ear.rec !== r || !ear.on) return;
+    ear.tries = Date.now() - began < 800 ? ear.tries + 1 : 0;
+    if (ear.tries > 4 || Date.now() > ear.until) { stopEar(); now("듣기를 멈췄어요. 더 이야기하려면 다시 눌러 주세요."); return; }
+    setTimeout(() => { if (ear.on && ear.rec === r) listen(); }, 250);
+  };
+  try { r.start(); } catch (e) { stopEar(); now(EAR_ERR["service-not-allowed"]); }
+}
+$("earBtn").addEventListener("click", () => { if (ear.on) { stopEar(); now(""); } else startEar(); });
+$("earForm").addEventListener("submit", (ev) => { ev.preventDefault(); const t = $("earText").value; $("earText").value = ""; hear(t, true); });
+const DEMO = ["점심 뭐 먹지?", "나 어제 치킨 먹었어", "매운 건 싫어", "아 추워, 국물 땡긴다", "난… 아무거나"];
+$("earDemo").addEventListener("click", () => {
+  stopEar(); TALK.clear(); ear.open = false; openTalk();
+  let i = 0;
+  const next = () => { if (i < DEMO.length) { hear(DEMO[i++], true); ear.demo = setTimeout(next, 2400); } };
+  next();
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && ear.on) { stopEar(); now("화면을 벗어나서 듣기를 멈췄어요."); } });
+
 function goMonth(delta) {
   const ym = shiftYm(log.viewYm, delta);
   if (ym > nowYm()) return;
   log.viewYm = ym;
-  renderLog();
+  renderLog(); renderBill();
   if (log.db && log.uid) syncMonth(ym);
 }
 $("prevMonth").addEventListener("click", () => goMonth(-1));
