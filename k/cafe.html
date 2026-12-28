@@ -1,0 +1,377 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>커피·디저트 뭐 먹지: 메뉴 1062개와 AI가 말한 이름 98곳</title><meta name="description" content="오늘 커피·디저트 먹고 싶은데 못 고르겠을 때. 메뉴 1062개 가운데 하나를 뽑고, AI 서비스가 답에서 이름을 댄 곳을 봅니다."><meta property="og:title" content="커피·디저트 뭐 먹지"><meta property="og:description" content="메뉴 1062개 가운데 하나를 뽑고 AI가 말한 이름 98곳을 봐요"><meta property="og:image" content="https://slayslay333-sudo.github.io/mwo-meokji/og/k-cafe.png"><link rel="canonical" href="https://slayslay333-sudo.github.io/mwo-meokji/k/cafe.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Nanum+Pen+Script&display=swap"><style>
+  :root {
+    --bg: #2e7a59;
+    --speck: rgba(255, 255, 255, 0.18);
+    --on-bg: #ffffff;
+    --on-bg-soft: rgba(255, 255, 255, 0.86);
+    --paper: #fdfdf8;
+    --ink: #1c2b24;
+    --muted: #5a6a62;
+    --line: #c4cec7;
+    --pen: #1e3fa8;
+    --stamp: #cf332b;
+    --row-now: #eaf3ee;
+    --focus: #ffd84a;
+
+    --font-sign: "Do Hyeon", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    --font-pen: "Nanum Pen Script", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", cursive;
+    --font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12312a;
+      --speck: rgba(255, 255, 255, 0.12);
+      --on-bg: #f1f5f0;
+      --on-bg-soft: rgba(241, 245, 240, 0.8);
+      --paper: #1d2924;
+      --ink: #eef2ec;
+      --muted: #a3b2aa;
+      --line: #3b4b43;
+      --pen: #a3bbff;
+      --stamp: #ff776b;
+      --row-now: #26362f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12312a;
+    --speck: rgba(255, 255, 255, 0.12);
+    --on-bg: #f1f5f0;
+    --on-bg-soft: rgba(241, 245, 240, 0.8);
+    --paper: #1d2924;
+    --ink: #eef2ec;
+    --muted: #a3b2aa;
+    --line: #3b4b43;
+    --pen: #a3bbff;
+    --stamp: #ff776b;
+    --row-now: #26362f;
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    min-height: 100%;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(var(--speck) 1px, transparent 1.6px),
+      radial-gradient(var(--speck) 0.8px, transparent 1.4px);
+    background-size: 37px 41px, 23px 29px;
+    background-position: 0 0, 11px 17px;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  main {
+    max-width: 27.5rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  h1 {
+    margin: 0 0 1rem;
+    font-family: var(--font-sign);
+    font-weight: 400;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    color: var(--on-bg);
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* 주문서 */
+  .slip {
+    background: var(--paper);
+    padding: 1rem 1rem 1.75rem;
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+            mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+  }
+  .slip-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .slip-head h2 {
+    margin: 0;
+    font-family: var(--font-sign);
+    font-weight: 400;
+    font-size: 1.375rem;
+  }
+  .count { font-size: 0.875rem; color: var(--muted); }
+  .count strong { color: var(--ink); font-size: 1rem; }
+
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .row {
+    display: grid;
+    grid-template-columns: 5.25rem 1fr;
+    align-items: end;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.25rem 0.375rem;
+    background: none;
+    border: 0;
+    border-bottom: 1px dashed var(--line);
+    text-align: left;
+  }
+  .row.now { background: var(--row-now); }
+  .row-label { font-size: 0.875rem; color: var(--muted); padding-bottom: 0.375rem; }
+  .row.now .row-label { color: var(--ink); font-weight: 700; }
+  .row-value {
+    font-family: var(--font-pen);
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: var(--pen);
+    min-height: 1.9rem;
+  }
+
+  .pick {
+    position: relative;
+    padding: 0.75rem 0.375rem 1rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .pick-label { font-size: 0.875rem; color: var(--muted); }
+  .pick-name {
+    margin: 0;
+    padding-right: 5rem;
+    font-family: var(--font-pen);
+    font-weight: 400;
+    font-size: 3rem;
+    line-height: 1.05;
+    color: var(--pen);
+    word-break: keep-all;
+  }
+  .slip, .pick { overflow-x: clip; }
+  .stamp {
+    position: absolute;
+    right: 0.25rem;
+    top: 0.75rem;
+    width: 4.25rem;
+    height: 4.25rem;
+    display: grid;
+    place-items: center;
+    border: 3px solid var(--stamp);
+    border-radius: 50%;
+    color: var(--stamp);
+    font-family: var(--font-sign);
+    font-size: 1.375rem;
+    transform: rotate(-12deg);
+    opacity: 0.9;
+  }
+  .stamp.hit { animation: hit 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+  @keyframes hit {
+    from { transform: rotate(-12deg) scale(1.9); opacity: 0; }
+    to   { transform: rotate(-12deg) scale(1);   opacity: 0.9; }
+  }
+  .note { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted); }
+
+  .hint { margin: 0.5rem 0 0; font-size: 0.8125rem; color: var(--on-bg-soft); }
+
+  /* 질문 */
+  .ask { margin-top: 1.5rem; }
+  .ask-step { margin: 0; font-size: 0.875rem; color: var(--on-bg-soft); }
+  .ask-q {
+    margin: 0.125rem 0 0.75rem;
+    font-family: var(--font-sign);
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    color: var(--on-bg);
+  }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .opt {
+    min-height: 3.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 0.75rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .opt:active { transform: translateY(1px); }
+  .opt.any { background: transparent; color: var(--on-bg); border-color: var(--on-bg); }
+  .opt.wide { grid-column: 1 / -1; }
+  .opt.random { width: 100%; border-style: dashed; }
+  .ask .opt.random { margin-top: 0.5rem; }
+
+  /* 결과 */
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.5rem; }
+  .others { margin-top: 1.5rem; }
+  .others h3 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-sign);
+    font-weight: 400;
+    font-size: 1.125rem;
+    color: var(--on-bg);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .chip {
+    min-height: 2.5rem;
+    padding: 0.25rem 0.75rem;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    font-size: 0.9375rem;
+  }
+  .chip[aria-pressed="true"] { border: 2px solid var(--pen); color: var(--pen); font-weight: 700; }
+  .chip.more { background: transparent; color: var(--on-bg); border: 1px dashed var(--on-bg); }
+
+  /* 먹은 기록 */
+  .opt.solid { background: var(--pen); color: var(--paper); border-color: var(--pen); }
+  .opt:disabled { opacity: 0.5; cursor: default; }
+  .paper { background: var(--paper); margin-top: 2rem; padding: 1rem; border-radius: 0.25rem; }
+  .log-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    padding-bottom: 0.5rem; border-bottom: 2px solid var(--ink);
+  }
+  .log-head h2 {
+    flex: 1; margin: 0; text-align: center;
+    font-family: var(--font-sign); font-weight: 400; font-size: 1.375rem;
+  }
+  .nav {
+    flex: none; width: 2.75rem; height: 2.75rem; padding: 0;
+    background: none; border: 1px solid var(--line); border-radius: 50%;
+    font-size: 1.5rem; line-height: 1; color: var(--ink);
+  }
+  .nav:disabled { opacity: 0.35; cursor: default; }
+  .log-count { margin: 0.75rem 0 0.375rem; font-size: 0.9375rem; color: var(--muted); }
+  .log-count strong {
+    font-family: var(--font-pen); font-weight: 400; font-size: 2.25rem; line-height: 1; color: var(--pen);
+  }
+  .bar { height: 0.5rem; background: var(--row-now); border: 1px solid var(--line); border-radius: 0.25rem; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--pen); }
+  .day { margin-top: 0.875rem; }
+  .day h3 { margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+  .ate {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    min-height: 2.75rem; padding: 0.125rem 0; border-bottom: 1px dashed var(--line);
+  }
+  .ate-name { font-family: var(--font-pen); font-size: 1.625rem; line-height: 1.1; color: var(--pen); word-break: keep-all; }
+  .del {
+    flex: none; min-height: 2.5rem; padding: 0 0.625rem;
+    background: none; border: 1px solid var(--line); border-radius: 0.5rem;
+    font-size: 0.8125rem; color: var(--muted);
+  }
+  .empty { margin: 0.875rem 0 0; font-size: 0.9375rem; color: var(--muted); }
+  .add { margin-top: 1.25rem; padding-top: 0.875rem; border-top: 2px solid var(--ink); }
+  .add h3 { margin: 0 0 0.5rem; font-family: var(--font-sign); font-weight: 400; font-size: 1.125rem; }
+  .add-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 9.5rem); gap: 0.5rem; }
+  .add input {
+    min-width: 0; min-height: 3rem; padding: 0 0.625rem;
+    font: inherit; font-size: 1rem; color: var(--ink);
+    background: var(--paper); border: 2px solid var(--ink); border-radius: 0.75rem;
+  }
+  .add input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .add .chips { margin-top: 0.5rem; }
+  .add .opt { width: 100%; margin-top: 0.5rem; }
+  .link {
+    min-height: 2.75rem; margin-top: 0.25rem; padding: 0.5rem 0;
+    background: none; border: 0; font-size: 0.8125rem; color: var(--muted); text-decoration: underline;
+  }
+
+  /* 추천 범위 · 숨기기 */
+  .scope {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin: 0 0 1rem; border: 2px solid var(--on-bg); border-radius: 0.75rem; overflow: hidden;
+  }
+  .scope button {
+    min-height: 2.75rem; padding: 0 0.25rem; background: transparent; color: var(--on-bg);
+    border: 0; font-size: 0.9375rem; font-weight: 600;
+  }
+  .scope button + button { border-left: 2px solid var(--on-bg); }
+  .scope button[aria-pressed="true"] { background: var(--on-bg); color: var(--bg); }
+  .scope button:focus-visible { outline-offset: -4px; }
+  .wx { margin: 0 0 1rem; }
+  .wx-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.75rem;
+    color: var(--on-bg);
+  }
+  .wx-head h2 { margin: 0; font-family: var(--font-sign); font-weight: 400; font-size: 1.125rem; }
+  .wx-head h2 span { margin-left: 0.25rem; font-size: 1.375rem; }
+  .wx-rain { display: flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; font-size: 0.9375rem; }
+  .wx-rain input { width: 1.25rem; height: 1.25rem; accent-color: var(--focus); }
+  .wx .scope { grid-template-columns: repeat(4, 1fr); margin-bottom: 0.5rem; }
+  .wx-note { margin: 0.125rem 0 0; font-size: 0.8125rem; color: var(--on-bg-soft); word-break: keep-all; }
+  .link.on-bg { display: block; color: var(--on-bg-soft); margin-top: 0.5rem; text-align: left; }
+  a.link { min-height: 0; padding: 0.75rem 0; }
+  .find { margin-top: 1.5rem; }
+  .find h3 {
+    margin: 0; font-family: var(--font-sign); font-weight: 400; font-size: 1.125rem; color: var(--on-bg);
+  }
+  .find-q { margin: 0.125rem 0 0.5rem; font-size: 0.875rem; color: var(--on-bg-soft); word-break: keep-all; }
+  .find-q strong { color: var(--on-bg); }
+  .find-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  a.opt { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+  a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .check {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem;
+    min-height: 2.75rem; margin-top: 0.25rem; font-size: 0.9375rem;
+  }
+  .check input { width: 1.25rem; height: 1.25rem; accent-color: var(--pen); }
+  .check span { font-size: 0.8125rem; color: var(--muted); }
+  .hiddenbox { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px dashed var(--line); }
+  .hiddenbox summary { min-height: 2.5rem; font-size: 0.9375rem; cursor: pointer; }
+  .hiddenbox .chips { margin-top: 0.5rem; }
+  .talk { margin: 0 0 1rem; }
+  .talk .opt.solid { width: 100%; }
+  .talk #earBtn.on { background: var(--stamp); border-color: var(--stamp); color: #fff; }
+  .talk-now { min-height: 1.75rem; margin: 0.5rem 0; color: var(--on-bg); font-family: var(--font-pen); font-size: 1.5rem; line-height: 1.75rem; }
+  .talk-type { display: flex; gap: 0.5rem; }
+  .talk-type input { flex: 1; min-width: 0; min-height: 3rem; padding: 0 0.75rem; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; }
+  .talk-type .opt { flex: none; min-height: 3rem; padding: 0 1rem; }
+  .wall { list-style: none; margin: 0; padding: 0.75rem 0.375rem; display: flex; flex-wrap: wrap; gap: 0.125rem 0.875rem; height: 13.5rem; overflow: hidden; align-content: flex-start; border-bottom: 2px solid var(--ink); }
+  .wall[hidden] { display: none; }
+  .wall li { position: relative; font-family: var(--font-pen); font-size: 1.625rem; line-height: 2rem; color: var(--pen); white-space: nowrap; }
+  .wall li::after { content: ""; position: absolute; left: -3px; right: -3px; top: 52%; height: 3px; background: var(--stamp); transform: scaleX(0) rotate(-2deg); transform-origin: left; }
+  .wall li.out { color: var(--muted); } .wall li.out::after { transform: scaleX(1) rotate(-2deg); transition: transform 0.28s ease-out; transition-delay: var(--d, 0s); }
+  .heard { list-style: none; margin: 0; padding: 0; } .heard:empty { display: none; }
+  .heard li { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.375rem; border-bottom: 1px dashed var(--line); }
+  .heard b { font-family: var(--font-pen); font-weight: 400; font-size: 1.5rem; color: var(--pen); } .heard .no b { color: var(--stamp); text-decoration: line-through; }
+  .heard span { flex: 1; color: var(--muted); font-size: 0.875rem; } .heard .link { flex: none; }
+  @media (prefers-reduced-motion: reduce) { .wall li.out::after { transition: none; } }
+  .bill { margin: 1rem 0; padding-top: 1rem; border-top: 2px solid var(--ink); }
+  .bill-list { list-style: none; margin: 0; padding: 0; } .bill-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.375rem 0; border-bottom: 1px dashed var(--line); font-variant-numeric: tabular-nums; }
+  .bill-list span { color: var(--muted); } .bill-list .none span { color: var(--stamp); }
+  .bill-sum { margin: 0.75rem 0 0; font-family: var(--font-pen); font-size: 1.75rem; line-height: 1.2; color: var(--pen); }
+  .more { margin-top: 2rem; }
+  #aiCount { color: #fff; } #aiCount a { color: inherit; }
+  .shops.eg li { display: block; padding: 0.5rem 0; } .eg b { font-family: var(--font-pen); font-weight: 400; font-size: 1.5rem; color: var(--pen); margin-right: 0.375rem; }
+  .bad b { color: var(--stamp); }
+  .warn { margin: 0 0 1rem; padding: 0.75rem 1rem; background: var(--paper); color: var(--ink); border-left: 6px solid var(--stamp); }
+  .lead { margin: -0.5rem 0 1rem; color: var(--on-bg); word-break: keep-all; }
+  .said { margin-top: 1.5rem; padding: 1rem; background: var(--paper); border-radius: 0.25rem; }
+  .said h3, .sub { margin: 0; font-family: var(--font-sign); font-weight: 400; font-size: 1.25rem; }
+  .shops { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+  .shops li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 2.75rem; border-bottom: 1px dashed var(--line); }
+  .shops a { color: var(--pen); } .shops span a { margin-left: 0.75rem; font-size: 0.9375rem; } .shops.eg span.note a { margin-left: 0; font-size: inherit; }
+  .said .note a, .paper .note a, .names a { color: var(--pen); } .names { word-break: keep-all; }
+  .foot { margin-top: 2rem; color: var(--on-bg-soft); font-size: 0.875rem; } .foot a { color: var(--on-bg); display: inline-block; padding: 0.375rem 0.5rem 0.375rem 0; }
+  a.opt.solid { width: 100%; } .paper + .paper { margin-top: 1rem; }
+  [hidden] { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stamp.hit { animation: none; }
+    .opt:active { transform: none; }
+  }
+</style></head><body><main><h1>커피·디저트 뭐 먹지</h1><p class="lead">메뉴 1062개가 있어요. 못 고르겠으면 하나 뽑아 드릴게요.</p><a class="opt solid" href="../?k=cafe">커피·디저트에서 하나 뽑기</a><section class="paper"><h2 class="sub">AI가 답에서 이름을 댄 곳</h2><p class="note">가나다순이에요. 맛이나 판매 순위가 아니에요.</p><ul class="shops"><li><a href="https://www.genrank.com/ko-kr/e/%EA%B6%81%EC%A0%84%EC%A0%9C%EA%B3%BC">궁전제과</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%82%98%EB%AC%B4%EC%82%AC%EC%9D%B4%EB%A1%9C">나무사이로</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%82%98%ED%8F%B4%EB%A0%88%EC%98%B9%EC%A0%9C%EA%B3%BC%EC%A0%90">나폴레옹제과점</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%85%B8%ED%8B%B0%EB%93%9C">노티드</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%8D%94%EB%B2%A4%ED%8B%B0">더벤티</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%8D%98%ED%82%A8">던킨</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%8F%99%EC%96%91%EC%97%BC%EC%A0%84%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%EC%B9%B4%ED%8E%98">동양염전베이커리카페</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%94%94%EC%A0%80%ED%8A%B839">디저트39</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%9A%9C%EB%A0%88%EC%A5%AC%EB%A5%B4">뚜레쥬르</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%9A%9C%EC%A5%AC%EB%A3%A8-%EB%B9%B5%EB%8F%8C%EA%B0%80%EB%A7%88%EB%A7%88%EC%9D%84">뚜쥬루 빵돌가마마을</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%9E%91%EC%BD%A9%ED%8A%B8%EB%A0%88">랑콩트레</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%9F%B0%EB%8D%98-%EB%B2%A0%EC%9D%B4%EA%B8%80-%EB%AE%A4%EC%A7%80%EC%97%84">런던 베이글 뮤지엄</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%A1%A4%EB%A7%81%ED%95%80">롤링핀</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%A3%A8%EB%A6%AC%EC%BB%A4%ED%94%BC">루리커피</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%A3%A8%EB%B2%A0%EB%A5%B4-%EB%A1%9C%EC%8A%A4%ED%84%B0%EB%A6%AC">루베르 로스터리</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%A3%A8%EB%B8%8C%EB%A0%88%EB%93%9C">루브레드</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%A6%AC%EC%B9%98%EB%AA%AC%EB%93%9C-%EA%B3%BC%EC%9E%90%EC%A0%90">리치몬드 과자점</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%A6%AC%EC%B9%98%EB%AA%AC%EB%93%9C-%EA%B3%BC%EC%9E%90%EC%A0%90-%EC%84%B1%EC%82%B0%EB%B3%B8%EC%A0%90">리치몬드 과자점 성산본점</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%A6%AC%ED%8B%80%EC%95%A4%EB%A8%B8%EC%B9%98">리틀앤머치</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%A7%8C%EB%8F%99%EC%A0%9C%EA%B3%BC">만동제과</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%A7%98%EB%AA%A8%EC%8A%A4%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC">맘모스베이커리</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%A7%A4%EB%A8%B8%EB%93%9C%EC%9D%B5%EC%8A%A4%ED%94%84%EB%A0%88%EC%8A%A4">매머드익스프레스</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%A7%A4%EB%A8%B8%EB%93%9C%EC%BB%A4%ED%94%BC">매머드커피</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C">맥도날드</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%A7%A5%EC%B9%B4%ED%8E%98">맥카페</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%A9%94%EA%B0%80%EC%97%A0%EC%A7%80%EC%94%A8%EC%BB%A4%ED%94%BC">메가엠지씨커피</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%A9%94%EA%B0%80%EC%BB%A4%ED%94%BC">메가커피</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%AA%A8%EB%AA%A8%EC%8A%A4%EC%BB%A4%ED%94%BC">모모스커피</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%AC%B8%EC%A7%80%EB%A6%AC535">문지리535</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%B8%94%EB%A3%A8%EB%B3%B4%ED%8B%80">블루보틀</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%B9%8C%EB%A6%AC%EC%97%94%EC%A0%A4">빌리엔젤</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%B9%B5%EB%B0%B1%ED%99%94%EC%A0%90-%EC%B2%AD%EB%9D%BC%EC%A0%90">빵백화점 청라점</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EB%B9%BD%EB%8B%A4%EB%B0%A9">빽다방</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%82%BC%EC%86%A1%EB%B9%B5%EC%A7%91">삼송빵집</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%84%A4%EB%B9%99">설빙</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%84%B1%EC%8B%AC%EB%8B%B9">성심당</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%84%BC%ED%84%B0%EC%BB%A4%ED%94%BC">센터커피</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%84%BC%ED%84%B0%EC%BB%A4%ED%94%BC-%EC%84%9C%EC%B4%88">센터커피 서초</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4">스타벅스</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4-%EB%A6%AC%EC%A0%80%EB%B8%8C">스타벅스 리저브</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%8A%A4%ED%8C%85%ED%94%84%EB%A6%AC%EC%BB%A4%ED%94%BC%EC%9B%8D%EC%8A%A4">스팅프리커피웍스</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%95%84%ED%8B%B0%EC%A0%9C">아티제</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%95%88%EC%8A%A4%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC">안스베이커리</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%95%A0%EC%86%8C%EC%95%84%EC%86%8C%EA%B8%88%EB%B9%B5">애소아소금빵</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%95%A4%ED%8A%B8%EB%9F%AC%EC%82%AC%EC%9D%B4%ED%8A%B8-%ED%95%A9%EC%A0%95%EC%A0%90">앤트러사이트 합정점</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%95%A4%ED%8B%B0%EC%95%A4%EC%8A%A4">앤티앤스</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%96%B4%EB%8B%88%EC%96%B8-%EC%95%88%EA%B5%AD">어니언 안국</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%96%B4%EB%B0%98%EB%A6%ACst">어반리st</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%97%90%EC%9D%B4%EB%B0%94%EC%9A%B0%ED%8A%B8%EC%BB%A4%ED%94%BC">에이바우트커피</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%97%94%EC%A0%9C%EB%A6%AC%EB%84%88%EC%8A%A4">엔제리너스</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%97%98%EC%B9%B4%ED%8E%98-%EC%BB%A4%ED%94%BC-%EB%A1%9C%EC%8A%A4%ED%84%B0%EC%8A%A4">엘카페 커피 로스터스</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%98%A4%EB%A5%B4%EC%97%90%EB%A5%B4">오르에르</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%98%B5%EC%8A%A4">옵스</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%9A%B0%EC%8A%A4%EB%B8%94%EB%9E%91">우스블랑</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%9C%A0%EC%96%B4%ED%99%88%EC%BB%A4%ED%94%BC">유어홈커피</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%9D%98%EC%A0%95%EB%B6%80-%EC%95%84%EB%82%98%ED%82%A4%EC%95%84-anatkh">의정부 아나키아</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%9D%B4%EB%94%94%EC%95%BC">이디야</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%9D%B4%EC%84%B1%EB%8B%B9">이성당</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%9D%B4%ED%9D%A5%EC%9A%A9%EA%B3%BC%EC%9E%90%EC%A0%90">이흥용과자점</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%9F%9D%EB%B8%94%EB%9E%91%EC%A0%9C%EB%A6%AC">쟝블랑제리</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%B9%BC%EB%A6%AC%EC%98%A4%ED%8E%98">칼리오페</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%BB%A4%ED%94%BC%EB%A6%AC%EB%B8%8C%EB%A0%88">커피리브레</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%BB%A4%ED%94%BC%EC%84%A0%EC%83%9D%EB%A1%9C%EC%8A%A4%ED%84%B0%EB%A6%AC">커피선생로스터리</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%BB%B4%ED%8F%AC%EC%A6%88%EC%BB%A4%ED%94%BC">컴포즈커피</a></li><li><a href="https://www.genrank.com/ko-kr/e/%EC%BD%94%EB%A1%AC%EB%B0%A9%EC%A0%9C%EA%B3%BC">코롬방제과</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%94%BC%ED%81%AC%EB%A6%BC">크리스피크림</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%82%A4%EC%8A%A4%ED%86%A4%EC%8A%A4%ED%94%BC%EC%8B%9C%EC%A6%88-%EB%82%A8%EC%96%91%EC%A3%BC">키스톤스피시즈</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%83%90%EC%95%A4%ED%83%90%EC%8A%A4">탐앤탐스</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%83%9C%EA%B7%B9%EB%8B%B9">태극당</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%85%8C%EB%9D%BC%EB%A1%9C%EC%82%AC">테라로사</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%85%90%ED%8D%BC%EC%84%BC%ED%8A%B8%EC%8A%A4%ED%8E%98%EC%85%9C%ED%8B%B0%EC%BB%A4%ED%94%BC">텐퍼센트스페셜티커피</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%88%AC%EC%8D%B8">투썸</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%8C%8C%EB%A6%AC%EB%B0%94%EA%B2%8C%EB%9C%A8">파리바게뜨</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%8C%8C%EB%A6%AC%ED%81%AC%EB%9D%BC%EC%83%81-%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC-%EB%B8%8C%EB%9E%9C%EB%93%9C">파리크라상</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%8C%8C%EC%8A%A4%EC%BF%A0%EC%B0%8C">파스쿠찌</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%8F%AC%EB%A0%88%EC%8A%A4%ED%8A%B8-%EC%95%84%EC%9B%83%ED%8C%85%EC%8A%A4-%EC%9D%B8%EC%B2%9C-%EC%86%A1%EB%8F%84%EC%A0%90">포레스트 아웃팅스</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%8F%AC%EB%B9%88%EC%A6%88-%EB%A1%9C%EC%8A%A4%ED%84%B0%EB%A6%AC%EC%B9%B4%ED%8E%98">포빈즈 로스터리카페</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%8F%AC%EC%A7%80%ED%8B%B0%EB%B8%8C-%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4566">포지티브 스페이스566</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%8F%B4%EB%B0%94%EC%85%8B">폴바셋</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%8F%B4%EC%95%A4%ED%8F%B4%EB%A6%AC%EB%82%98">폴앤폴리나</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%92%8D%EB%85%84%EC%A0%9C%EA%B3%BC">풍년제과</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%94%84%EB%A1%AC%EB%8D%94%EB%8F%84%EC%9A%B0">프롬더도우</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%94%84%EB%A6%B3%EC%B8%A0-%EB%8F%84%ED%99%94%EC%A0%90">프릳츠 도화점</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%94%84%EB%A6%B3%EC%B8%A0-%EC%BB%A4%ED%94%BC">프릳츠 커피</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%94%8C%EB%9E%9C%ED%85%8C%EC%9D%B4%EC%85%98-%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC-%EC%B9%B4%ED%8E%98-%EA%B3%A0%EC%96%91">플랜테이션 베이커리 카페</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%94%8C%EB%9F%AC%EC%8A%A482">플러스82</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%94%8C%EB%A0%88%EC%9D%B8-%EB%B2%A0%EC%9D%B4%ED%81%AC%EC%83%B5">플레인 베이크샵</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%94%BD%EC%BD%94%EC%96%B4-%EB%A1%9C%EC%8A%A4%ED%84%B0%EC%8A%A4">픽코어 로스터스</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%95%98%EC%82%BC%EB%8F%99%EC%BB%A4%ED%94%BC">하삼동커피</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%95%98%EC%9A%B0%EC%8A%A4%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC-%EC%96%91%ED%8F%89">하우스베이커리</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%95%A0%EB%A6%AC%EC%8A%A4">할리스</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%95%B4%EB%B0%80%ED%99%94-%EC%8B%9C%ED%9D%A5-%EA%B1%B0%EB%B6%81%EC%84%AC">해밀화</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%99%8D%EC%A2%85%ED%9D%94%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC">홍종흔베이커리</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%99%94%EC%84%B1-404-%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC">화성 404 베이커리</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%99%A9%EB%82%A8%EB%B9%B5">황남빵</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%9D%AC%EC%99%80%EC%A0%9C%EA%B3%BC">희와제과</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%9E%88%EB%96%BC">히떼</a></li><li><a href="https://www.genrank.com/ko-kr/e/%ED%9E%88%EB%96%BC%EB%A1%9C%EC%8A%A4%ED%84%B0%EB%A6%AC-%EA%B4%91%EC%95%88%EC%A0%90">히떼로스터리 광안점</a></li></ul><p class="note">출처: <a href="https://www.genrank.com/ko-kr/c/places-cafes">GenRank.com 카페 및 베이커리</a>, 2026-12-27 측정 주</p></section><section class="paper"><h2 class="sub">커피·디저트 메뉴</h2><p class="names">아메리카노, 아이스 아메리카노, 카페라테, 바닐라 라테, 카푸치노, 카페모카, 캐러멜 마키아토, 에스프레소, 콜드브루, 플랫 화이트, 아인슈페너, 디카페인 커피, 드립 커피, 돌체 라테, 헤이즐넛 라테, 아포가토, 달고나 커피, 흑당 라테, 토피넛 라테, 오트 라테, 녹차, 말차 라테, 밀크티, 얼그레이 티, 캐모마일 티, 페퍼민트 티, 루이보스 티, 유자차, 레몬차, 생강차, 대추차, 쌍화차, 자몽 허니 블랙티, 복숭아 아이스티, 레모네이드, 자몽에이드, 청포도에이드, 딸기 라테, 고구마 라테, 핫초코, 미숫가루, 식혜, 오미자차, 매실차, 율무차, 콤부차, 딸기 스무디, 망고 스무디, 요거트 스무디, 밀크셰이크, 생과일 주스, 딸기 주스, 수박 주스, 토마토 주스, 오렌지 주스, 착즙 주스, 두유, 바나나 우유, 초코 우유, 콜라</p></section></main></body></html>

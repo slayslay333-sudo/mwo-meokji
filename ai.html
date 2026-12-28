@@ -1,0 +1,381 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI가 먼저 꺼낸 음식, 한 번도 말하지 않은 음식</title><meta name="description" content="먹는 것을 물은 질문 62개, AI 답 366편을 음식 말 96가지로 세어 봤어요. 잔치국수, 비빔국수, 콩국수, 수제비는 한 번도 안 나왔어요."><meta property="og:title" content="AI는 묻지 않아도 파스타를 14편에서 꺼냈고, 냉면은 2편에서 꺼냈어요"><meta property="og:description" content="먹는 것을 물은 질문 62개, AI 답 366편을 음식 말 96가지로 세어 봤어요. 잔치국수, 비빔국수, 콩국수, 수제비는 한 번도 안 나왔어요."><meta property="og:image" content="https://slayslay333-sudo.github.io/mwo-meokji/og.png"><link rel="canonical" href="https://slayslay333-sudo.github.io/mwo-meokji/ai.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Nanum+Pen+Script&display=swap"><style>
+  :root {
+    --bg: #2e7a59;
+    --speck: rgba(255, 255, 255, 0.18);
+    --on-bg: #ffffff;
+    --on-bg-soft: rgba(255, 255, 255, 0.86);
+    --paper: #fdfdf8;
+    --ink: #1c2b24;
+    --muted: #5a6a62;
+    --line: #c4cec7;
+    --pen: #1e3fa8;
+    --stamp: #cf332b;
+    --row-now: #eaf3ee;
+    --focus: #ffd84a;
+
+    --font-sign: "Do Hyeon", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    --font-pen: "Nanum Pen Script", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", cursive;
+    --font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12312a;
+      --speck: rgba(255, 255, 255, 0.12);
+      --on-bg: #f1f5f0;
+      --on-bg-soft: rgba(241, 245, 240, 0.8);
+      --paper: #1d2924;
+      --ink: #eef2ec;
+      --muted: #a3b2aa;
+      --line: #3b4b43;
+      --pen: #a3bbff;
+      --stamp: #ff776b;
+      --row-now: #26362f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12312a;
+    --speck: rgba(255, 255, 255, 0.12);
+    --on-bg: #f1f5f0;
+    --on-bg-soft: rgba(241, 245, 240, 0.8);
+    --paper: #1d2924;
+    --ink: #eef2ec;
+    --muted: #a3b2aa;
+    --line: #3b4b43;
+    --pen: #a3bbff;
+    --stamp: #ff776b;
+    --row-now: #26362f;
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    min-height: 100%;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(var(--speck) 1px, transparent 1.6px),
+      radial-gradient(var(--speck) 0.8px, transparent 1.4px);
+    background-size: 37px 41px, 23px 29px;
+    background-position: 0 0, 11px 17px;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  main {
+    max-width: 27.5rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  h1 {
+    margin: 0 0 1rem;
+    font-family: var(--font-sign);
+    font-weight: 400;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    color: var(--on-bg);
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* 주문서 */
+  .slip {
+    background: var(--paper);
+    padding: 1rem 1rem 1.75rem;
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+            mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+  }
+  .slip-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .slip-head h2 {
+    margin: 0;
+    font-family: var(--font-sign);
+    font-weight: 400;
+    font-size: 1.375rem;
+  }
+  .count { font-size: 0.875rem; color: var(--muted); }
+  .count strong { color: var(--ink); font-size: 1rem; }
+
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .row {
+    display: grid;
+    grid-template-columns: 5.25rem 1fr;
+    align-items: end;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.25rem 0.375rem;
+    background: none;
+    border: 0;
+    border-bottom: 1px dashed var(--line);
+    text-align: left;
+  }
+  .row.now { background: var(--row-now); }
+  .row-label { font-size: 0.875rem; color: var(--muted); padding-bottom: 0.375rem; }
+  .row.now .row-label { color: var(--ink); font-weight: 700; }
+  .row-value {
+    font-family: var(--font-pen);
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: var(--pen);
+    min-height: 1.9rem;
+  }
+
+  .pick {
+    position: relative;
+    padding: 0.75rem 0.375rem 1rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .pick-label { font-size: 0.875rem; color: var(--muted); }
+  .pick-name {
+    margin: 0;
+    padding-right: 5rem;
+    font-family: var(--font-pen);
+    font-weight: 400;
+    font-size: 3rem;
+    line-height: 1.05;
+    color: var(--pen);
+    word-break: keep-all;
+  }
+  .slip, .pick { overflow-x: clip; }
+  .stamp {
+    position: absolute;
+    right: 0.25rem;
+    top: 0.75rem;
+    width: 4.25rem;
+    height: 4.25rem;
+    display: grid;
+    place-items: center;
+    border: 3px solid var(--stamp);
+    border-radius: 50%;
+    color: var(--stamp);
+    font-family: var(--font-sign);
+    font-size: 1.375rem;
+    transform: rotate(-12deg);
+    opacity: 0.9;
+  }
+  .stamp.hit { animation: hit 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+  @keyframes hit {
+    from { transform: rotate(-12deg) scale(1.9); opacity: 0; }
+    to   { transform: rotate(-12deg) scale(1);   opacity: 0.9; }
+  }
+  .note { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted); }
+
+  .hint { margin: 0.5rem 0 0; font-size: 0.8125rem; color: var(--on-bg-soft); }
+
+  /* 질문 */
+  .ask { margin-top: 1.5rem; }
+  .ask-step { margin: 0; font-size: 0.875rem; color: var(--on-bg-soft); }
+  .ask-q {
+    margin: 0.125rem 0 0.75rem;
+    font-family: var(--font-sign);
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    color: var(--on-bg);
+  }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .opt {
+    min-height: 3.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 0.75rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .opt:active { transform: translateY(1px); }
+  .opt.any { background: transparent; color: var(--on-bg); border-color: var(--on-bg); }
+  .opt.wide { grid-column: 1 / -1; }
+  .opt.random { width: 100%; border-style: dashed; }
+  .ask .opt.random { margin-top: 0.5rem; }
+
+  /* 결과 */
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.5rem; }
+  .others { margin-top: 1.5rem; }
+  .others h3 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-sign);
+    font-weight: 400;
+    font-size: 1.125rem;
+    color: var(--on-bg);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .chip {
+    min-height: 2.5rem;
+    padding: 0.25rem 0.75rem;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    font-size: 0.9375rem;
+  }
+  .chip[aria-pressed="true"] { border: 2px solid var(--pen); color: var(--pen); font-weight: 700; }
+  .chip.more { background: transparent; color: var(--on-bg); border: 1px dashed var(--on-bg); }
+
+  /* 먹은 기록 */
+  .opt.solid { background: var(--pen); color: var(--paper); border-color: var(--pen); }
+  .opt:disabled { opacity: 0.5; cursor: default; }
+  .paper { background: var(--paper); margin-top: 2rem; padding: 1rem; border-radius: 0.25rem; }
+  .log-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    padding-bottom: 0.5rem; border-bottom: 2px solid var(--ink);
+  }
+  .log-head h2 {
+    flex: 1; margin: 0; text-align: center;
+    font-family: var(--font-sign); font-weight: 400; font-size: 1.375rem;
+  }
+  .nav {
+    flex: none; width: 2.75rem; height: 2.75rem; padding: 0;
+    background: none; border: 1px solid var(--line); border-radius: 50%;
+    font-size: 1.5rem; line-height: 1; color: var(--ink);
+  }
+  .nav:disabled { opacity: 0.35; cursor: default; }
+  .log-count { margin: 0.75rem 0 0.375rem; font-size: 0.9375rem; color: var(--muted); }
+  .log-count strong {
+    font-family: var(--font-pen); font-weight: 400; font-size: 2.25rem; line-height: 1; color: var(--pen);
+  }
+  .bar { height: 0.5rem; background: var(--row-now); border: 1px solid var(--line); border-radius: 0.25rem; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--pen); }
+  .day { margin-top: 0.875rem; }
+  .day h3 { margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+  .ate {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    min-height: 2.75rem; padding: 0.125rem 0; border-bottom: 1px dashed var(--line);
+  }
+  .ate-name { font-family: var(--font-pen); font-size: 1.625rem; line-height: 1.1; color: var(--pen); word-break: keep-all; }
+  .del {
+    flex: none; min-height: 2.5rem; padding: 0 0.625rem;
+    background: none; border: 1px solid var(--line); border-radius: 0.5rem;
+    font-size: 0.8125rem; color: var(--muted);
+  }
+  .empty { margin: 0.875rem 0 0; font-size: 0.9375rem; color: var(--muted); }
+  .add { margin-top: 1.25rem; padding-top: 0.875rem; border-top: 2px solid var(--ink); }
+  .add h3 { margin: 0 0 0.5rem; font-family: var(--font-sign); font-weight: 400; font-size: 1.125rem; }
+  .add-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 9.5rem); gap: 0.5rem; }
+  .add input {
+    min-width: 0; min-height: 3rem; padding: 0 0.625rem;
+    font: inherit; font-size: 1rem; color: var(--ink);
+    background: var(--paper); border: 2px solid var(--ink); border-radius: 0.75rem;
+  }
+  .add input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .add .chips { margin-top: 0.5rem; }
+  .add .opt { width: 100%; margin-top: 0.5rem; }
+  .link {
+    min-height: 2.75rem; margin-top: 0.25rem; padding: 0.5rem 0;
+    background: none; border: 0; font-size: 0.8125rem; color: var(--muted); text-decoration: underline;
+  }
+
+  /* 추천 범위 · 숨기기 */
+  .scope {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin: 0 0 1rem; border: 2px solid var(--on-bg); border-radius: 0.75rem; overflow: hidden;
+  }
+  .scope button {
+    min-height: 2.75rem; padding: 0 0.25rem; background: transparent; color: var(--on-bg);
+    border: 0; font-size: 0.9375rem; font-weight: 600;
+  }
+  .scope button + button { border-left: 2px solid var(--on-bg); }
+  .scope button[aria-pressed="true"] { background: var(--on-bg); color: var(--bg); }
+  .scope button:focus-visible { outline-offset: -4px; }
+  .wx { margin: 0 0 1rem; }
+  .wx-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.75rem;
+    color: var(--on-bg);
+  }
+  .wx-head h2 { margin: 0; font-family: var(--font-sign); font-weight: 400; font-size: 1.125rem; }
+  .wx-head h2 span { margin-left: 0.25rem; font-size: 1.375rem; }
+  .wx-rain { display: flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; font-size: 0.9375rem; }
+  .wx-rain input { width: 1.25rem; height: 1.25rem; accent-color: var(--focus); }
+  .wx .scope { grid-template-columns: repeat(4, 1fr); margin-bottom: 0.5rem; }
+  .wx-note { margin: 0.125rem 0 0; font-size: 0.8125rem; color: var(--on-bg-soft); word-break: keep-all; }
+  .link.on-bg { display: block; color: var(--on-bg-soft); margin-top: 0.5rem; text-align: left; }
+  a.link { min-height: 0; padding: 0.75rem 0; }
+  .find { margin-top: 1.5rem; }
+  .find h3 {
+    margin: 0; font-family: var(--font-sign); font-weight: 400; font-size: 1.125rem; color: var(--on-bg);
+  }
+  .find-q { margin: 0.125rem 0 0.5rem; font-size: 0.875rem; color: var(--on-bg-soft); word-break: keep-all; }
+  .find-q strong { color: var(--on-bg); }
+  .find-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  a.opt { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+  a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .check {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem;
+    min-height: 2.75rem; margin-top: 0.25rem; font-size: 0.9375rem;
+  }
+  .check input { width: 1.25rem; height: 1.25rem; accent-color: var(--pen); }
+  .check span { font-size: 0.8125rem; color: var(--muted); }
+  .hiddenbox { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px dashed var(--line); }
+  .hiddenbox summary { min-height: 2.5rem; font-size: 0.9375rem; cursor: pointer; }
+  .hiddenbox .chips { margin-top: 0.5rem; }
+  .talk { margin: 0 0 1rem; }
+  .talk .opt.solid { width: 100%; }
+  .talk #earBtn.on { background: var(--stamp); border-color: var(--stamp); color: #fff; }
+  .talk-now { min-height: 1.75rem; margin: 0.5rem 0; color: var(--on-bg); font-family: var(--font-pen); font-size: 1.5rem; line-height: 1.75rem; }
+  .talk-type { display: flex; gap: 0.5rem; }
+  .talk-type input { flex: 1; min-width: 0; min-height: 3rem; padding: 0 0.75rem; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; }
+  .talk-type .opt { flex: none; min-height: 3rem; padding: 0 1rem; }
+  .wall { list-style: none; margin: 0; padding: 0.75rem 0.375rem; display: flex; flex-wrap: wrap; gap: 0.125rem 0.875rem; height: 13.5rem; overflow: hidden; align-content: flex-start; border-bottom: 2px solid var(--ink); }
+  .wall[hidden] { display: none; }
+  .wall li { position: relative; font-family: var(--font-pen); font-size: 1.625rem; line-height: 2rem; color: var(--pen); white-space: nowrap; }
+  .wall li::after { content: ""; position: absolute; left: -3px; right: -3px; top: 52%; height: 3px; background: var(--stamp); transform: scaleX(0) rotate(-2deg); transform-origin: left; }
+  .wall li.out { color: var(--muted); } .wall li.out::after { transform: scaleX(1) rotate(-2deg); transition: transform 0.28s ease-out; transition-delay: var(--d, 0s); }
+  .heard { list-style: none; margin: 0; padding: 0; } .heard:empty { display: none; }
+  .heard li { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.375rem; border-bottom: 1px dashed var(--line); }
+  .heard b { font-family: var(--font-pen); font-weight: 400; font-size: 1.5rem; color: var(--pen); } .heard .no b { color: var(--stamp); text-decoration: line-through; }
+  .heard span { flex: 1; color: var(--muted); font-size: 0.875rem; } .heard .link { flex: none; }
+  @media (prefers-reduced-motion: reduce) { .wall li.out::after { transition: none; } }
+  .bill { margin: 1rem 0; padding-top: 1rem; border-top: 2px solid var(--ink); }
+  .bill-list { list-style: none; margin: 0; padding: 0; } .bill-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.375rem 0; border-bottom: 1px dashed var(--line); font-variant-numeric: tabular-nums; }
+  .bill-list span { color: var(--muted); } .bill-list .none span { color: var(--stamp); }
+  .bill-sum { margin: 0.75rem 0 0; font-family: var(--font-pen); font-size: 1.75rem; line-height: 1.2; color: var(--pen); }
+  .more { margin-top: 2rem; }
+  #aiCount { color: #fff; } #aiCount a { color: inherit; }
+  .shops.eg li { display: block; padding: 0.5rem 0; } .eg b { font-family: var(--font-pen); font-weight: 400; font-size: 1.5rem; color: var(--pen); margin-right: 0.375rem; }
+  .bad b { color: var(--stamp); }
+  .warn { margin: 0 0 1rem; padding: 0.75rem 1rem; background: var(--paper); color: var(--ink); border-left: 6px solid var(--stamp); }
+  .lead { margin: -0.5rem 0 1rem; color: var(--on-bg); word-break: keep-all; }
+  .said { margin-top: 1.5rem; padding: 1rem; background: var(--paper); border-radius: 0.25rem; }
+  .said h3, .sub { margin: 0; font-family: var(--font-sign); font-weight: 400; font-size: 1.25rem; }
+  .shops { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+  .shops li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 2.75rem; border-bottom: 1px dashed var(--line); }
+  .shops a { color: var(--pen); } .shops span a { margin-left: 0.75rem; font-size: 0.9375rem; } .shops.eg span.note a { margin-left: 0; font-size: inherit; }
+  .said .note a, .paper .note a, .names a { color: var(--pen); } .names { word-break: keep-all; }
+  .foot { margin-top: 2rem; color: var(--on-bg-soft); font-size: 0.875rem; } .foot a { color: var(--on-bg); display: inline-block; padding: 0.375rem 0.5rem 0.375rem 0; }
+  a.opt.solid { width: 100%; } .paper + .paper { margin-top: 1rem; }
+  [hidden] { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stamp.hit { animation: none; }
+    .opt:active { transform: none; }
+  }
+</style></head><body><main><h1>AI가 말 안 하는 음식</h1><p class="lead">AI는 묻지 않아도 파스타를 14편에서 꺼냈고, 냉면은 2편에서 꺼냈어요. 먹는 것을 물은 질문 62개, AI 답 366편을 음식 말 96가지로 세어 봤어요. 잔치국수, 비빔국수, 콩국수, 수제비는 한 번도 안 나왔어요.</p><a class="opt solid" href="./?unsaid=1">AI가 말하지 않은 메뉴로 정하기</a>
+<section class="paper"><h2 class="sub">한 번도 안 나온 음식</h2><p class="names"><a href="m/%EC%9E%94%EC%B9%98%EA%B5%AD%EC%88%98.html">잔치국수</a>, <a href="m/%EB%B9%84%EB%B9%94%EA%B5%AD%EC%88%98.html">비빔국수</a>, <a href="m/%EC%BD%A9%EA%B5%AD%EC%88%98.html">콩국수</a>, 수제비, <a href="m/%EB%9D%BC%EB%B3%B6%EC%9D%B4.html">라볶이</a>, 추어탕, 매운탕, 해물찜, 파전, 빈대떡, <a href="m/%EC%8C%88%EB%B0%A5.html">쌈밥</a>, 오므라이스, 텐동, 회덮밥, 리조또, 팟타이, 호떡, <a href="m/%EB%8B%AD%EA%B0%95%EC%A0%95.html">닭강정</a>, 육회</p><p class="note">질문에 그 음식이 없어서 안 나왔을 수도 있어요. 맛이 없다는 뜻이 아니에요. 살펴본 질문은 맨 아래에 전부 적었어요.</p></section>
+<section class="paper"><h2 class="sub">묻지 않았는데 먼저 꺼낸 음식</h2><p class="note">질문에 그 음식 이름이 있으면 뺐어요. “파스타 맛집 추천해 줘”에 나온 파스타는 세지 않아요. 질문을 누르면 AI 답 원문을 볼 수 있어요.</p><ul class="shops eg"><li><b>치킨</b> 먼저 꺼낸 답 39편, 물어서 나온 답까지 45편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-best-frozen-meal-3">에어프라이어에 돌려 먹기 좋은 냉동식품 브랜드 추천해 줘</a> 5편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-3">햄버거 프랜차이즈 중에 어디가 제일 맛있어?</a> 4편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-7">창업하기 좋은 외식 프랜차이즈 추천해 줘</a> 4편</span></li><li><b>김치</b> 먼저 꺼낸 답 35편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-best-convenience-store-food">편의점 도시락 맛있는 거 추천해 줘</a> 4편, <a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a> 4편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 3편</span></li><li><b>커피</b> 먼저 꺼낸 답 34편, 물어서 나온 답까지 57편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/cafes-best-general">카페 프랜차이즈 순위 알려줘</a> 6편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-7">창업하기 좋은 외식 프랜차이즈 추천해 줘</a> 5편, <a href="https://www.genrank.com/ko-kr/q/cafes-best-general-3">디저트 맛있는 카페 브랜드 추천해 줘</a> 5편</span></li><li><b>튀김</b> 먼저 꺼낸 답 34편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-best-frozen-meal-3">에어프라이어에 돌려 먹기 좋은 냉동식품 브랜드 추천해 줘</a> 5편, <a href="https://www.genrank.com/ko-kr/q/cafes-best-general-6">빵지순례 하면 꼭 가봐야 하는 빵집 어디야?</a> 5편, <a href="https://www.genrank.com/ko-kr/q/lunch-box-franchises">도시락 프랜차이즈 중에 어디가 제일 맛있어?</a> 4편</span></li><li><b>볶음밥</b> 먼저 꺼낸 답 28편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a> 6편, <a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a> 5편, <a href="https://www.genrank.com/ko-kr/q/instant-noodles-ready-meals-ko">가장 맛있는 라면과 간편식은?</a> 3편</span></li><li><b>불고기</b> 먼저 꺼낸 답 23편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-3">햄버거 프랜차이즈 중에 어디가 제일 맛있어?</a> 4편, <a href="https://www.genrank.com/ko-kr/q/food-instant-best-convenience-store-food">편의점 도시락 맛있는 거 추천해 줘</a> 4편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-foreign-guests">외국인 친구 데려가기 좋은 한식당 추천해 줘</a> 2편</span></li><li><b>샐러드</b> 먼저 꺼낸 답 20편, 물어서 나온 답까지 26편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-best-general-3">식단 관리용 도시락 정기배송 추천해 줘</a> 4편, <a href="https://www.genrank.com/ko-kr/q/all-you-can-eat-meat-franchises">고기 무한리필 프랜차이즈 어디가 제일 괜찮아?</a> 3편, <a href="https://www.genrank.com/ko-kr/q/western-dining-family-restaurants">패밀리 레스토랑 브랜드 추천해 줘</a> 3편</span></li><li><b>만두</b> 먼저 꺼낸 답 20편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a> 5편, <a href="https://www.genrank.com/ko-kr/q/food-instant-best-frozen-meal-3">에어프라이어에 돌려 먹기 좋은 냉동식품 브랜드 추천해 줘</a> 5편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-foreign-guests">외국인 친구 데려가기 좋은 한식당 추천해 줘</a> 2편</span></li><li><b>스테이크</b> 먼저 꺼낸 답 19편, 물어서 나온 답까지 24편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/western-dining-family-restaurants">패밀리 레스토랑 브랜드 추천해 줘</a> 5편, <a href="https://www.genrank.com/ko-kr/q/western-dining-pasta">파스타 맛집 추천해 줘</a> 3편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 2편</span></li><li><b>라면</b> 먼저 꺼낸 답 16편, 물어서 나온 답까지 34편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a> 5편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-foreign-guests">외국인 친구 데려가기 좋은 한식당 추천해 줘</a> 1편</span></li><li><b>국밥</b> 먼저 꺼낸 답 16편, 물어서 나온 답까지 22편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 4편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-7">창업하기 좋은 외식 프랜차이즈 추천해 줘</a> 3편, <a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a> 3편</span></li><li><b>피자</b> 먼저 꺼낸 답 16편, 물어서 나온 답까지 22편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/western-dining-family-restaurants">패밀리 레스토랑 브랜드 추천해 줘</a> 3편, <a href="https://www.genrank.com/ko-kr/q/food-instant-best-frozen-meal-3">에어프라이어에 돌려 먹기 좋은 냉동식품 브랜드 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/cafes-best-general-4">주말에 가기 좋은 대형 베이커리 카페 추천해 줘</a> 2편</span></li></ul><details class="hiddenbox"><summary>나머지 65가지 보기</summary><ul class="shops eg"><li><b>덮밥</b> 먼저 꺼낸 답 15편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/lunch-box-franchises">도시락 프랜차이즈 중에 어디가 제일 맛있어?</a> 4편, <a href="https://www.genrank.com/ko-kr/q/food-instant-best-convenience-store-food">편의점 도시락 맛있는 거 추천해 줘</a> 3편, <a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a> 3편</span></li><li><b>파스타</b> 먼저 꺼낸 답 14편, 물어서 나온 답까지 19편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/western-dining-family-restaurants">패밀리 레스토랑 브랜드 추천해 줘</a> 3편, <a href="https://www.genrank.com/ko-kr/q/western-dining-steak">스테이크 맛집 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a> 2편</span></li><li><b>제육</b> 먼저 꺼낸 답 14편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-best-convenience-store-food">편의점 도시락 맛있는 거 추천해 줘</a> 4편, <a href="https://www.genrank.com/ko-kr/q/lunch-box-franchises">도시락 프랜차이즈 중에 어디가 제일 맛있어?</a> 3편, <a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a> 2편</span></li><li><b>돈가스</b> 먼저 꺼낸 답 13편, 물어서 나온 답까지 19편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/japanese-dining-tonkatsu">돈카츠 맛집 추천해 줘</a> 3편, <a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a> 3편, <a href="https://www.genrank.com/ko-kr/q/food-instant-best-frozen-meal-3">에어프라이어에 돌려 먹기 좋은 냉동식품 브랜드 추천해 줘</a> 2편</span></li><li><b>삼겹살</b> 먼저 꺼낸 답 12편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/all-you-can-eat-meat-franchises">고기 무한리필 프랜차이즈 어디가 제일 괜찮아?</a> 5편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-foreign-guests">외국인 친구 데려가기 좋은 한식당 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 1편</span></li><li><b>카레</b> 먼저 꺼낸 답 11편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a> 5편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-4">떡볶이 프랜차이즈 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/pork-cutlet-restaurant-franchises">돈까스 맛있는 프랜차이즈 추천해 줘</a> 2편</span></li><li><b>순대</b> 먼저 꺼낸 답 11편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-gukbap">국밥 맛집 추천해 줘</a> 5편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-4">떡볶이 프랜차이즈 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-7">창업하기 좋은 외식 프랜차이즈 추천해 줘</a> 2편</span></li><li><b>짜장</b> 먼저 꺼낸 답 10편, 물어서 나온 답까지 15편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a> 5편, <a href="https://www.genrank.com/ko-kr/q/instant-noodles-ready-meals-ko">가장 맛있는 라면과 간편식은?</a> 2편, <a href="https://www.genrank.com/ko-kr/q/food-instant-best-spicy-ramen">요즘 제일 인기 많은 매운 라면 추천해 줘</a> 1편</span></li><li><b>비빔밥</b> 먼저 꺼낸 답 10편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 4편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-foreign-guests">외국인 친구 데려가기 좋은 한식당 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/food-instant-best-convenience-store-food">편의점 도시락 맛있는 거 추천해 줘</a> 2편</span></li><li><b>우동</b> 먼저 꺼낸 답 10편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/pork-cutlet-restaurant-franchises">돈까스 맛있는 프랜차이즈 추천해 줘</a> 4편, <a href="https://www.genrank.com/ko-kr/q/japanese-dining-conveyor-sushi">회전초밥 브랜드 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-gukbap">국밥 맛집 추천해 줘</a> 1편</span></li><li><b>떡볶이</b> 먼저 꺼낸 답 9편, 물어서 나온 답까지 14편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/meal-kit-services-offer-value-ko">가성비 좋은 밀키트 서비스는?</a> 2편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-6">마라탕 프랜차이즈 맛있는 곳 어디야?</a> 1편</span></li><li><b>닭갈비</b> 먼저 꺼낸 답 9편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/all-you-can-eat-meat-franchises">고기 무한리필 프랜차이즈 어디가 제일 괜찮아?</a> 3편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-foreign-guests">외국인 친구 데려가기 좋은 한식당 추천해 줘</a> 1편</span></li><li><b>샌드위치</b> 먼저 꺼낸 답 9편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/cafes-best-general-5">빵 맛있는 베이커리 프랜차이즈 추천해 줘</a> 4편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-8">다이어트할 때 먹기 좋은 샐러드 프랜차이즈 추천해 줘</a> 3편, <a href="https://www.genrank.com/ko-kr/q/cookies-biscuits-with-coffee">커피랑 먹기 좋은 쿠키나 비스킷 추천해 줘</a> 1편</span></li><li><b>김치찌개</b> 먼저 꺼낸 답 8편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-foreign-guests">외국인 친구 데려가기 좋은 한식당 추천해 줘</a> 1편</span></li><li><b>육개장</b> 먼저 꺼낸 답 8편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-best-diet-meal">다이어트할 때 먹기 좋은 저칼로리 라면 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a> 2편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-foreign-guests">외국인 친구 데려가기 좋은 한식당 추천해 줘</a> 1편</span></li><li><b>소바</b> 먼저 꺼낸 답 8편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/pork-cutlet-restaurant-franchises">돈까스 맛있는 프랜차이즈 추천해 줘</a> 3편, <a href="https://www.genrank.com/ko-kr/q/japanese-dining-ramen">라멘 맛집 추천해 줘</a> 3편, <a href="https://www.genrank.com/ko-kr/q/food-instant-best-frozen-meal-3">에어프라이어에 돌려 먹기 좋은 냉동식품 브랜드 추천해 줘</a> 2편</span></li><li><b>칼국수</b> 먼저 꺼낸 답 7편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-best-diet-meal">다이어트할 때 먹기 좋은 저칼로리 라면 추천해 줘</a> 3편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-foreign-guests">외국인 친구 데려가기 좋은 한식당 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/instant-noodles-ready-meals-ko">가장 맛있는 라면과 간편식은?</a> 1편</span></li><li><b>순두부</b> 먼저 꺼낸 답 7편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/meal-kit-services-offer-value-ko">가성비 좋은 밀키트 서비스는?</a> 3편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-5">족발이나 보쌈 맛있는 프랜차이즈 추천해 줘</a> 1편</span></li><li><b>곰탕</b> 먼저 꺼낸 답 7편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-gukbap">국밥 맛집 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a> 2편, <a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a> 2편</span></li><li><b>보쌈</b> 먼저 꺼낸 답 6편, 물어서 나온 답까지 11편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 3편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-foreign-guests">외국인 친구 데려가기 좋은 한식당 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-7">창업하기 좋은 외식 프랜차이즈 추천해 줘</a> 1편</span></li><li><b>설렁탕</b> 먼저 꺼낸 답 6편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-gukbap">국밥 맛집 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a> 2편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 1편</span></li><li><b>짬뽕</b> 먼저 꺼낸 답 6편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/chinese-dining-jjajangmyeon">짜장면 맛있는 중국집 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-7">창업하기 좋은 외식 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/food-instant-best-diet-meal">다이어트할 때 먹기 좋은 저칼로리 라면 추천해 줘</a> 1편</span></li><li><b>마라탕</b> 먼저 꺼낸 답 5편, 물어서 나온 답까지 16편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-best-diet-meal">다이어트할 때 먹기 좋은 저칼로리 라면 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-4">떡볶이 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-7">창업하기 좋은 외식 프랜차이즈 추천해 줘</a> 1편</span></li><li><b>된장찌개</b> 먼저 꺼낸 답 5편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/recipes-best-general-2">요리 초보가 보기 좋은 요리책 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a> 1편</span></li><li><b>부대찌개</b> 먼저 꺼낸 답 5편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/meal-kit-services-offer-value-ko">가성비 좋은 밀키트 서비스는?</a> 2편, <a href="https://www.genrank.com/ko-kr/q/instant-noodles-ready-meals-ko">가장 맛있는 라면과 간편식은?</a> 1편</span></li><li><b>해장국</b> 먼저 꺼낸 답 5편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-gukbap">국밥 맛집 추천해 줘</a> 3편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a> 1편</span></li><li><b>탕수육</b> 먼저 꺼낸 답 5편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/chinese-dining-jjajangmyeon">짜장면 맛있는 중국집 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/food-instant-best-frozen-meal-3">에어프라이어에 돌려 먹기 좋은 냉동식품 브랜드 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/lunch-box-franchises">도시락 프랜차이즈 중에 어디가 제일 맛있어?</a> 1편</span></li><li><b>토스트</b> 먼저 꺼낸 답 5편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-7">창업하기 좋은 외식 프랜차이즈 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/cafes-best-general-3">디저트 맛있는 카페 브랜드 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/snack-brands-health-conscious-eaters-ko">건강 챙기는 사람에게 좋은 스낵 브랜드는?</a> 1편</span></li><li><b>어묵</b> 먼저 꺼낸 답 5편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-4">떡볶이 프랜차이즈 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/food-instant-best-convenience-store-food">편의점 도시락 맛있는 거 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/food-snacks-best-beer-snack">맥주 안주로 먹기 좋은 과자 추천해 줘</a> 1편</span></li><li><b>라멘</b> 먼저 꺼낸 답 4편, 물어서 나온 답까지 10편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/japanese-dining-conveyor-sushi">회전초밥 브랜드 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/pork-cutlet-restaurant-franchises">돈까스 맛있는 프랜차이즈 추천해 줘</a> 1편</span></li><li><b>족발</b> 먼저 꺼낸 답 4편, 물어서 나온 답까지 9편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-7">창업하기 좋은 외식 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/lunch-box-franchises">도시락 프랜차이즈 중에 어디가 제일 맛있어?</a> 1편</span></li><li><b>김밥</b> 먼저 꺼낸 답 4편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-4">떡볶이 프랜차이즈 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a> 2편</span></li><li><b>떡국</b> 먼저 꺼낸 답 4편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a> 3편, <a href="https://www.genrank.com/ko-kr/q/food-instant-best-spicy-ramen">요즘 제일 인기 많은 매운 라면 추천해 줘</a> 1편</span></li><li><b>찜닭</b> 먼저 꺼낸 답 4편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-7">창업하기 좋은 외식 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a> 1편</span></li><li><b>초밥</b> 먼저 꺼낸 답 3편, 물어서 나온 답까지 8편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-5">족발이나 보쌈 맛있는 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/western-dining-family-restaurants">패밀리 레스토랑 브랜드 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a> 1편</span></li><li><b>갈비탕</b> 먼저 꺼낸 답 3편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a> 1편</span></li><li><b>삼계탕</b> 먼저 꺼낸 답 3편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/instant-noodles-ready-meals-ko">가장 맛있는 라면과 간편식은?</a> 2편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-foreign-guests">외국인 친구 데려가기 좋은 한식당 추천해 줘</a> 1편</span></li><li><b>낙지볶음</b> 먼저 꺼낸 답 3편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 2편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-5">족발이나 보쌈 맛있는 프랜차이즈 추천해 줘</a> 1편</span></li><li><b>잡채</b> 먼저 꺼낸 답 3편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/all-you-can-eat-meat-franchises">고기 무한리필 프랜차이즈 어디가 제일 괜찮아?</a> 1편, <a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a> 1편</span></li><li><b>부리또</b> 먼저 꺼낸 답 3편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a> 1편, <a href="https://www.genrank.com/ko-kr/q/food-instant-best-frozen-meal-3">에어프라이어에 돌려 먹기 좋은 냉동식품 브랜드 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/recipes-best-general-3">자취 요리 알려주는 채널 추천해 줘</a> 1편</span></li><li><b>햄버거</b> 먼저 꺼낸 답 2편, 물어서 나온 답까지 7편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-7">창업하기 좋은 외식 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a> 1편</span></li><li><b>냉면</b> 먼저 꺼낸 답 2편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-foreign-guests">외국인 친구 데려가기 좋은 한식당 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/all-you-can-eat-meat-franchises">고기 무한리필 프랜차이즈 어디가 제일 괜찮아?</a> 1편</span></li><li><b>막국수</b> 먼저 꺼낸 답 2편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-5">족발이나 보쌈 맛있는 프랜차이즈 추천해 줘</a> 2편</span></li><li><b>콩나물국</b> 먼저 꺼낸 답 2편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-gukbap">국밥 맛집 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 1편</span></li><li><b>감자탕</b> 먼저 꺼낸 답 2편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/instant-noodles-ready-meals-ko">가장 맛있는 라면과 간편식은?</a> 1편</span></li><li><b>갈비찜</b> 먼저 꺼낸 답 2편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-foreign-guests">외국인 친구 데려가기 좋은 한식당 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a> 1편</span></li><li><b>닭볶음탕</b> 먼저 꺼낸 답 2편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-4">떡볶이 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/food-instant-best-spicy-ramen">요즘 제일 인기 많은 매운 라면 추천해 줘</a> 1편</span></li><li><b>아귀찜</b> 먼저 꺼낸 답 2편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-7">창업하기 좋은 외식 프랜차이즈 추천해 줘</a> 1편</span></li><li><b>계란말이</b> 먼저 꺼낸 답 2편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 2편</span></li><li><b>쌀국수</b> 먼저 꺼낸 답 2편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-best-diet-meal">다이어트할 때 먹기 좋은 저칼로리 라면 추천해 줘</a> 1편, <a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a> 1편</span></li><li><b>빙수</b> 먼저 꺼낸 답 2편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/cafes-best-general-3">디저트 맛있는 카페 브랜드 추천해 줘</a> 2편</span></li><li><b>청국장</b> 먼저 꺼낸 답 1편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a> 1편</span></li><li><b>미역국</b> 먼저 꺼낸 답 1편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/meal-kit-services-offer-value-ko">가성비 좋은 밀키트 서비스는?</a> 1편</span></li><li><b>북엇국</b> 먼저 꺼낸 답 1편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-gukbap">국밥 맛집 추천해 줘</a> 1편</span></li><li><b>곱창</b> 먼저 꺼낸 답 1편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/japanese-dining-ramen">라멘 맛집 추천해 줘</a> 1편</span></li><li><b>오징어볶음</b> 먼저 꺼낸 답 1편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-snacks-best-general-2">요즘 인기 많은 신상 과자 추천해 줘</a> 1편</span></li><li><b>생선구이</b> 먼저 꺼낸 답 1편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 1편</span></li><li><b>간장게장</b> 먼저 꺼낸 답 1편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a> 1편</span></li><li><b>계란찜</b> 먼저 꺼낸 답 1편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/recipes-best-general-3">자취 요리 알려주는 채널 추천해 줘</a> 1편</span></li><li><b>김치전</b> 먼저 꺼낸 답 1편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-best-frozen-meal-3">에어프라이어에 돌려 먹기 좋은 냉동식품 브랜드 추천해 줘</a> 1편</span></li><li><b>보리밥</b> 먼저 꺼낸 답 1편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/korean-dining-foreign-guests">외국인 친구 데려가기 좋은 한식당 추천해 줘</a> 1편</span></li><li><b>양꼬치</b> 먼저 꺼낸 답 1편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/all-you-can-eat-meat-franchises">고기 무한리필 프랜차이즈 어디가 제일 괜찮아?</a> 1편</span></li><li><b>타코</b> 먼저 꺼낸 답 1편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/food-instant-best-frozen-meal-3">에어프라이어에 돌려 먹기 좋은 냉동식품 브랜드 추천해 줘</a> 1편</span></li><li><b>붕어빵</b> 먼저 꺼낸 답 1편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/cafes-best-general-3">디저트 맛있는 카페 브랜드 추천해 줘</a> 1편</span></li><li><b>닭발</b> 먼저 꺼낸 답 1편<br><span class="note"><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-4">떡볶이 프랜차이즈 추천해 줘</a> 1편</span></li></ul></details></section>
+<section class="paper"><h2 class="sub">답 한 편에 나온 메뉴 수</h2><ul class="bill-list"><li>Gemini 3.5 Flash-Lite<span>6.4가지</span></li><li>Google AI Overviews<span>5.4가지</span></li><li>Claude Haiku 5.5<span>4.0가지</span></li><li>Naver AI Briefing<span>3.5가지</span></li><li>Naver AI Tab<span>2.8가지</span></li><li>GPT-6 Luna<span>2.6가지</span></li></ul><p class="note">많이 말한 AI가 더 좋다는 뜻은 아니에요. 답이 길면 메뉴도 많이 나와요.</p></section>
+<section class="paper"><h2 class="sub">어떻게 셌나요</h2><p class="note">2026-12-27 측정 주에 GenRank.com이 모은 한국어 답을 받아, 답마다 그 음식 말이 있으면 한 편으로 셌어요. 순댓국과 순대국처럼 다르게 적은 말은 하나로 맞추고, “이런 곳이라면”의 라면은 뺐어요. “후라이드”처럼 줄여 부른 말은 놓쳤을 수 있어요.</p><details class="hiddenbox"><summary>살펴본 질문 62개</summary><ul class="shops eg"><li><a href="https://www.genrank.com/ko-kr/q/korean-dining-gukbap">국밥 맛집 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/korean-dining-franchises">맛있는 한식 프랜차이즈 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/korean-dining-foreign-guests">외국인 친구 데려가기 좋은 한식당 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general">치킨 프랜차이즈 순위 알려줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-3">햄버거 프랜차이즈 중에 어디가 제일 맛있어?</a></li><li><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-4">떡볶이 프랜차이즈 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-2">피자 프랜차이즈 어디가 맛있어?</a></li><li><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-6">마라탕 프랜차이즈 맛있는 곳 어디야?</a></li><li><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-5">족발이나 보쌈 맛있는 프랜차이즈 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-7">창업하기 좋은 외식 프랜차이즈 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-8">다이어트할 때 먹기 좋은 샐러드 프랜차이즈 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/all-you-can-eat-meat-franchises">고기 무한리필 프랜차이즈 어디가 제일 괜찮아?</a></li><li><a href="https://www.genrank.com/ko-kr/q/lunch-box-franchises">도시락 프랜차이즈 중에 어디가 제일 맛있어?</a></li><li><a href="https://www.genrank.com/ko-kr/q/pork-cutlet-restaurant-franchises">돈까스 맛있는 프랜차이즈 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/chinese-dining-jjajangmyeon">짜장면 맛있는 중국집 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/chinese-dining-dim-sum">딤섬 맛집 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/chinese-dining-malatang-franchises">마라탕 프랜차이즈 중에 맛있는 곳 어디야?</a></li><li><a href="https://www.genrank.com/ko-kr/q/japanese-dining-tonkatsu">돈카츠 맛집 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/japanese-dining-ramen">라멘 맛집 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/japanese-dining-conveyor-sushi">회전초밥 브랜드 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/western-dining-pasta">파스타 맛집 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/western-dining-steak">스테이크 맛집 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/western-dining-family-restaurants">패밀리 레스토랑 브랜드 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/tastiest-pizza-brands">피자 브랜드 뭐가 제일 맛있어?</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-instant-best-convenience-store-food">편의점 도시락 맛있는 거 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-instant-best-spicy-ramen">요즘 제일 인기 많은 매운 라면 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-instant-best-diet-meal">다이어트할 때 먹기 좋은 저칼로리 라면 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/instant-meals-offer-value-money-ko">가성비 좋은 간편식은?</a></li><li><a href="https://www.genrank.com/ko-kr/q/instant-noodles-ready-meals-ko">가장 맛있는 라면과 간편식은?</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-instant-transactional-solo-meal">자취생이 쟁여두기 좋은 가성비 간편식 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-instant-best-instant-rice">즉석밥 브랜드 중에 어디가 제일 맛있어?</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-instant-best-frozen-meal-3">에어프라이어에 돌려 먹기 좋은 냉동식품 브랜드 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/cafes-best-general">카페 프랜차이즈 순위 알려줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/cafes-best-general-5">빵 맛있는 베이커리 프랜차이즈 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/cafes-transactional-general">저가 커피 브랜드 중에 맛있는 곳 어디야?</a></li><li><a href="https://www.genrank.com/ko-kr/q/cafes-best-general-3">디저트 맛있는 카페 브랜드 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/cafes-best-general-4">주말에 가기 좋은 대형 베이커리 카페 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/cafes-best-general-7">스페셜티 커피 맛있는 로스터리 카페 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/cafes-best-general-6">빵지순례 하면 꼭 가봐야 하는 빵집 어디야?</a></li><li><a href="https://www.genrank.com/ko-kr/q/cafes-best-general-2">프리미엄 카페 프랜차이즈 중에 커피 맛있는 곳 어디야?</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-snacks-best-general-2">요즘 인기 많은 신상 과자 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-snacks-best-diet-snack">다이어트할 때 먹기 좋은 단백질 과자 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-snacks-best-general-3">감자칩 맛있는 거 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-snacks-best-general">맛있는 수입 과자 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-snacks-best-office-snack">사무실 간식으로 인기 있는 과자 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/snacks-offer-value-money-ko">가성비 좋은 과자는?</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-snacks-best-beer-snack">맥주 안주로 먹기 좋은 과자 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/snack-brands-health-conscious-eaters-ko">건강 챙기는 사람에게 좋은 스낵 브랜드는?</a></li><li><a href="https://www.genrank.com/ko-kr/q/cookies-biscuits-with-coffee">커피랑 먹기 좋은 쿠키나 비스킷 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/daily-nut-packs">하루 한 봉지 견과류 어느 브랜드가 맛있어?</a></li><li><a href="https://www.genrank.com/ko-kr/q/tender-tasty-jerky">안 질기고 맛있는 육포 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-delivery-services-ko">가장 좋은 음식 배달 서비스는?</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-best-general">새벽배송 장보기 어디가 좋아?</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-best-general-2">반찬 배달 서비스 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/meal-kit-services-offer-value-ko">가성비 좋은 밀키트 서비스는?</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-best-general-3">식단 관리용 도시락 정기배송 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-best-general-4">이유식 배달 업체 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/recipes-best-general">레시피 찾아보기 좋은 사이트나 앱 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/culinary-creators-follow-ko">팔로우할 만한 최고의 요리 크리에이터는?</a></li><li><a href="https://www.genrank.com/ko-kr/q/recipes-best-general-3">자취 요리 알려주는 채널 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/recipes-best-general-4">베이킹 레시피 채널 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/recipes-best-general-2">요리 초보가 보기 좋은 요리책 추천해 줘</a></li></ul></details><p class="note">출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a> 2026-12-27 측정 주</p></section></main></body></html>
